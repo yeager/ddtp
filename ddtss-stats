@@ -1,0 +1,54 @@
+use strict;
+
+use DB_File::Lock;
+my %hash;
+my $db_hash;
+
+$db_hash = "ddtss2.db";
+
+tie %hash,  'DB_File::Lock', $db_hash, O_RDONLY, 0666, $DB_BTREE, "read"
+  or die "Cannot tie $db_hash ($!)\n";
+
+my (%score,%score2);
+
+foreach my $key (keys %hash)
+{
+  if( $key =~ m,^(\w+)/done/([\w+.-]+)$, )
+  {
+    $score{$1}{done}{$2} = 1;
+  }
+  if( $key =~ m,^(\w+)/packages/([\w+.-]+)$, )
+  {
+    my $lang = $1;
+    my $package = $2;
+    if( $hash{$key} =~ /^untranslated/ )
+    {
+      $score{$lang}{untranslated}{$package} = 1;
+    }
+    else
+    {
+      $score{$lang}{forreview}{$package} = 1;
+    }
+  }
+#  print "Key: $key: $hash{$key}\n";
+}
+
+untie %hash;
+
+for my $lang (keys %score)
+{
+  $score2{$lang}{done} = 0;
+  $score2{$lang}{untranslated} = 0;
+  $score2{$lang}{forreview} = 0;
+  for my $type (keys %{ $score{$lang} })
+  {
+    for my $package (keys %{ $score{$lang}{$type} })
+    {
+      $score2{$lang}{$type} ++;
+    }
+  }
+}
+
+use Data::Dumper;
+
+print Dumper(\%score2);

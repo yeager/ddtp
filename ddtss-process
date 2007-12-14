@@ -1,0 +1,17 @@
+#!/usr/bin/perl -w
+
+use strict;
+use warnings;
+
+BEGIN { 
+  exit if( scalar grep { $_ > 10 } split / *, */, qx(uptime |sed "s/.*average: //") );
+}
+# This is the installation directory
+use lib '/home/kleptog/perl/ddtss2';
+use DDTSS;
+
+process_todo();
+process_reviewed();
+process_incoming();
+exit;
+

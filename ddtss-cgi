@@ -1,0 +1,1245 @@
+#!/usr/bin/perl -wT
+
+use strict;
+
+# This is the installation directory
+use lib '/home/kleptog/perl/ddtss2';
+use lib '.';
+use DDTSS;
+use LWP::Simple;
+#use Text::Iconv;
+use CGI qw/escapeHTML/;
+use Encode;
+
+$ENV{TZ} = "Europe/Amsterdam";
+my $stylesheet = "/ddtss.css";
+my @html_headers = ( -encoding => "UTF-8", -style => {-src => $stylesheet} );
+
+my $q = new CGI;
+
+my $user = $q->cookie("id");
+my $lang = "";
+my $logged_in = 0;
+
+#$user = "kleptog:S7xgBKLo,xx";
+#$user = "80.61.178.170,xx";
+
+if( defined $user )
+{
+  ($user,$lang) = split /,/, $user;
+  
+  if( $user !~ /^\d+\.\d+\.\d+\.\d+$/ )
+  {
+    if( not validate_user($user) )
+    { undef $user }
+    else
+    { $logged_in = 1 }
+  }
+}
+
+if( not defined $user )
+{
+  $user = $ENV{REMOTE_ADDR} || 'local';
+}
+$lang ||= 'xx';
+
+my $path = $ENV{PATH_INFO} || '/';
+# Later $self is overwritten for the per language page, so keep a copy of the real thing
+my $self = $ENV{SCRIPT_NAME} || 'local';
+my $http_host = $ENV{HTTP_HOST} || 'local';
+
+if( defined $q->param("_charset_") and uc($q->param("_charset_")) ne "UTF-8" )
+{
+  print STDERR "Did not receive charset: ", $q->param("_charset_"), " ($ENV{HTTP_USER_AGENT})\n";
+}
+
+my $realself = $self;
+
+my $usercookie;
+
+my $cookiepath = $self;
+$cookiepath =~ s,/[^/]+$,/,;
+ 
+# Determine what to display
+if( $path eq "/" )
+{
+  if( $lang =~ /^\w+$/ )
+  {
+    print $q->redirect( "$self/$lang" );
+    exit;
+  }
+  display_langlist();
+}
+elsif( $path eq "/login" )
+{
+  display_login();
+}
+elsif( $path eq "/logout" )
+{
+  display_logout();
+}
+elsif( $path eq "/createlogin" )
+{
+  display_createlogin();
+}
+elsif( $path eq "/verifylogin" )
+{
+  display_verifylogin();
+}
+elsif( $path =~ m:^/(\w{2,5})(/.*)?$: )
+{
+  $lang = $1;
+  $path = $2 || '/';
+  $usercookie = [$q->cookie( -name => 'id', -value => "$user,$lang", -expires => '+7d', -path => $cookiepath )
+                 ];  
+
+  $self = $self."/".$lang;
+  
+  # Remove key from user field
+  $user =~ s/:.*//;  
+  if( $path eq "/" )
+  {
+    main_display();
+  }
+  elsif( $path =~ m,^/translate/([-\w+.]+)$, )
+  {
+    translate_display($1,$2);
+  }
+  elsif( $path =~ m,^/forreview/([-\w+.]+)$, )
+  {
+    forreview_display($1);
+  }
+  elsif( $path =~ m,^/translated/([-\w+./]+)$, )
+  {
+    translated_display($1);
+  }
+  elsif( $path =~ m,^/wordlist$, )
+  {
+    wordlist_display();
+  }
+  elsif( $path eq "/fetch" )
+  {
+    fetch_translation();
+  }
+  else
+  {
+    goto_main_display("Unknown path");
+  }
+}
+else
+{
+  goto_main_display("Unknown path");
+}
+print "\n";
+exit;
+
+sub wordlist_display
+{
+  my $wordlist = DDTSS_Load_Wordlist($lang);
+  
+  print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
+        $q->start_html( -title => "DDTSS wordlist ($lang)", @html_headers ),
+        $q->h1("DDTSS wordlist ($lang)");
+
+  print $q->p( "The wordlist is merely a convenience to help with consistent translation. If a word in the wordlist appear in the untranslated description, it becomes underlined and when you hover the mouse over it it will display the translation."),
+        $q->p( "There is no limitation to what can appear in this list. It is case-insensetive." ),
+        $q->a( {-href => $self}, "Back" );
+  
+  if( not defined $wordlist )
+  {
+    print $q->p("No wordlist defined for $lang\n"),$q->p("Contact me is you wish to have a wordlist setup for your language");
+    exit;
+  }
+  print $q->start_table( {-class => 'wordlist'} ),
+        $q->TR( $q->th("Word"), $q->th("Translation") );
+  my $counter = 0;
+  for my $word (sort { $a cmp $b }keys %$wordlist)
+  {
+    $counter++;
+    print $q->TR( { -class => ($counter&1)?"even":"odd" }, $q->td($word), $q->td($q->escapeHTML($wordlist->{$word})) ), "\n";
+  }
+  print $q->end_table(),
+        $q->end_html();
+}
+
+sub display_langlist
+{
+  my $db = DDTSS_Open_Read();
+  my ($langs,$disabled_langs);
+  $db->get("langs", $langs);
+  $db->get("langs/disabled", $disabled_langs);
+  my $stats = DDTSS_GetStats($db);
+  
+  DDTSS_Close($db);
+  
+  my @langs = split /,/,$langs;
+  my @disabled_langs = split /,/,$disabled_langs;
+  
+  @langs = sort { $stats->{$b}{done} <=> $stats->{$a}{done} or
+                  $stats->{$b}{forreview} <=> $stats->{$a}{forreview} or
+                  $stats->{$b}{untranslated} <=> $stats->{$a}{untranslated} } @langs;
+
+  my $total = 0;
+  map { $total += $stats->{$_}{done} } @langs;
+                  
+  my $counter = 0;
+  
+  print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
+        $q->start_html( -title => "DDTSS", @html_headers ),
+        $q->h1("DDTSS"),
+        $q->p("The DDTSS (DDTS Satellite or Debian Distributed Translation Server Satellite) is a web frontend to the DDTS email server. It provides facilities to request translations, enter a translation and review other peoples translations. Afterwards the updated translation can be sent via email to the DDTS server."),
+        $q->p("The DDTSS was created by Martijn van Oosterhout &lt;kleptog\@svana.org&gt;.\n"),
+        $q->p("More information about the DDTP and the DDTSS can be found ", $q->a({-href => 'http://www.debian.org/international/l10n/ddtp'},"here")."." );
+  print $q->h1("Select a language:"),
+        $q->p("Note: These stats only count what is done via the DDTSS. Anything sent directly to the email server is not counted.",
+              "For other stats, see the ", $q->a( { -href => "http://ddtp.debian.net/" }, "DDTP website" )." or my ". 
+                                           $q->a({-href => 'http://svana.org/kleptog/temp/ddts-stats.html'}, "DDTP stats page")."."),
+        $q->start_table( {-class => 'langlist'} ),
+        $q->col( { -width => '150px' } ) x 4,
+        $q->TR( $q->th(["Language", "Pending translation", "Pending review", "Sent"]) ),
+        (map { $q->TR( { -class => ($counter++ & 1)?"even":"odd" },
+                       $q->td( $q->a({-href => "$realself/$_"}, $_) ),
+                       $q->td( { -align => 'right' }, [ @{$stats->{$_}}{'untranslated','forreview','done'} ] ) ) } @langs),
+        $q->TR( $q->th( { -colspan => 3 }, "Total" ), $q->th( { -align => 'right' }, $total ) ),
+        $q->end_table(),
+        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be actived. If you would like to use the DDTSS to translate for these languages, contact me at the above address to enable the language. They are ofcourse still available via the email system (the DDTS)."),
+        $q->ul( map { $q->li( $_ ) } @disabled_langs ),
+        $q->end_html();
+}
+
+sub help
+{
+  return $q->div( { -class => 'help', -title => shift }, "?"),"\n";
+  
+}
+
+# Display the main output page
+sub main_display
+{
+  my $db = DDTSS_Open_Read();
+
+  if( not DDTSS_Check_Valid_Language($db,$lang) )
+  {
+    DDTSS_Close($db);
+    display_langlist(); 
+    return;
+  }
+  
+  my $untranslated = DDTSS_Get_Untranslated($db,$lang,$user);
+  my $forreview = DDTSS_Get_ForReview($db,$lang,$user);
+  my $translated = DDTSS_Get_Translated($db,$lang);
+
+  # Split into reviewed and unreviewed (by the user ofcourse)
+  my $reviewed = [ grep { not $_->[2] } @$forreview ];
+  $forreview = [ grep { $_->[2] } @$forreview ];
+  
+  my $requirelogin = 0;
+  $db->get("$lang/config/requirelogin", $requirelogin );
+
+  DDTSS_Close($db);
+  
+  print $q->header( -type =>'text/html', -charset => "UTF-8", -refresh => "240; url=$self", -expires => '+10s', -cookie => $usercookie ),
+        $q->start_html( -title => "DDTSS ($lang)", @html_headers, -xbase => "http://$http_host$self/" );
+
+  print $q->h1("DDTSS for $lang");
+  print $q->p("The DDTSS is a queue-based system. New translations are automatically fetched only when there are only a few pending translation. Translations will only be sent off after they have received a certain amount of review. New translations will be fetched in priority order, so the goal is to get your priority numbers as low as possible!");
+  print $q->p("The rate of getting new descriptions to translate is not automatic. If you find you keep running low on things to translate, ask me to increase it.");
+  print $q->p( $q->a({-href => 'http://www.debian.org/international/l10n/ddtp#rules'}, "Common translation rules") );
+
+  if( $requirelogin )
+  {
+    print $q->p( "Note: this language requires a login to do edits. Please sign up to the language mailing list to learn the procedures before doing anything." );
+  }
+  my $extra = "";
+  if( scalar( grep { ! $_->[2] } @$untranslated ) == 0 )
+  {
+    $extra = $q->br().$q->a( {href=>"fetch"}, "Fetch new description" )." (may take some time)";
+  }
+  print "<div class=untranslated>\n",
+        $q->h2("Pending translation", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
+        (scalar(@$forreview) > 15 ? $q->b("The number of translations pending review has gotten quite large.<br>Consider reviewing some translations first.") : ""),
+        (scalar(@$untranslated) 
+          ? $q->ol(map { $q->li( $q->a({href=>"translate/$_->[0]"}, $_->[0]), " (priority $_->[1]".($_->[2]?", busy":"").")") } @$untranslated)
+          : "None"),
+        $extra,
+        "</div>\n";
+  print $q->h4("Fetch specific description",help("Get a specific description to translate.\nNormally it won't fetch descriptions already translated, use force to override.")),
+        $q->start_form( { -method => 'post', -action => "$self/fetch" } ),
+        $q->input( { -type => 'text', -name => 'package' } ),
+        $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
+        $q->end_form();
+  print "<div class=forreview>\n",
+        $q->h2("Pending review (".scalar(@$forreview).") ", help("List of translations that need review.\nNote: it may ask you review something you already reviewed.\nThis is because someone has changed it.")),
+        (scalar(@$forreview)
+          ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$forreview)
+          : "None"),
+        "</div>\n";
+  print "<div class=reviewed>\n",
+        $q->h2("Reviewed by you (".scalar(@$reviewed).") ", help("List of translations you have already reviewed.\nYou can still make changes though.")),
+        (scalar(@$reviewed)
+          ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$reviewed)
+          : "None"),
+        "</div>\n";
+  print "<div class=translated>\n",
+        $q->h2("Recently translated", help("Logs from the DDTS of translation recently sent.\nIf it says (check) review the log and resend if necessary")),
+        (scalar(@$translated)
+          ? $q->ol(map { $q->li( $q->a({href=>"translated/$_->[3]"}, $_->[0]), "($_->[1]) $_->[2]") } @$translated)
+          : "None"),
+        "</div>\n";
+  print $q->a({-href => $self}, 'Refresh'),
+        " ",
+        $q->a({-href => "$realself/xx"}, "Another language"),  # Illegal language triggers selection page
+        " ",
+        $q->a({-href => "$self/wordlist"}, "Wordlist"), 
+        " ",
+        $q->a({-href => 'http://www.debian.org/international/l10n/ddtp'}, "DDTP documentation");
+  if( not $logged_in)
+  {
+    print " ".
+           $q->a({-href => "$realself/login"}, "Login").
+           " ".
+           $q->a({-href => "$realself/createlogin"}, "Create Login");
+  }
+  else
+  {
+    print "Logged in as $user";
+  }
+  print $q->end_html;
+}
+
+sub goto_main_display
+{
+  my $msg = shift;
+  
+  print $q->header( -type =>'text/html', -refresh => "4; url=$self" ),
+        $q->start_html( -title => "DDTSS", @html_headers ),
+        
+        $q->h1($msg),
+        $q->a({-href => $self}, 'Goto main page'),
+        $q->end_html();
+  exit;
+
+}
+
+# Display the screen for the initial translation. Handle locking
+sub translate_display
+{
+  my $package = shift;
+  my $data;
+  
+  my $db = DDTSS_Open_Write();
+  
+  if( not DDTSS_Check_Valid_Language($db,$lang) )
+  {
+    DDTSS_Close($db);
+    display_langlist(); 
+    return;
+  }
+  
+  my $requirelogin = 0;
+  $db->get("$lang/config/requirelogin", $requirelogin );
+  if( $requirelogin and not $logged_in )
+  {
+    $q->delete('accept','submit','comment');
+  }
+  
+  if( defined $q->param("comment") )
+  { $db->put("$lang/packages/$package/comment", $q->param("comment") ); }
+
+  if( defined $q->param("abandon") )
+  {
+    DDTSS_Unlock( $db, "$lang/packages/$package", $user );
+    DDTSS_Close($db);
+    goto_main_display("Translation for $package abandoned");
+    exit;
+  }
+  if( DDTSS_TryLock( $db, "$lang/packages/$package", $user ) )
+  { display_error("Translation $package locked, sorry...\n" ) }
+  
+  my $state;
+  if( $db->get("$lang/packages/$package", $state) )
+  { display_error("Package translation for $package gone, sorry...\n" ) }
+  
+  if( $state =~ /^forreview/ )
+  {
+    DDTSS_Close($db);
+    $q->delete('accept','submit','nothing');
+    forreview_display($package);
+    return;
+  }
+  my $key = "$lang/packages/$package/data";
+
+  # New fetch the raw data
+  if( $db->get($key, $data) )
+  { display_error("Package translation for $package gone, sorry...\n" ) }
+
+  my $msg;
+  if( defined $q->param("submit") )
+  {
+    $msg = submit_translation( $db, $package, $key, $q->param("short"), $q->param("long") );
+    if( not defined $msg )
+    {
+      DDTSS_Unlock( $db, "$lang/packages/$package", $user );
+      DDTSS_Close($db);
+      goto_main_display("Translation for $package submitted");
+      exit;
+    }
+  }
+  
+  # Look for existing translated data
+  my($short,$long);
+  $db->get("$lang/packages/$package/short", $short);
+  $db->get("$lang/packages/$package/long", $long);
+
+  # If we don't have untranslated data, fetch it from the raw version
+  if( not defined $short )
+  {
+    $data = DDTSS_Recode($data);
+    
+    ($short, $long) = ($data =~ /^Description-[^:]+: (.*)\n((?: .*\n)+)/m);
+    if( not defined $short )
+    { 
+      print STDERR "Error retreiving template for $package($lang)\n";
+      display_error("Internal error: Couldn't retreive translation template") 
+    }
+  }
+  
+  # Stuff it into the oldshort/oldlong fields if they don't exist yet
+  my $temp;
+  if( $db->get("$lang/packages/$package/oldshort", $temp) == 1 )  # Does not exist
+  {
+    if( $short !~ /<trans>/ )
+    { $db->put("$lang/packages/$package/oldshort", $short) };
+    if( $long !~ /<trans>/ )
+    { $db->put("$lang/packages/$package/oldlong", $long) };
+  }
+  
+  my $comment = "";
+  $db->get("$lang/packages/$package/comment", $comment);
+  DDTSS_Close($db);
+
+  if( not defined $msg )
+  {
+    $msg = "Note: If you decide not to go ahead with translating a description, please hit 'Abandon' below so others can have a go";
+  }  
+  display_translate_screen( $data, "Translating $package", $msg, $comment,
+      ((not $requirelogin or $logged_in) ? 
+         $q->submit(-name => "abandon", -label => "Abandon").$q->submit(-name => "submit", -label => "Submit") : '').
+      help("Abandon returns the description to the untranslated list\nSubmit puts translation forreview"),
+      $short, $long );
+}  
+
+# Display the screen that reviewers see
+sub forreview_display
+{
+  my $package = shift;
+    
+  $q->charset("UTF-8");
+
+  my $db = DDTSS_Open_Write();
+
+  if( not DDTSS_Check_Valid_Language($db,$lang) )
+  {
+    DDTSS_Close($db);
+    display_langlist(); 
+    return;
+  }
+  
+  my $requirelogin = 0;
+  $db->get("$lang/config/requirelogin", $requirelogin );
+  if( $requirelogin and not $logged_in )
+  {
+    $q->delete('accept','submit','comment');
+  }
+  
+  my($owner, $short, $long, $data, $reviewers, $timestamp );
+  
+  if( $db->get( "$lang/packages/$package/owner", $owner ) )
+  { display_error("Package $package no longer available for review"); }
+  
+  # The timestamp is to identify if the translation changed during review
+  $db->get( "$lang/packages/$package/timestamp", $timestamp );
+
+  if( defined $q->param("comment") )
+  { $db->put("$lang/packages/$package/comment", $q->param("comment") ); }
+  
+  my $msg = '';
+  if( defined $q->param("timestamp") and $q->param("timestamp") ne $timestamp )
+  {
+    $msg .= "The translation was updated before submission, please recheck changes";
+    $q->delete('accept','submit','nothing');
+  }
+
+  # If they asked to do nothing, then do nothing
+  if( defined $q->param("nothing") )
+  {
+    DDTSS_Log( $db, "$lang/packages/$package/log", time()." change-comment-only by $user" );
+    DDTSS_Close($db);
+    goto_main_display("Changed comment only for package $package");
+    exit;
+  }
+
+  # Description reviewed, add to list of reviewer and display main page
+  if( defined $q->param("accept") )
+  {
+    # Owner accepting means nothing
+    if( $user ne $owner )
+    {
+      if( $db->get("$lang/packages/$package/reviewers", $reviewers) == 0 )
+      {
+        my @a = split /,/,$reviewers;
+        # Ignore people who have already reviewed also
+        if( scalar( grep { $_ eq $user } @a ) == 0 )
+        {
+          $db->put("$lang/packages/$package/reviewers", $reviewers.",".$user);
+          DDTSS_Log( $db, "$lang/packages/$package/log", time()." reviewed by $user" );
+        }
+      }
+      else
+      {
+        $db->put("$lang/packages/$package/reviewers",$user);
+        DDTSS_Log( $db, "$lang/packages/$package/log", time()." reviewed by $user" );
+      }
+    }
+    DDTSS_Close($db);
+    goto_main_display("Translation for $package reviewed");
+    exit;
+  }
+  # Description adjusted, store new versions and update owner
+  if( defined $q->param("submit") )
+  {
+    $msg = submit_translation( $db, $package, "$lang/packages/$package/data", $q->param("short"), $q->param("long") );
+    if( not defined $msg )
+    {
+      DDTSS_Close($db);
+      goto_main_display("Translation for $package updated, review process restarted");
+      exit;
+    }
+  }
+
+  # Display the translation for review  
+  $db->get( "$lang/packages/$package/short", $short );
+  $db->get( "$lang/packages/$package/long", $long );
+  $db->get( "$lang/packages/$package/data", $data );
+  
+  my($oldshort,$oldlong,$diffshort,$difflong);
+  
+  $db->get( "$lang/packages/$package/oldshort", $oldshort );
+  $db->get( "$lang/packages/$package/oldlong", $oldlong );
+  
+  if( defined $oldshort and $short ne $oldshort )
+  {
+    $diffshort = make_colour_diff( $oldshort, $short );
+  }
+  
+  if( defined $oldlong and $long ne $oldlong )
+  {
+    $difflong = make_colour_diff( $oldlong, $long );
+  }
+  
+  my $trailer = ((not $requirelogin or $logged_in) ? 
+                     $q->submit(-name => "accept", -label => "Accept as is").$q->submit(-name => "submit",  -label => "Accept with changes") :
+                     '').
+                $q->submit(-name => "nothing", -label => "Change comment only").
+                $q->input({-type => 'hidden', -name => 'timestamp', -value => $timestamp}).
+                $q->br().
+                ("'Accept as is' means you agree with this translation.\n'Accept with changes' means you made changes.\nIn that case the review process will start again.");
+
+  if( $owner eq $user )
+  { $trailer .= $q->br.$q->b("As owner you cannot review the description, only update it") }
+  else
+  {
+    if( $db->get("$lang/packages/$package/reviewers", $reviewers) == 0 )
+    {
+      if( scalar( grep { $_ eq $user } split /,/, $reviewers ) )
+      { $trailer .= $q->br.$q->b("Note: You have already reviewed this decription") }
+    }
+  } 
+
+  my $comment = "";
+  $db->get("$lang/packages/$package/comment", $comment);
+  DDTSS_Close($db);
+
+  display_translate_screen( $data, "Reviewing $package", $msg, $comment, $trailer,
+       $short, $long, $diffshort, $difflong );
+}
+
+# Display the screen with the short and long description. This is shared
+# between the translate and review screens.
+
+sub display_translate_screen
+{
+  my ($data, $title, $msg, $comment, $trailer, $short_tr, $long_tr, $short_diff, $long_diff) = @_;
+  
+  my ($h) = ($data =~ /^((?:(#.*|\s*)\n)+)/); # Match blank lines or comment lines at the beginning
+  my @headings = grep { /:/ } split /\n/, $h;
+  
+  my $wordlist = DDTSS_Load_Wordlist($lang);
+  
+  my($short_un, $long_un) = ($data =~ /^Description: (.*)\n((?: .*\n)+)/m);
+  
+  $short_tr =~ s/^ //mg;
+  $long_tr =~ s/^ //mg;
+  $short_un =~ s/^ //mg;
+  $long_un =~ s/^ //mg;
+  
+  # Replace any non-breaking spaces with middle-dots, because browsers screw up and just send a space
+  $long_tr =~ s/\xC2\xA0/\xC2\xB7/g;
+  $short_tr =~ s/\xC2\xA0/\xC2\xB7/g;
+  
+#  $long_tr =~ s/^\.\s*$//mg;
+  
+  my ($patch) = ($data =~ m,^# patch (http://[^\s]+),m);
+  
+  print $q->header(-type =>'text/html', -charset => "UTF-8");
+  print $q->start_html( -title => "DDTSS ($lang): $title", -onload => 'document.forms[0].submit.disabled=1', @html_headers ),
+        (defined $msg ? $q->h1($q->font({-color => 'red'}, escapeHTML $msg)) : ''),
+        $q->h1($title),
+        $q->ul(
+          map { $q->li( $q->tt( $_ ) ) } @headings
+        ),
+        $q->start_multipart_form(-method => 'post', "-accept-charset" => 'utf-8'),
+        $q->h5("Short description" ),
+        $q->ul(
+          $q->li("Untranslated: ", $q->tt(markup_untranslated($q->escapeHTML($short_un),$wordlist))),
+          defined($short_diff)?$short_diff:"",
+          $q->li("Translated ($lang): ", $q->textfield(-name => "short", -default => $short_tr, -size => 75, -onchange => 'document.forms[0].submit.disabled=0')),
+        ),
+        $q->h5("Long description" ),
+        " (Note: You must preserve the number of paragraphs)",
+        $q->ul(
+          $q->li("Untranslated: ", $q->pre(markup_untranslated($q->escapeHTML($long_un),$wordlist))),
+          defined($long_diff)?$long_diff:"",
+          $q->li("Translated ($lang):", 
+                 $q->span( {-class => 'tooltip', -title => "Due to bugs in some browsers, non-breaking spaces are displayed as '\xc2\xb7' (middot). You should also enter them that way to make sure they get sent to the server. You can generally get it by composing the caret (^) with the space." }, 'Non-breakspace note'), 
+                 $q->span( {-class => 'tooltip', -title => "Debian policy states that lines without leading spaces may be wrapped by user-agents. So for lists, make sure you include a leading space to avoid splattered text." }, 'Textwrapping note'), $q->br, 
+                 $q->textarea(-name => "long", -default => $long_tr, -columns => 75, -rows => 10, -wrap => 'hard', -onchange => 'document.forms[0].submit.disabled=0')),
+          "Comment field: (free form, for discussion about translation. Saved even if you abandon.)<br>\n",
+          $q->textarea(-name => "comment", -default => $comment, -columns => 75, -rows => 4)
+        ),
+        $trailer,
+        # Magic that causes browser to tel us the encoding
+        # From: http://ppewww.ph.gla.ac.uk/~flavell/charset/form-i18n.html
+        $q->hidden(-name => '_charset_', value => ''),
+        $q->end_form(),
+        (defined($patch) ?
+          ($q->h5("Information about previous translation").
+          $q->iframe({-src => $patch, -width => '90%', -height => '400'}, "Sorry, your browser doesn't support iframes.")."</iframe>")
+          : ''),
+        $q->hr,
+        $q->h3("Raw form:"),
+        $q->pre($q->escapeHTML( DDTSS_Recode $data)),
+        $q->end_html;
+}
+
+sub translated_display
+{
+  my $key = shift;
+
+  my $db = DDTSS_Open_Read();
+
+  my ($data,$log);
+  
+  return unless $key =~ m,^$lang/logs/\d+/([\w+.-]+),;
+  
+  my $package = $1;
+  
+  $db->get( $key, $log );
+  $db->get( "$lang/done/$package", $data );
+  
+  my $requirelogin = 0;
+  $db->get("$lang/config/requirelogin", $requirelogin );
+  
+  DDTSS_Close($db);
+  
+  if( defined $q->param("requeue") )
+  {
+    if( not $requirelogin or $logged_in )
+    {
+      $db = DDTSS_Open_Write();
+      
+      $db->put("todo/in-data/$$.".time(), $data);
+      # Leave this here so "data sent to server works"
+  #    $db->del( "$lang/done/$package" );
+      
+      DDTSS_Close($db);
+      
+      process_todo();
+    }
+    
+    goto_main_display("Requeued $package successfully");
+    exit;
+  }
+  $data =~ s/^# Creator: .*//mg;
+  $data =~ s/^# Reviewers: .*//mg;
+  
+  print $q->header( -type =>'text/html', -charset => "UTF-8"),
+        $q->start_html( -title => "DDTSS ($lang): Reviewing log", -encoding => "UTF-8", @html_headers ),
+        $q->h1("Log of translation submission"),
+        $q->pre($q->escapeHTML($log)),
+        $q->a({-href => $self}, 'Back'),
+        $q->h1("Data sent to server"),
+        $q->pre($q->escapeHTML(DDTSS_Recode $data)),
+        $q->start_form( {-method => 'post'} ),
+        $q->submit( { -name =>'requeue', -label => 'Requeue translation' } ),
+        $q->end_form(),
+        $q->a({-href => $self}, 'Back'),
+        $q->end_html;
+}
+
+
+sub submit_translation
+{
+  my( $db, $package, $key, $short, $long ) = @_;
+  
+  $short =~ s/^\s+//;
+  $short =~ s/\s+$//;
+  $long =~ s/\s+$//;   # Trailing newlines
+  $long =~ s/\r\n?/\n/g;   # Fix line endings
+  $long =~ s/^[ \t]*$/./mg;  # Don't use \s because that matches \n
+  $long =~ s/[ \t]+$//mg;
+  $long =~ s/^/ /mg; # Insert leading space
+
+  if( $short =~ /<trans>/ or $long =~ /<trans>/ )
+  {
+    return "Translation not complete, still <trans>";
+  }
+  
+  eval {
+    my $shortx = Encode::decode_utf8($short, Encode::FB_CROAK);
+    my $longx = Encode::decode_utf8($long, Encode::FB_CROAK);
+    
+    if( length($shortx) > 80 or $longx =~ /^.{80}/m )
+    {
+      return "Translation contains line longer than 80 characters";
+    }
+  };
+  if( $@ )
+  {
+    print STDERR "Encoding failure: charset=[".$q->param("_charset_")."], browser=[$ENV{HTTP_USER_AGENT}], err=[$@]\n";
+    print STDERR "short=[$short]\n";
+    print STDERR "long=[$long]\n";
+    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact me at <kleptog\@svana.org>";
+  }
+  
+  my $cs = 'i';   # Set initial
+  my $cl = 'i';
+  
+  my ($oldshort,$oldlong);
+  $db->get( "$lang/packages/$package/short", $oldshort );
+  $db->get( "$lang/packages/$package/long",  $oldlong );
+  if( defined $oldshort and defined $oldlong )
+  {
+    $cs = $cl = 'm';    # Set Minor
+    
+    # If not mior edit, then major
+    if( not minor_edit($oldshort,$short) )
+    { $db->put( "$lang/packages/$package/oldshort", $oldshort ); $cs = 'M' };
+    if( not minor_edit($oldlong,$long) )
+    { $db->put( "$lang/packages/$package/oldlong", $oldlong ); $cl = 'M' };
+  }
+  
+  my $iter = 0;
+  $db->get( "$lang/packages/$package/iter", $iter );
+  $iter++;
+  
+  $db->put( "$lang/packages/$package", "forreview" );
+  
+  $db->put( "$lang/packages/$package/short", $short );
+  $db->put( "$lang/packages/$package/long",  $long );
+  $db->put( "$lang/packages/$package/owner", $user );
+  $db->put( "$lang/packages/$package/timestamp", time() );
+  $db->put( "$lang/packages/$package/iter", $iter );
+  $db->del( "$lang/packages/$package/reviewers");
+ 
+  $db->put( "aliases/$user/timestamp", time() );
+ 
+  DDTSS_Log( $db, "$lang/packages/$package/log", time()." updated text by $user ($cs$cl)" );
+  
+  return undef;
+}
+
+sub display_error
+{
+  print $q->header('text/html'),
+        $q->start_html( -title => "DDTSS", @html_headers ),
+        $q->h1(shift),
+        $q->a( {-href => $self}, "Goto main screen" ),
+        $q->end_html;
+  exit;
+}
+
+sub markup_untranslated
+{
+  my $str = shift;
+  my $wordlist = shift;
+
+  return $str if not defined $wordlist;
+
+  my $regex = join("|", map { my @a = split / /,$_; "(?:".join("\\s*", map { quotemeta($_) } @a).")" } keys %$wordlist);
+  my $compiled = qr/(.*?)\b($regex)(s?)\b(.*)/is;
+ 
+  if( defined $q->param("debug") )
+  {
+    if( "GB2312, fullwidth
+    characters such as east Asian characters, " =~ /$compiled/ )
+    { print STDERR "===\n1:($1), 2:($2), 3:($3), 4:($4)\n===\n"; }
+  }
+  
+  sub make_canonical {
+    my $word = lc shift;
+    $word =~ s/[\s-]+//g;
+    return $word;
+  }
+  
+  my $out = "";
+  while( $str =~ /$compiled/ )
+  {
+    
+    $out .= $1 . $q->span( {-class => 'tooltip', -title => $wordlist->{make_canonical $2} }, $2 ).$3;
+    $str = $4;
+  }
+  $out .= $str;
+  
+#  $str =~ s/\b([-\w]+)/defined $wordlist->{$1}?"<span style='TEXT-DECORATION: underline' title='$wordlist->{$1}'>$1<\/span>":$1/eg;
+  
+  return $out;
+}
+
+# Fetch a translation off the web and add it to the queue
+sub fetch_translation
+{
+  if( $ENV{REMOTE_ADDR} eq "217.196.43.134" )
+  {
+    display_error("Request denied, please contact administrator" );
+    exit(1);
+  }
+  
+  my $package = $q->param('package');
+  if( not defined $package or $package !~ /^[\w+.-]+$/ )
+  {
+    # Use the getone command to retreive a single untranslated description now
+    my $url = "http://ddtp.debian.net/ddt.cgi?getone=$lang";
+    my $data = get($url);
+    if( not defined $data )
+    {
+      display_error("Couldn't fetch an untranslated description: $url");
+    }
+    
+    if($data =~ /ddt.cgi\?desc_id=(\d+)/)
+    {
+      $package = $1;
+    }
+    else
+    {
+      display_error("Failed to fetch an untranslated description: $url");
+    }
+  }
+  
+  my $db = DDTSS_Open_Read();
+
+  my $requirelogin = 0;
+  $db->get("$lang/config/requirelogin", $requirelogin );
+  if( $requirelogin and not $logged_in )
+  {
+    display_error("Must be logged in for this to work");
+  }
+  
+  DDTSS_Close($db);
+
+  my $desc_id;
+  
+  my($url,$data);
+  
+  if( $package =~ /^\d+$/ )
+  {
+    $desc_id = $package;
+  }
+  else
+  {
+    $url = "http://ddtp.debian.net/ddt.cgi?package=".$q->escape($package);
+    $data = get($url);
+    if( not defined $data )
+    {
+      display_error("Couldn't fetch package information at: $url");
+    }
+    
+    $desc_id = 0;
+    while($data =~ /ddt.cgi\?desc_id=(\d+)/g)
+    {
+      if( $1 > $desc_id )
+      { $desc_id = $1 }
+    }
+  }  
+  if( $desc_id == 0 )
+  {
+    display_error("Couldn't extract desc_id from: $url");
+  }
+  
+  $url = "http://ddtp.debian.net/ddt.cgi?desc_id=$desc_id";
+  $data = get($url);
+  if( not defined $data )
+  {
+    display_error("Couldn't fetch package information at: $url");
+  }
+  if( not defined $q->param('force') and $data =~ m,href="ddt.cgi?desc_id=$desc_id&language=$lang", )
+  {
+    display_error("Translation for package $package not out of date, skipping");
+  }
+
+  $url = "http://ddtp.debian.net/ddt.cgi?desc_id=$desc_id&getuntrans=$lang";  
+  $data = get($url);
+
+  -t STDERR and print STDERR "URL: $url\n";
+  
+  if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/)
+  {
+    display_error("Couldn't fetch package description from: $url");
+  }
+
+  if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m )
+  { display_error( "Fetched description didn't contain package name" ) }
+  my $fetch_package = $1;
+  
+  # If requested by id, extract package name
+  if( $package eq $desc_id )
+  {
+    $package = $fetch_package;
+  }
+  elsif( $package ne $fetch_package )
+  { display_error( "Fetched description contains incorrect package name ($package != $fetch_package)" ) }
+  
+  eval {
+    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
+  };
+  if($@)
+  {
+    print STDERR "Encoding error reading $url ($@)\n";
+    print STDERR "Data: [$data]\n";
+    display_error("Encoding error retreiving data for package $package (desc_id=$desc_id)");
+  }
+
+  $db = DDTSS_Open_Write();
+
+  my $temp;
+  my $path;
+  # If we already have this package in the system, overwrite untranslated...
+  if( $db->get( "$lang/packages/$package/data", $temp ) == 0 )
+  {
+    $db->put( "$lang/packages/$package/data", $data );
+  }
+  else
+  {
+    $db->put("todo/in-data/$$.".time(), $data);
+  }
+
+  if( $db->get( "$lang/packages/$package/owner", $temp ) == 0 )  
+  {
+    $path = "forreview";
+  }
+  else
+  {
+    $path = "translate";
+  }
+  DDTSS_Log( $db, "$lang/packages/$package/log", time()." fetched by $user" );
+  
+  DDTSS_Close($db);
+        
+  process_todo();
+  
+  print $q->header( -type =>'text/html', -refresh => "5; url=$self/$path/$package" ),
+        $q->start_html( -title => "DDTSS", @html_headers ),
+        
+        $q->h1("Package $package successfully fetched"),
+        $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
+        $q->end_html();
+        
+  exit;
+}
+
+sub make_colour_diff
+{
+  my $str1 = shift;
+  my $str2 = shift;
+  
+  my $words = 1;
+  if( $lang eq "ja" )
+  { $words = 0 }
+  
+  my $diff = DDTSS_CreateDiff( $str1, $str2, $words );
+  
+  my $res = "";
+  for my $hunk (@$diff)
+  {
+    my($type,$str) = @$hunk;
+    $str = $q->escapeHTML($str);
+    
+    if( $type eq "" )
+    {
+      $res .= $str;
+    }
+    elsif( $type eq "-" )
+    {
+      $res .= "<span class='old'>".$str."</span>";
+    }
+    elsif( $type eq "+" )
+    {
+      $res .= "<span class='new'>".$str."</span>";
+    }
+  }
+  $res = "<div class='diff'>Diff to previous revision <span class='old'>(Old Version)</span><span class='new'>(New Version)</span><br><pre>$res</pre></div>\n";
+  return $res;
+}
+
+######################################################
+############ Login handling ##########################
+# Note: $lang not valid here
+sub display_createlogin
+{
+  if( defined $q->param('cancel') )
+  {
+    goto_main_display("Logon creation cancelled");
+    return;
+  }
+  
+  if( defined $q->param('submit') )
+  {
+    my $email = $q->param("email");
+    my $alias = $q->param("alias");
+    my $realname = $q->param("realname");
+    
+    if( $email !~ /^[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i )
+    { display_error( "Dodgy email address, try again" ) }
+    if( $alias !~ /^\w{6,}$/ )
+    { display_error( "Aliases are numbers, letters and underscore and at least 4 letters long, thanks" ) }
+    if( $realname !~ /^[\w ']{4,}$/ )
+    { display_error( "Real names consist of alphanumeric characters, spaces and quotes and are at least 6 letter long, thanks" ) }
+    if( $q->param("password1") ne $q->param("password2") )
+    { display_error( "Passwords don't match, try again" ) }
+    if( length $q->param("password1") < 5 )
+    { display_error( "Password too short" ) }
+    
+    my $password = $q->param("password1");
+    
+    my $db = DDTSS_Open_Write();
+    
+    my $temp;
+    if( $db->get( "users/$email", $temp ) == 0 )
+    { display_error( "This email already registered" ) }
+    if( $db->get( "aliases/$alias", $temp ) == 0 )
+    { display_error( "This alias already registered" ) }
+    
+    my $key = generate_random_string(16);
+    $db->put( "users/$email", $alias );
+    $db->put( "aliases/$alias", $email );
+    $db->put( "aliases/$alias/password", $password );
+    $db->put( "aliases/$alias/timestamp", time() );
+    $db->put( "aliases/$alias/realname", $realname );
+    $db->put( "aliases/$alias/active", 0 );
+    $db->put( "aliases/$alias/key", $key );
+
+    # We want to unlock the database before trying to send the message
+    my $sender = setup_email_connection($db);
+    
+    DDTSS_Close($db);
+    
+    $sender->MailMsg({to => $email, 
+                      subject => 'Confirm DDTSS account', 
+                      msg => "To confirm you account ($alias) on the DDTSS, please follow this link\n".
+                             "http://$http_host$self/verifylogin?a=$alias&k=$key\n\n".
+                             "If you did not create an account, please ignore this email.\n".
+                             "DDTSS (Debian Distributed Translation Server Satelite)\n"});
+    
+    goto_main_display("Logon creation succesful, email sent.");
+    return;
+  }
+        
+  print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
+        $q->start_html( -title => "DDTSS create login", @html_headers ),
+        $q->h1("DDTSS create login");
+        
+  print $q->p("A login on the DDTSS is only used so you can keep the status
+              of what you've reviewed between machines. Normally the system
+              tries to guess if you're coming from the same machine and if
+              that's the case, you do not need a login. If you keep using
+              different machines however, a login may be useful."),
+        $q->start_form( -method => 'post' ),
+        $q->start_table( -id => 'createlogin' ),
+        $q->TR( $q->td( $q->label( { -for => 'email' }, "Email address:" ) ), 
+                $q->td( $q->textfield( { -id => 'email', -name => 'email', -size => 60 } ) ) ),
+        $q->TR( $q->td( $q->label( { -for => 'alias' }, "Alias:" ) ), 
+                $q->td( $q->textfield( { -id => 'alias', -name => 'alias', -size => 20 } ) ) ),
+        $q->TR( $q->td( $q->label( { -for => 'realname' }, "Real Name:" ) ), 
+                $q->td( $q->textfield( { -id => 'realname', -name => 'realname', -size => 40 } ) ) ),
+        $q->TR( $q->td( $q->label( { -for => 'password1' }, "Password:" ) ), 
+                $q->td( $q->password_field( { -id => 'password1', -name => 'password1' } ) ) ),
+        $q->TR( $q->td( $q->label( { -for => 'password2' }, "Retype password:" ) ), 
+                $q->td( $q->password_field( { -id => 'password2', -name => 'password2' } ) ) ),
+        $q->end_table(),
+        $q->submit( -name => 'submit', -label => 'Submit' ),
+        $q->submit( -name => 'cancel', -label => 'Cancel' ),
+        $q->end_form(),
+        $q->p("An email will be sent to the given address to confirm it. Any accounts not used for 14 days will be removed."),
+        $q->end_html();
+  return;
+}
+
+sub display_verifylogin
+{
+  my $alias = $q->param('a');
+  my $key = $q->param('k');
+  
+  if( not defined $alias or not defined $key or $alias !~ /^\w+$/ or $key !~ /^\w{16}$/ )
+  { display_error("Verification failure") }
+  
+  my $db = DDTSS_Open_Write();
+  
+  my $checkkey;
+  if( $db->get( "aliases/$alias/key", $checkkey ) or $checkkey ne $key )
+  { display_error("Verification failure") }
+  
+  # Now verified
+  
+  $key = generate_random_string(12);
+  $db->put( "aliases/$alias/active", 1 );
+  $db->put( "aliases/$alias/key", $key );
+  
+  DDTSS_Close($db);
+  
+  goto_main_display("Logon confirmed, you may now login.");
+  return;
+}
+
+sub display_logout
+{
+  my $usercookie = $q->cookie( -name => 'id', -value => "$ENV{REMOTE_ADDR},$lang", -expires => '+3d', -path => $cookiepath );
+
+  print $q->header( -type =>'text/html', -charset => "UTF-8", -refresh => "5; url=$self", -expires => '+10s', 
+                    -cookie => $usercookie ),
+        $q->start_html( -title => "DDTSS logout", @html_headers ),
+        $q->h1("Logout successful"),
+        $q->a( {-href => $self}, "Goto main screen" ),
+        $q->end_html();
+  return;
+}
+
+sub display_login
+{
+  if( defined $q->param('cancel') )
+  {
+    goto_main_display("Logon cancelled");
+    return;
+  }
+  
+  if( defined $q->param('submit') )
+  {
+    my $alias = $q->param("alias");
+    my $password = $q->param("password");
+    
+    if( $alias !~ /^\w{6,}$/ )
+    { display_error( "Aliases are numbers, letters and underscore and at least 6 letter long, thanks" ) }
+    if( length $q->param("password") < 5 )
+    { display_error( "Password too short" ) }
+    
+    my $db = DDTSS_Open_Write();
+    
+    my $pwd;
+    if( $db->get( "aliases/$alias/password", $pwd ) or ($pwd ne $password) )
+    { display_error( "Invalid username/password" ) }
+    
+    my $active;
+    if( $db->get( "aliases/$alias/active", $active) or not $active )
+    { display_error( "Account not active yet" ) }
+    
+    my $key;
+    $db->get( "aliases/$alias/key", $key );
+    
+    if( $user =~ /^(\d+\.\d+\.\d+\.\d+|local)$/ )
+    {
+      DDTSS_Reparent_Owners( $db, $user, $alias );
+    }
+    $user = "$alias:$key";
+    $lang ||= 'xx';
+    my $usercookie = $q->cookie( -name => 'id', -value => "$user,$lang", -expires => '+3d', -path => $cookiepath );
+
+    DDTSS_Close($db);
+    print $q->header( -type =>'text/html', -charset => "UTF-8", -refresh => "5; url=$self", -expires => '+10s', 
+                      -cookie => $usercookie ),
+          $q->start_html( -title => "DDTSS login", @html_headers ),
+          $q->h1("Login successful"),
+          $q->a( {-href => $self}, "Goto main screen" ),
+          $q->end_html();
+    return;
+  }    
+  
+  print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
+        $q->start_html( -title => "DDTSS login", @html_headers ),
+        $q->h1("DDTSS login");
+        
+  print $q->p("A login on the DDTSS is only used so you can keep the status
+              of what you've reviewed between machines."),
+        $q->start_form( -method => 'post' ),
+        $q->start_table( -id => 'login' ),
+        $q->TR( $q->td( $q->label( { -for => 'alias' }, "Alias:" ) ), 
+                $q->td( $q->textfield( { -id => 'alias', -name => 'alias', -size => 20 } ) ) ),
+        $q->TR( $q->td( $q->label( { -for => 'password' }, "Password:" ) ), 
+                $q->td( $q->password_field( { -id => 'password', -name => 'password' } ) ) ),
+        $q->end_table(),
+        $q->submit( -name => 'submit', -label => 'Submit' ),
+        $q->submit( -name => 'cancel', -label => 'Cancel' ),
+        $q->end_form(),
+        $q->end_html();
+  return;
+}
+
+# This is called early on, so we need to make sure that we close the
+# database always
+sub validate_user
+{
+  my $user = shift;
+  return 0 unless $user =~ /^(\w+):(\w{12})$/;
+  my($alias,$key) = ($1,$2);
+  
+  my $db = DDTSS_Open_Read();
+  
+  my ($checkkey, $active);
+  my $res = $db->get("aliases/$alias/key", $checkkey);
+  if( not $res )
+  { $res = $db->get("aliases/$alias/active", $active) }
+  DDTSS_Close($db);
+  
+  return 0 if $res;
+  return 0 if not $active;
+  return 0 if $key ne $checkkey;
+  return 1;
+}
+
+sub generate_random_string
+{
+  my $length_of_randomstring=shift;# the length of 
+       # the random string to generate
+
+  my @chars=('a'..'z','A'..'Z','0'..'9','_');
+  my $random_string;
+  foreach (1..$length_of_randomstring) 
+  {
+    # rand @chars will generate a random 
+    # number between 0 and scalar @chars
+    $random_string.=$chars[rand @chars];
+  }
+  return $random_string;
+}
+
+sub minor_edit
+{
+  my ($old,$new) = @_;
+  
+  if( $old eq $new ) { return 1 }
+  if( $old =~ /<trans>/ ) { return 0 }
+
+  $old =~ s/[^\w]+//g;
+  $new =~ s/[^\w]+//g;
+
+  if( lc($old) eq lc($new) ) { return 1 }
+  return 0;  
+}

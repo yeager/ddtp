@@ -1,0 +1,75 @@
+#!/usr/bin/perl -w
+
+# This script allows you to configure various parameters. It can be used to
+# create the initial database, or to update the parameters later on.
+
+use strict;
+
+my @langs = qw(da de es fi fr hu it ja km_KH nl pl sv zh_CN pt pt_BR eo zh_TW ca cs vi ml ru sk);
+my @disabled_langs = qw(uk ko go);
+
+use DB_File::Lock;
+my %hash;
+my $db_hash = "ddtss2.db";
+umask 0111;
+
+tie %hash,  'DB_File::Lock', $db_hash, O_RDWR | O_CREAT, 0666, $DB_BTREE, "write"
+  or die "Cannot tie $db_hash ($!)\n";
+
+# Language codes available for translations
+$hash{'langs'} = join(",", @langs);
+$hash{"langs/disabled"} = join(",",@disabled_langs);
+
+# Set default values for all languages 
+for my $lang (@langs)
+{
+# Minimum number of untranslated descriptions to have at any time
+  $hash{"$lang/config/minuntranslated"} = '1';
+# Number of reviewers before sending, can be zero
+  $hash{"$lang/config/numreviewers"} = '3';
+# Do we require translators to be registered?
+  $hash{"$lang/config/requirelogin"} = '0';
+}
+
+# Special value for nl
+$hash{'nl/config/minuntranslated'} = '3';
+$hash{'nl/config/numreviewers'} = '2';
+
+$hash{'de/config/minuntranslated'} = '4';
+$hash{'da/config/minuntranslated'} = '3';
+$hash{'da/config/numreviewers'} = '2';
+$hash{'ja/config/minuntranslated'} = '1';
+$hash{'km_KH/config/minuntranslated'} = '1';
+$hash{'fr/config/minuntranslated'} = '4';
+$hash{'es/config/minuntranslated'} = '50';
+$hash{'es/config/numreviewers'} = '2';
+$hash{'pl/config/minuntranslated'} = '2';
+$hash{'it/config/minuntranslated'} = '2';
+$hash{'fi/config/minuntranslated'} = '2';
+$hash{'pt_PT/config/minuntranslated'} = '3';
+$hash{'pt_PT/config/numreviewers'} = '2';
+$hash{'eo/config/numreviewers'} = '1';
+$hash{'pt_BR/config/minuntranslated'} = '3';
+$hash{'zh_TW/config/numreviewers'} = 2;
+$hash{'zh_TW/config/minuntranslated'} = 2;
+$hash{'ca/config/minuntranslated'} = 2;
+$hash{'cs/config/minuntranslated'} = 2;
+$hash{'cs/config/numreviewers'} = '2';
+$hash{'zh_CN/config/minuntranslated'} = 2;
+$hash{'vi/config/requirelogin'} = '1';
+$hash{'ru/config/numreviewers'} = '2';
+
+# Email address of DDTS
+$hash{'config/serveremail'} = '<pdesc@ddtp.debian.net>';
+# This email (if present) will be BCC'd for any outgoing email
+$hash{'config/debugemail'} = '<test@kleptog.org>';
+# Your email address. The DDTS will send its replies to this address so 
+# you have to be able to feed those emails to ddtss-process
+$hash{'config/clientemail'} = 'Martijns DDTSS <ddtss@kleptog.org>';
+
+#delete $hash{'todo/in-data/13843.1155550817'};
+
+#delete $hash{'aliases/felipewiel'};
+
+untie %hash;
+

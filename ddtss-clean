@@ -1,0 +1,84 @@
+#!/usr/bin/perl -w
+
+use strict;
+
+use DB_File::Lock;
+my %hash;
+my $db_hash;
+my $ARCHIVE_CUTOFF = time() - 70*86400;  # 10 weeks ago
+
+$db_hash = "ddtss2.db";
+#my $archive_hash = "ddtss2-archive.db";
+
+my $db_backup = $db_hash."-".time();
+
+if( system("cp $db_hash backup/$db_backup") )
+{
+  die "Couldn't make a backup ($!)\n";
+}
+
+tie %hash,  'DB_File::Lock', $db_hash, O_RDONLY, 0666, $DB_BTREE, "read"
+  or die "Cannot tie $db_hash ($!)\n";
+
+my @dependancies = (
+   [ qr,^(\w+)/packages/([\w.+-]+)$, => '$1/packages/$2/data' ],
+   [ qr,^(\w+)/, => 'root/$1' ],
+   [ qr,^(\w+)/packages/([\w.+-]+)/\w+, => '$1/packages/$2/data' ],
+   [ qr,^lock/(.*)$,   => '$1'],
+   [ qr,^users/(.*)$, =>  'aliases/$hash{$key}'],
+   [ qr,^aliases/(\w+)$, => 'users/$hash{$key}'],
+   [ qr,^aliases/(\w+)/\w+$, => 'aliases/$1'],
+   [ qr,^todo/.*, => 'root/todo'],
+);
+
+### Missing TODO!!!
+
+my @langs = split /,/, $hash{langs};
+
+my %base = map { ("root/$_" => 1) } (@langs, qw( lock descrmatch config aliases users langs todo) );
+my( @remove, @archive );
+foreach my $key (keys %hash)
+{
+  for my $r (@dependancies)
+  {
+    my($regex,$subst) = @$r;
+    if( $key =~ /$regex/ )
+    {
+      my $depend = eval '"'.$subst.'"';
+
+#      print "$key => $depend\n";
+      next if exists $base{$depend};;
+
+      if( not defined $hash{$depend} )
+      { push @remove, $key; last }
+    }
+  }
+  if( $key =~ m,^(\w+)/logs/(\d+)/([\w.+-]+)$, )
+  {
+    my( $lang, $time, $package ) = ($1,$2,$3);
+    if( $time < $ARCHIVE_CUTOFF )
+    {
+      push @archive, $key;
+    }
+  }
+}
+
+untie %hash;
+
+exit if scalar(@remove) == 0;
+
+tie %hash,  'DB_File::Lock', $db_hash, O_RDWR, 0666, $DB_BTREE, "write"
+  or die "Cannot tie $db_hash ($!)\n";
+
+foreach my $key (@remove)
+{
+  print "Removing: $key\n";
+#  delete $hash{$key};
+}
+foreach my $key (@archive)
+{
+  print "Archiving: $key\n";
+}
+
+untie %hash;
+
