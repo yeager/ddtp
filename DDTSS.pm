@@ -5,7 +5,11 @@ use Text::Iconv;
 use Mail::Sender;
 use Algorithm::Diff qw(compact_diff);
 
-chdir '/home/kleptog/perl/ddtss2' or die;
+use ddts_lib;
+
+my $COUNT = 0;
+
+chdir '/org/ddtp.debian.net/ddtss' or die;
 my $db_hash = "ddtss2.db";
 
 my %hash;
@@ -544,6 +548,8 @@ sub process_incoming
     
   }
   
+  my $from;
+  $db->get("config/clientemail",$from);
   DDTSS_Close($db);
 
   if( -t STDERR )
@@ -560,42 +566,116 @@ sub process_incoming
   {
     while( $min{$lang} > $queue{$lang} )
     {
-      $db = DDTSS_Open_Write();
-      
-      my $sender = setup_email_connection($db);
-      
-      # Send mail
-      eval {
-        $sender->MailMsg({subject => "GET 1 $lang.UTF-8 noguide", msg => "NT"});
-        -t STDERR and print STDERR "Sent request for new translation (lang $lang)\n";
-      };
-      if( not $@ )
-      {
-        # Record time sent
-        $db->put("$lang/requests/".time(), time() );
-      }  
-      else
-      {
-        -t STDERR and print STDERR "Send email failed ($@)\n";
-      }
-      
-      DDTSS_Close($db);
+      get_untrans( $lang, $from );
       $queue{$lang}++;
     }
   }
 }
 
+sub submit_one_package
+{
+  my($lang,$package);
+
+  $lang =  shift(@_);
+  $package =  shift(@_);
+
+  my $db = DDTSS_Open_Write();
+
+  # Get details of translation
+  my( $short,$long,$data,$trans,$owner,$reviewers,$owner_email );
+  $db->get("$lang/packages/$package/short", $short );
+  $db->get("$lang/packages/$package/long", $long );
+  $db->get("$lang/packages/$package/data", $data );
+  $db->get("$lang/packages/$package/owner", $owner );
+  $db->get("$lang/packages/$package/reviewers", $reviewers );
+  if( $db->get("aliases/$owner", $owner_email ) ) 
+  {
+    $db->get("config/clientemail",$owner_email);
+  }
+  
+  $reviewers ||= '';
+
+  # Replace any middle dots with non-breaking spaces. Workaround for buggy browsers
+  $long =~ s/\xC2\xB7/\xC2\xA0/g; 
+  $short =~ s/\xC2\xB7/\xC2\xA0/g;
+    
+  # Substitute translated description in, for logs
+  unless( $data =~ s/^Description-[\w.-]+:(( .*)?\n)+#/Description-$lang.UTF-8: $short\n$long\n#/m )
+  {
+    -t STDERR and print STDERR "Substitution failed for $package, not sending ($data)\n";
+    next;
+  }
+
+  # Extract description for submitting to db
+  my $description = $data;
+  unless( $description =~ s/.*^Description: ((.*?)\n.*)^Description-.*/$1/ms )
+  {
+    -t STDERR and print STDERR "Substitution failed for $package, not sending ($description)\n";
+    return;
+  }
+  my $newshort = $2;
+  $trans = "$short\n$long\n";
+
+  # Add our data
+  eval {
+    $status_text = "";
+    if (add_description_to_db($owner_email, $description, $trans, $lang) eq -1) 
+    { die "failed\n" ;}
+
+  };
+  $status_text = "Directly inserted into DB\n\n----- start:\n".
+                 "Description: $newshort\n".
+                 "Description-$lang: $short\n".
+                 $status_text."\n$@----- end:\n";
+  if( not $@ )
+  {
+    $db->put( "todo/in-log/$$.".time().".$COUNT", $status_text );
+    $COUNT++;
+    $data = "# Creator: $owner\n# Reviewers: $reviewers\n".$data;
+    -t STDERR and print STDERR "Sent updated description for $package ($lang)\n";
+    # If worked, store result
+    $db->put("$lang/done/$package", $data);
+    $db->del("$lang/packages/$package");
+    $db->del("$lang/packages/$package/short");
+    $db->del("$lang/packages/$package/owner");
+    $db->del("$lang/packages/$package/long");
+    $db->del("$lang/packages/$package/data");
+    $db->del("$lang/packages/$package/reviewers");
+    $db->del("$lang/packages/$package/timestamp");
+    $db->del("$lang/packages/$package/oldshort");
+    $db->del("$lang/packages/$package/oldlong");
+    $db->del("$lang/packages/$package/iter");
+    $db->del("$lang/packages/$package/comment");
+    $db->del("$lang/packages/$package/log");
+  }                                                             
+  else
+  {
+    $db->put( "todo/in-log/$$.".time().".$COUNT", $status_text );
+    $COUNT++;
+    print STDERR "add to db failed ($@)\n";
+  }
+
+  DDTSS_Close($db);
+  
+  # Process the above generated TODO
+  process_todo();
+}
+    
+#    print "===\n$data\n===\n";
 # Go through the reviewed translations and send them if they've got enough reviews
 sub process_reviewed
 {
   my $db = DDTSS_Open_Read();
 
-  my ($key, $value);
+  my ($key, $value, $langs);
   my (@todo,@pending);
 
-  my $langs;
-  $db->get("langs", $langs);
-
+  $langs = shift;
+  if( not defined $langs )
+  {
+    $db->get("langs", $langs);
+  }
+  
   my @langs = split /,/,$langs;
   
   for my $lang (@langs)
@@ -644,77 +724,13 @@ sub process_reviewed
 #  -t STDERR and print STDERR "Send the following: @{[ map { qq:$_->[1]($_->[0]): } @todo ]}\n";
 #  return;
   
-  $db = DDTSS_Open_Write();
-  
-  my $sender = setup_email_connection($db);
   
   for my $p (@todo)
   {
     my($lang,$package) = @$p;
     
-    # Get details of translation
-    my( $short,$long,$data,$owner,$reviewers );
-    $db->get("$lang/packages/$package/short", $short );
-    $db->get("$lang/packages/$package/long", $long );
-    $db->get("$lang/packages/$package/data", $data );
-    $db->get("$lang/packages/$package/owner", $owner );
-    $db->get("$lang/packages/$package/reviewers", $reviewers );
-    
-    $reviewers ||= '';
-  
-    # Replace any middle dots with non-breaking spaces. Workaround for buggy browsers
-    $long =~ s/\xC2\xB7/\xC2\xA0/g; 
-    $short =~ s/\xC2\xB7/\xC2\xA0/g;
-      
-    # Temporary hack:
-#    $data =~ s/^' Es/ Es/m;
-    
-    # Substitute translated description in
-    unless( $data =~ s/^Description-[\w.-]+:(( .*)?\n)+#/Description-$lang.UTF-8: $short\n$long\n#/m )
-    {
-      -t STDERR and print STDERR "Substitution failed for $package, not sending ($data)\n";
-      next;
-    }
-
-    # Add our data
-    $data = "# Creator: $owner\n# Reviewers: $reviewers\n".$data;
-    eval {
-      $sender->OpenMultipart();
-      $sender->Body({msg =>"Message from a DDTSS\n"});
-      $sender->Part({description => "Translation of $package, language $lang",
-                     ctype => 'application/debian-dt',
-                     encoding => 'Base64',
-                     disposition => 'attachment; filename="new.ddtp"',
-                     msg => $data });
-      $sender->Close;
-    };
-    if( not $@ )
-    {
-      -t STDERR and print STDERR "Sent updated description for $package ($lang)\n";
-      # If worked, store result
-      $db->put("$lang/done/$package", $data);
-      $db->del("$lang/packages/$package");
-      $db->del("$lang/packages/$package/short");
-      $db->del("$lang/packages/$package/owner");
-      $db->del("$lang/packages/$package/long");
-      $db->del("$lang/packages/$package/data");
-      $db->del("$lang/packages/$package/reviewers");
-      $db->del("$lang/packages/$package/timestamp");
-      $db->del("$lang/packages/$package/oldshort");
-      $db->del("$lang/packages/$package/oldlong");
-      $db->del("$lang/packages/$package/iter");
-      $db->del("$lang/packages/$package/comment");
-      $db->del("$lang/packages/$package/log");
-    }                                                             
-    else
-    {
-      -t STDERR and print STDERR "Send email failed ($@)\n";
-    }
-    
-#    print "===\n$data\n===\n";
+    submit_one_package($lang,$package);
   }
-  
-  DDTSS_Close($db);
 }
 
 # Process stuff in the todo area
@@ -864,30 +880,6 @@ sub process_data
   $db->del($key);
 
   DDTSS_Log( $db, "$lang/packages/$package/log", time()." processed from todo" );
-}
-
-# Setup Mail::Sender object
-sub setup_email_connection
-{
-  my $db = shift;
-  my ($from,$to,$mailserver,$emaildebug);
-  $db->get("config/clientemail",$from);
-  $db->get("config/serveremail",$to);
-  $db->get("config/mailserver",$mailserver);
-  $db->get("config/debugemail",$emaildebug);
-  
-  if( not defined $mailserver )
-  { $mailserver = "127.0.0.1" }
-  
-  my $sender = new Mail::Sender { smtp => $mailserver, 
-                                 from => $from, 
-                                 to => $to, 
-#                                 to => "<ddtss\@kleptog.org>", 
-                                 subject => 'nothing', 
-                                 on_errors => 'die',
-                                 (defined $emaildebug ? (bcc => $emaildebug) : ()) };
-                               
-  return $sender;
 }
 
 1;

@@ -3,8 +3,7 @@
 use strict;
 
 # This is the installation directory
-use lib '/home/kleptog/perl/ddtss2';
-use lib '.';
+use lib '/org/ddtp.debian.net/ddtss';
 use DDTSS;
 use LWP::Simple;
 #use Text::Iconv;
@@ -12,7 +11,7 @@ use CGI qw/escapeHTML/;
 use Encode;
 
 $ENV{TZ} = "Europe/Amsterdam";
-my $stylesheet = "/ddtss.css";
+my $stylesheet = "/ddtss/ddtss.css";
 my @html_headers = ( -encoding => "UTF-8", -style => {-src => $stylesheet} );
 
 my $q = new CGI;
@@ -381,6 +380,8 @@ sub translate_display
     {
       DDTSS_Unlock( $db, "$lang/packages/$package", $user );
       DDTSS_Close($db);
+
+      process_reviewed($lang);
       goto_main_display("Translation for $package submitted");
       exit;
     }
@@ -502,6 +503,7 @@ sub forreview_display
       }
     }
     DDTSS_Close($db);
+    process_reviewed($lang);
     goto_main_display("Translation for $package reviewed");
     exit;
   }
@@ -815,27 +817,6 @@ sub fetch_translation
     exit(1);
   }
   
-  my $package = $q->param('package');
-  if( not defined $package or $package !~ /^[\w+.-]+$/ )
-  {
-    # Use the getone command to retreive a single untranslated description now
-    my $url = "http://ddtp.debian.net/ddt.cgi?getone=$lang";
-    my $data = get($url);
-    if( not defined $data )
-    {
-      display_error("Couldn't fetch an untranslated description: $url");
-    }
-    
-    if($data =~ /ddt.cgi\?desc_id=(\d+)/)
-    {
-      $package = $1;
-    }
-    else
-    {
-      display_error("Failed to fetch an untranslated description: $url");
-    }
-  }
-  
   my $db = DDTSS_Open_Read();
 
   my $requirelogin = 0;
@@ -845,78 +826,50 @@ sub fetch_translation
     display_error("Must be logged in for this to work");
   }
   
+  my $package = $q->param('package');
+  my $force = defined $q->param("force");
+  
+  my $email;
+  if( $db->get("aliases/$user", $email ) ) 
+  {
+    $db->get("config/clientemail", $email);
+  }
+
   DDTSS_Close($db);
 
-  my $desc_id;
+  my $data;
+  eval {
+    $data = get_untrans( $lang, $email, $package, $force );
+  };
   
-  my($url,$data);
-  
-  if( $package =~ /^\d+$/ )
+  # Any error/warning procuded, display it
+  if( $@ )
   {
-    $desc_id = $package;
+    display_error($@);
   }
-  else
-  {
-    $url = "http://ddtp.debian.net/ddt.cgi?package=".$q->escape($package);
-    $data = get($url);
-    if( not defined $data )
-    {
-      display_error("Couldn't fetch package information at: $url");
-    }
-    
-    $desc_id = 0;
-    while($data =~ /ddt.cgi\?desc_id=(\d+)/g)
-    {
-      if( $1 > $desc_id )
-      { $desc_id = $1 }
-    }
-  }  
-  if( $desc_id == 0 )
-  {
-    display_error("Couldn't extract desc_id from: $url");
-  }
-  
-  $url = "http://ddtp.debian.net/ddt.cgi?desc_id=$desc_id";
-  $data = get($url);
   if( not defined $data )
   {
-    display_error("Couldn't fetch package information at: $url");
-  }
-  if( not defined $q->param('force') and $data =~ m,href="ddt.cgi?desc_id=$desc_id&language=$lang", )
-  {
-    display_error("Translation for package $package not out of date, skipping");
+    display_error("Couldn't fetch an untranslated description for $lang");
   }
 
-  $url = "http://ddtp.debian.net/ddt.cgi?desc_id=$desc_id&getuntrans=$lang";  
-  $data = get($url);
-
-  -t STDERR and print STDERR "URL: $url\n";
-  
   if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/)
   {
-    display_error("Couldn't fetch package description from: $url");
+    display_error("Couldn't fetch package description");
   }
 
   if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m )
   { display_error( "Fetched description didn't contain package name" ) }
   my $fetch_package = $1;
-  
-  # If requested by id, extract package name
-  if( $package eq $desc_id )
-  {
-    $package = $fetch_package;
-  }
-  elsif( $package ne $fetch_package )
-  { display_error( "Fetched description contains incorrect package name ($package != $fetch_package)" ) }
+  $package = $fetch_package;
   
   eval {
     my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
   };
   if($@)
   {
-    print STDERR "Encoding error reading $url ($@)\n";
+    print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package (desc_id=$desc_id)");
+    display_error("Encoding error retreiving data for package $package");
   }
 
   $db = DDTSS_Open_Write();
@@ -950,7 +903,7 @@ sub fetch_translation
   print $q->header( -type =>'text/html', -refresh => "5; url=$self/$path/$package" ),
         $q->start_html( -title => "DDTSS", @html_headers ),
         
-        $q->h1("Package $package successfully fetched"),
+        $q->h1("Fetched $package successfully"),
         $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
         $q->end_html();
         

@@ -1,5 +1,12 @@
 #!/usr/bin/perl -w
 
+# This process is nowhere near as important as it used to be. It used to be
+# the script that handled incoming emails and processed them into the DB
+# file. Now because the DDTSS can directly access the DDTP database, all the
+# stuff happens directly. Currently it's here to handle the keeping up the
+# number of translaions for languages. However, there are better ways to do
+# that and so eventually this program will completely disappear.
+
 use strict;
 use warnings;
 
