@@ -29,18 +29,7 @@ ddtss-cgi
 ---------
 
 This is the actual CGI script that talks to the user. You need to make a
-symlink to it from somewhere the webserver can see it. Also, currently it
-requires the webserver to have setup authentication, something like the
-following in the apache config will do:
-
-<Files ddtss-cgi>
-AuthType Basic
-AuthName "DDTSS"
-AuthUserFile /path/to/ddtss/passwords
-Require valid-user
-</Files>
-
-The passwords file is like one created use htpasswd.
+symlink to it from somewhere the webserver can see it. 
 
 ddtss-receive
 -------------
