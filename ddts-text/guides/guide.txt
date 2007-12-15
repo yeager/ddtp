@@ -1,0 +1,49 @@
+Hello
+
+
+This is an automatic mail from "Debian Description Translation Server".
+Several translators can translate the package description and the server
+coordinate their works.
+
+
+The email address from server:     pdesc@ddtp.debian.net
+The master of the server:          Michael Bramer <grisu@debian.org>
+Homepage:                          http://ddtp.debian.net/
+
+
+Supported <langpostfix> are now:
+  da (Danish)
+  de (German)
+  cs (Czech)
+  fr (French)
+  hu (Hungarian)
+  it (Italian)
+  ja (Japanese)
+  nl (Dutch)
+  pl (Polish)
+  pt_BR (Brazilian Portuguese)
+  ru (Russian)
+  sk (Slovak)
+  sv (Swedish)
+  uk (Ukrainian)
+  es (Spanish)
+  eo (Esperanto)
+  fi (Finnish)
+  ko (Korean)
+  ca (Catalan)
+
+
+Notes:
+
+ * Give server commands in the Subject line
+ * Send data as attachment to the server
+
+ Possible commands:
+  - GET 2 <langpostfix>.<encoding>
+    request two untranslated descriptions
+    you can insert other values (1-) instead the "2".
+  - noguide
+    don't print this guide in the server answer
+  - nothing
+    don't send new descriptions, status etc.
+

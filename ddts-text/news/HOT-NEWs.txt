@@ -1,0 +1,6 @@
+Tue Jul 31 11:13:41 CEST 2007
+  We have some downtime. If you send mails to the server and don't got a
+  answer, please resend your mail.
+
+Sun Jul 15 23:33:04 CEST 2007
+  If you have questions or problems ask: debian-i18n@lists.debian.org

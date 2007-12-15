@@ -1,0 +1,3 @@
+Do Aug 10 17:04:03 UTC 2006
+
+  Don't use sv_SE, use only sv
