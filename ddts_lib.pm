@@ -324,10 +324,10 @@ sub get_untrans
 		$body = get_untrans_file_from_db($lang_postfix,$from,@files);
 	} elsif( not $found ) {
 		status "ERROR: The server doesn't find a package with this name ($package)!";
-		die "No package found\n";
+		die "Package $package not found\n";
 	} else {
 		status "WARNING: All found desriptions skipped (force=$force)";
-		die "No untranslated package found\n";
+		die "All descriptions for package $package already translated\n";
 	}
 	return ($body);
 }
