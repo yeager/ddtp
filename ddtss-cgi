@@ -191,8 +191,10 @@ sub display_langlist
         $q->p("More information about the DDTP and the DDTSS can be found ", $q->a({-href => 'http://www.debian.org/international/l10n/ddtp'},"here")."." );
   print $q->h1("Select a language:"),
         $q->p("Note: These stats only count what is done via the DDTSS. Anything sent directly to the email server is not counted.",
-              "For other stats, see the ", $q->a( { -href => "http://ddtp.debian.net/" }, "DDTP website" )." or my ". 
-                                           $q->a({-href => 'http://svana.org/kleptog/temp/ddts-stats.html'}, "DDTP stats page")."."),
+              "For other stats, see the ", $q->a( { -href => "/" }, "DDTP website" )." or translated description stats for ". 
+                                           $q->a({-href => '/stats/stats-etch.html'},  "etch").", ".
+                                           $q->a({-href => '/stats/stats-lenny.html'}, "lenny")." and ".
+                                           $q->a({-href => '/stats/stats-sid.html'},   "sid")."."),
         $q->start_table( {-class => 'langlist'} ),
         $q->col( { -width => '150px' } ) x 4,
         $q->TR( $q->th(["Language", "Pending translation", "Pending review", "Sent"]) ),
@@ -233,14 +235,23 @@ sub main_display
   $forreview = [ grep { $_->[2] } @$forreview ];
   
   my $requirelogin = 0;
+  my $minuntranslated = 5;
   $db->get("$lang/config/requirelogin", $requirelogin );
+  $db->get("$lang/config/minuntranslated", $minuntranslated );
 
+  # We're looking at the untranslated packages. They're either busy, or not
+  # busy. What we want to do is trigger an extra output if the number of
+  # *not* busy translations is less than minuntranslated.
+  
+  # So we test if "minuntranslated - not busy packages > 0"
+  $minuntranslated -= scalar(map { not $_->[2] } @$untranslated);
   DDTSS_Close($db);
   
   print $q->header( -type =>'text/html', -charset => "UTF-8", -refresh => "240; url=$self", -expires => '+10s', -cookie => $usercookie ),
         $q->start_html( -title => "DDTSS ($lang)", @html_headers, -xbase => "http://$http_host$self/" );
 
   print $q->h1("DDTSS for $lang");
+  print $q->p("<div style='color: #ff0000'>The DDTSS has moved to a new system. Please report any issues to the mailing list</div>");
   print $q->p("The DDTSS is a queue-based system. New translations are automatically fetched only when there are only a few pending translation. Translations will only be sent off after they have received a certain amount of review. New translations will be fetched in priority order, so the goal is to get your priority numbers as low as possible!");
   print $q->p("The rate of getting new descriptions to translate is not automatic. If you find you keep running low on things to translate, ask me to increase it.");
   print $q->p( $q->a({-href => 'http://www.debian.org/international/l10n/ddtp#rules'}, "Common translation rules") );
@@ -250,9 +261,9 @@ sub main_display
     print $q->p( "Note: this language requires a login to do edits. Please sign up to the language mailing list to learn the procedures before doing anything." );
   }
   my $extra = "";
-  if( scalar( grep { ! $_->[2] } @$untranslated ) == 0 )
+  if( $minuntranslated > 0 )
   {
-    $extra = $q->br().$q->a( {href=>"fetch"}, "Fetch new description" )." (may take some time)";
+    $extra = $q->br().$q->a( {href=>"fetch"}, "Fetch new description" );
   }
   print "<div class=untranslated>\n",
         $q->h2("Pending translation", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
@@ -356,8 +367,19 @@ sub translate_display
   { display_error("Translation $package locked, sorry...\n" ) }
   
   my $state;
+  # If we get here, we try to do the right thing and try to fetch it again
+  # if it is not translated. This is nice for external sites. It should not
+  # be used by bots though!!! This isn't for the external version because of
+  # the lag between submission and acceptance.
   if( $db->get("$lang/packages/$package", $state) )
-  { display_error("Package translation for $package gone, sorry...\n" ) }
+  {
+    print $q->header( -type =>'text/html', -refresh => "1; url=$self/fetch?package=$package" ),
+          $q->start_html( -title => "DDTSS", @html_headers ),
+
+          $q->h1("Fetching package $package for translation, please wait..."),
+          $q->end_html();
+          exit;
+  }
   
   if( $state =~ /^forreview/ )
   {
@@ -371,7 +393,7 @@ sub translate_display
   # New fetch the raw data
   if( $db->get($key, $data) )
   { display_error("Package translation for $package gone, sorry...\n" ) }
-
+#  print STDERR "line 374\n";
   my $msg;
   if( defined $q->param("submit") )
   {
@@ -380,7 +402,7 @@ sub translate_display
     {
       DDTSS_Unlock( $db, "$lang/packages/$package", $user );
       DDTSS_Close($db);
-
+#      print STDERR "line 383\n";
       process_reviewed($lang);
       goto_main_display("Translation for $package submitted");
       exit;
@@ -849,7 +871,7 @@ sub fetch_translation
   }
   if( not defined $data )
   {
-    display_error("Couldn't fetch an untranslated description for $lang");
+    display_error("Couldn't fetch an untranslated description: $lang, $email, $package");
   }
 
   if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/)
