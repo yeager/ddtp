@@ -392,6 +392,7 @@ sub get_request_untrans
 	} else {
 		status "ERROR: The server doesn't find a package",
 			      "with this name!";
+		$count = 0;
 	}
 
 	debug	"count = $count";
@@ -454,7 +455,7 @@ sub recode_file
 
 	my $text="";
 
-	open (FILE, "<$file") or suicide "open $file failed";
+	open (FILE, "<$file") or suicide "open $file ($!) failed";
 	while (<FILE>) {
 		$text.= $_;
 	}
@@ -469,7 +470,7 @@ sub recode_file
 		$text=~ s/^Description-$lang_postfix:/Description-$lang_postfix.$to_charset:/gm; 
 		$text=~ s/^Description-$lang_postfix.$from_charset:/Description-$lang_postfix.$to_charset:/gm; 
 	
-		open (FILE, ">$file") or suicide "open $file failed";
+		open (FILE, ">$file") or suicide "open $file ($!) failed";
 		print FILE $text;
 		close FILE;
 	}
@@ -1170,10 +1171,10 @@ sub mailparser () {
 				unlink $new_file;			# delete it if it already exists
 				if ($2) {
 					$count = &get_request_untrans($package, $new_file, $lang_postfix, $from);
-					&recode_file($new_file, $lang_postfix, "UTF-8", $desc_charset) if $desc_charset;
-					&recode_file($new_file, $lang_postfix, "UTF-8", $charset{$lang_postfix} || "UTF-8" ) if not $desc_charset;
 				} else {
 					$count = &get_some_untrans($count,  $new_file, $lang_postfix, $from, $section);
+				}
+				if( $count ) {
 					&recode_file($new_file, $lang_postfix, "UTF-8", $desc_charset) if $desc_charset;
 					&recode_file($new_file, $lang_postfix, "UTF-8", $charset{$lang_postfix} || "UTF-8" ) if not $desc_charset;
 				}
