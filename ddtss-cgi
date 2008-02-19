@@ -857,6 +857,26 @@ sub fetch_translation
     $db->get("config/clientemail", $email);
   }
 
+  my $temp;
+  if( not $force and $db->get( "$lang/packages/$package", $temp ) == 0 )
+  {
+    if( $db->get( "$lang/packages/$package/owner", $temp ) == 0 )  
+    {
+      $path = "forreview";
+    }
+    else
+    {
+      $path = "translate";
+    }
+    print $q->header( -type =>'text/html', -refresh => "5; url=$self/$path/$package" ),
+          $q->start_html( -title => "DDTSS", @html_headers ),
+          
+          $q->h1("$package was already in system"),
+          $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
+          $q->end_html();
+    exit;
+  }
+
   DDTSS_Close($db);
 
   my $data;
@@ -896,7 +916,6 @@ sub fetch_translation
 
   $db = DDTSS_Open_Write();
 
-  my $temp;
   my $path;
   # If we already have this package in the system, overwrite untranslated...
   if( $db->get( "$lang/packages/$package/data", $temp ) == 0 )
