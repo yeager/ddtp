@@ -301,6 +301,7 @@ sub get_untrans
 
 	my $description_id;
 	my $found = 0;
+	my $locked = 0;
 
 	while(($description_id) = $sth->fetchrow_array) {
 	  # If not in force mode we need to check that this isn't translated
@@ -318,6 +319,15 @@ sub get_untrans
 	    push @files, $description_id;
 	    last;
 	  }
+	  else 
+	  { 
+	    $locked = 1;
+	    if( $force )
+	    {
+  	      push @files, $description_id;
+  	      last;
+	    }
+	  }
 	}
 	my $body;
 	if ($#files >= 0) {
@@ -325,8 +335,11 @@ sub get_untrans
 	} elsif( not $found ) {
 		status "ERROR: The server doesn't find a package with this name ($package)!";
 		die "Package $package not found\n";
+	} elsif( $locked ) {
+		status "WARNING: All found descriptions locked (force=$force)";
+		die "All descriptions for package $package already fetched by others\n";
 	} else {
-		status "WARNING: All found desriptions skipped (force=$force)";
+		status "WARNING: All found descriptions skipped (force=$force)";
 		die "All descriptions for package $package already translated\n";
 	}
 	return ($body);
