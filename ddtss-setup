@@ -5,8 +5,8 @@
 
 use strict;
 
-my @langs = qw(da de es fi fr hu it ja km_KH nl pl sv zh_CN pt pt_BR eo zh_TW ca cs vi ml ru sk);
-my @disabled_langs = qw(uk ko go);
+my @langs = qw(da de es fi fr hu it ja km_KH nl pl sv zh_CN pt pt_BR eo zh_TW ca cs uk vi ml ru sk);
+my @disabled_langs = qw(ko go);
 
 use DB_File::Lock;
 my %hash;
