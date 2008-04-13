@@ -719,6 +719,7 @@ sub submit_translation
   
   $short =~ s/^\s+//;
   $short =~ s/\s+$//;
+  $short =~ s/\s+/ /g;
   $long =~ s/\s+$//;   # Trailing newlines
   $long =~ s/\r\n?/\n/g;   # Fix line endings
   $long =~ s/^[ \t]*$/./mg;  # Don't use \s because that matches \n
