@@ -1004,7 +1004,7 @@ sub display_createlogin
     my $alias = $q->param("alias");
     my $realname = $q->param("realname");
     
-    if( $email !~ /^[A-Z0-9._%-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i )
+    if( $email !~ /^[A-Z0-9._+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i )
     { display_error( "Dodgy email address, try again" ) }
     if( $alias !~ /^\w{6,}$/ )
     { display_error( "Aliases are numbers, letters and underscore and at least 4 letters long, thanks" ) }
