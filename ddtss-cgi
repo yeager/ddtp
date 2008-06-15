@@ -851,6 +851,8 @@ sub fetch_translation
   }
   
   my $package = $q->param('package');
+  $package =~ s/[^\w.+-]//g;  # Clean out nasty characters
+  
   my $force = defined $q->param("force");
   
   my $email;
