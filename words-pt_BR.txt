@@ -1,0 +1,30 @@
+applet	miniaplicativo
+backend	(Sugestão: mecanismo)
+binding	vínculo
+boot	inicialização
+bug tracking system	sistema de acompanhamento de bugs
+character	caractere
+character set	conjunto de caracteres
+copyright	copyright
+crossplatform	interplataforma
+cross-platform	interplataforma
+Custom Debian Distribution	Distribuição Debian Personalizada
+daemon	daemon
+desktop environment	ambiente de área de trabalho
+download	baixar
+dummy package	pacote fictício ("dummy")
+framework	infra-estrutura
+frontend	interface
+hardware	hardware
+homepage	Página web
+preseed	pré-configuração
+pre-seed	pré-configuração
+raw	não processado
+runtime	execução
+shell	shell
+software	software
+standalone	autônomo
+toolkit	kit de ferramentas
+website	site web
+web site	site web
+X Window System	X Window System
