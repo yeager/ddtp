@@ -272,7 +272,10 @@ while read f; do
 		rm -f $PACKAGES_LISTS_DIR/tmp.pkgs
 
 		# Check encoding
-		iconv -f utf-8 -t utf-8 < $f > /dev/null 2>&1
+		iconv -f utf-8 -t utf-8 < $f > /dev/null 2>&1 || {
+			echo "$f is not an UTF-8 file" >&2
+			exit 1
+		}
 
 		# We do not check if the md5 in Translation-$lang are
 		# correct.
