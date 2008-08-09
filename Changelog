@@ -1,3 +1,11 @@
+2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* ddtp_i18n_check.sh: run with set -u.
+	* ddtp_i18n_check.sh: Add "|| false" at the end of the "while
+	read". The while will just fail if an internal check "exit 1", but
+	the script is not exited. "|| false" makes the script fail (and
+	exit) in that case.
+
 2008-08-08  Nicolas François  <nicolas.francois@centraliens.net>
 
 	Thanks for the patience of Felipe Augusto van de Wiel and Michael

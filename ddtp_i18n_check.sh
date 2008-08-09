@@ -11,7 +11,7 @@
 # On Debian systems, you can find the full text of the license in
 # /usr/share/common-licenses/GPL-2
 
-set -e
+set -eu
 export LC_ALL=C
 
 # This must be defined to either 0 or 1
@@ -303,7 +303,9 @@ while read f; do
 		echo "Neither a file or directory: $f" >&2
 		exit 1
 	fi
-done
+done || false
+# The while will just fail if an internal check "exit 1", but the script
+# is not exited. "|| false" makes the script fail (and exit) in that case.
 
 echo "$dists_parent_dir structure validated successfully ($(date +%c))"
 
