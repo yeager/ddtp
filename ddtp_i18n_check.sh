@@ -12,6 +12,7 @@
 # /usr/share/common-licenses/GPL-2
 
 set -e
+export LC_ALL=C
 
 # This must be defined to either 0 or 1
 # When DEBUG=0, fail after the first error.
@@ -102,6 +103,9 @@ has_valid_fields () {
 	hvf_lang=${hvf_file/*-}
 
 awk "
+function print_status () {
+	printf (\"p: %d, m: %d, s: %d, l: %d\n\", package, md5, s_description, l_description)
+}
 BEGIN {
 	package       = 0 # Indicates if a Package field was found
 	md5           = 0 # Indicates if a Description-md5 field was found
@@ -118,7 +122,8 @@ BEGIN {
 		    || (0 != md5)           \
 		    || (0 != s_description) \
 		    || (0 != l_description)) {
-			printf (\"Wrong fields ordering in $hvf_file (line %d)\n\", NR)
+			printf (\"Package field unexpected in $hvf_file (line %d)\n\", NR)
+			print_status()
 			failed = 1
 			if ($DEBUG) { failures++ } else { exit 1 }
 		}
@@ -134,7 +139,8 @@ BEGIN {
 		    || (0 != md5)           \
 		    || (0 != s_description) \
 		    || (0 != l_description)) {
-			printf (\"Wrong fields ordering in $hvf_file (line %d)\n\", NR)
+			printf (\"Description-md5 field unexpected in $hvf_file (line %d)\n\", NR)
+			print_status()
 			failed = 1
 			if ($DEBUG) { failures++ } else { exit 1 }
 		}
@@ -150,7 +156,8 @@ BEGIN {
 		    || (1 != md5)           \
 		    || (0 != s_description) \
 		    || (0 != l_description)) {
-			printf (\"Wrong fields ordering in $hvf_file (line %d)\n\", NR)
+			printf (\"Description-$hvf_lang field unexpected in $hvf_file (line %d)\n\", NR)
+			print_status()
 			failed = 1
 			if ($DEBUG) { failures++ } else { exit 1 }
 		}
@@ -165,7 +172,8 @@ BEGIN {
 		if (   (1 != package)       \
 		    || (1 != md5)           \
 		    || (1 != s_description)) {
-			printf (\"Wrong fields ordering in $hvf_file (line %d)\n\", NR)
+			printf (\"Long description unexpected in $hvf_file (line %d)\n\", NR)
+			print_status()
 			failed = 1
 			if ($DEBUG) { failures++ } else { exit 1 }
 		}
@@ -182,7 +190,9 @@ BEGIN {
 		    || (1 != md5)           \
 		    || (1 != s_description) \
 		    || (1 != l_description)) {
-			printf (\"Fields missing in $hvf_file (line %d)\n\", NR)
+			printf (\"End of block unexpected in $hvf_file (line %d)\n\", NR)
+			print_status()
+			failed = 1
 			if ($DEBUG) { failures++ } else { exit 1 }
 		}
 	}
@@ -197,23 +207,27 @@ BEGIN {
 
 # Anything else: fail
 {
-	printf (\"Invalid field \$0 in $hvf_file (line %d)\n\", NR)
+	printf (\"Unexpected line '\$0' in $hvf_file (line %d)\n\", NR)
+	print_status()
 	failed = 1
 	if ($DEBUG) { failures++ } else { exit 1 }
 }
 
 END {
-	# They must be all set to 0 or all set to 1
-	if (   (   (0 == package)        \
-	        || (0 == md5)            \
-	        || (0 == s_description)  \
-	        || (0 == l_description)) \
-	    && (   (0 != package)        \
-	        || (0 != md5)            \
-	        || (0 != s_description)  \
-	        || (0 != l_description))) {
-		printf (\"Fields missing in $hvf_file (line %d)\n\", NR)
-		exit 1
+	if (0 == failed) {
+		# They must be all set to 0 or all set to 1
+		if (   (   (0 == package)        \
+		        || (0 == md5)            \
+		        || (0 == s_description)  \
+		        || (0 == l_description)) \
+		    && (   (0 != package)        \
+		        || (0 != md5)            \
+		        || (0 != s_description)  \
+		        || (0 != l_description))) {
+			printf (\"End of file unexpected in $hvf_file (line %d)\n\", NR)
+			print_status()
+			exit 1
+		}
 	}
 
 	if (failures > 0) {
@@ -259,12 +273,11 @@ while read f; do
 		# Check that every packages in Translation-$lang exists
 		grep "^Package: " $f | cut -d' ' -f 2 | sort -u > $PACKAGES_LISTS_DIR/tmp.pkgs
 		case "$f" in
-			"*$STABLE*")   t="$STABLE";;
-			"*$TESTING*")  t="$TESTING";;
-			"*$UNSTABLE*") t="$UNSTABLE";;
+			*/$STABLE/*)   t="$STABLE";;
+			*/$TESTING/*)  t="$TESTING";;
+			*/$UNSTABLE/*) t="$UNSTABLE";;
 		esac
-		diff $PACKAGES_LISTS_DIR/$t.pkgs $PACKAGES_LISTS_DIR/tmp.pkgs | grep -q -m1 "^>"
-		if [ "$?" != "0" ]; then
+		if diff $PACKAGES_LISTS_DIR/$t.pkgs $PACKAGES_LISTS_DIR/tmp.pkgs | grep -q "^>"; then
 			rm -f $PACKAGES_LISTS_DIR/tmp.pkgs
 			echo "$f contains packages which are not in $t" >&2
 			exit 1
@@ -291,4 +304,6 @@ while read f; do
 		exit 1
 	fi
 done
+
+echo "$dists_parent_dir structure validated successfully ($(date +%c))"
 

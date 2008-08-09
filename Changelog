@@ -1,0 +1,16 @@
+2008-08-08  Nicolas François  <nicolas.francois@centraliens.net>
+
+	Thanks for the patience of Felipe Augusto van de Wiel and Michael
+	Bramer.
+	* ddtp_i18n_check.sh: Add indication and date in case of success
+	* ddtp_i18n_check.sh: Move the diff | grep inside the if (failures
+	caused the script to exit).
+	* ddtp_i18n_check.sh: Add slashes to match suite name more
+	strictly.
+	* ddtp_i18n_check.sh: Run the script in C locale.
+	* ddtp_i18n_check.sh: Enhance the error messages from the
+	has_valid_fields() function.
+
+2008-08-08  Nicolas François  <nicolas.francois@centraliens.net>
+
+	Initial release.
