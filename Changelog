@@ -1,5 +1,10 @@
 2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* new_test_unit.sh: Added script to create a new tests unit based
+	on pristine.
+
+2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* testsuite.sh: Make the testsuite generate some $test.log and
 	output a simple list of tests which succeeded and failed.
 	* testsuite.sh: Remove the .log files at the beginning.
