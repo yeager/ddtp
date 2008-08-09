@@ -1,5 +1,9 @@
 2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* testsuite.sh: Added Copyright and license header.
+
+2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* new_test_unit.sh: Added script to create a new tests unit based
 	on pristine.
 
