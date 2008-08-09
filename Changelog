@@ -1,5 +1,11 @@
 2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* checks: ddtp_i18n_check.sh moved to the checks/ directory
+	* tests: testsuite, testsuite.sh, and new_test_unit.sh moved to
+	tests.
+
+2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* testsuite.sh: Run the testsuite with -eu
 	* testsuite.sh: Run with a temporary directory created with
 	mktemp.
