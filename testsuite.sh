@@ -11,6 +11,8 @@
 # On Debian systems, you can find the full text of the license in
 # /usr/share/common-licenses/GPL-2
 
+set -eu
+
 TESTSUITE_DIR="./testsuite"
 CHECK_SCRIPT="./ddtp_i18n_check.sh"
 
@@ -27,22 +29,23 @@ prepare_testsuite () {
 	pt_d="$1"
 	pt_basename=$(basename $pt_d)
 	pt_dirname=$(dirname $pt_d)
-	cp -aH $pt_d tmp
-	cp -aH $pt_dirname.pkgs/$pt_basename tmp.pkgs
-	find tmp tmp.pkgs -name ".svn" | xargs rm -rf
+	pt_tmp=$(mktemp -d testsuite-XXXXXX)
+	cp -aH $pt_d "$pt_tmp/test"
+	cp -aH $pt_dirname.pkgs/$pt_basename "$pt_tmp/test.pkgs"
+	find $pt_tmp -name ".svn" | xargs rm -rf
 
-	echo "tmp"
+	echo "$pt_tmp"
 }
 
 clean_testsuite () {
-	ct_d="$1"
-	rm -rf "$ct_d" "$ct_d.pkgs"
+	ct_tmp="$1"
+	rm -rf "$ct_tmp"
 }
 
 # The good testsuites must not fail
 for d in $TESTSUITE_DIR/good/*; do
 	tmp=$(prepare_testsuite "$d")
-	if $CHECK_SCRIPT tmp tmp.pkgs > $d.log 2>&1; then
+	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > $d.log 2>&1; then
 		echo " OK* $d"
 	else
 		echo "*NO  $d"
@@ -56,7 +59,7 @@ echo ""
 # The bad testsuites must fail
 for d in $TESTSUITE_DIR/bad/*; do
 	tmp=$(prepare_testsuite "$d")
-	if $CHECK_SCRIPT tmp tmp.pkgs > $d.log 2>&1; then
+	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > $d.log 2>&1; then
 		echo "*NO  $d"
 		failures="$failures $d"
 	else
@@ -72,3 +75,4 @@ if [ -n "$failures" ]; then
 else
 	echo "No testsuites failed"
 fi
+

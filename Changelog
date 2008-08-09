@@ -1,5 +1,11 @@
 2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* testsuite.sh: Run the testsuite with -eu
+	* testsuite.sh: Run with a temporary directory created with
+	mktemp.
+
+2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* testsuite/: Added testsuites: bad/wrong-language-name,
 	bad/translation-file-in-wrong-directory1,
 	bad/translation-file-in-wrong-directory2,
