@@ -5,7 +5,8 @@
 	bad/translation-file-in-wrong-directory2,
 	bad/translation-file-in-wrong-directory3, bad/no-code-name,
 	good/package_with_multiple_versions,
-	good/package_with_multiple_versions-same_description.
+	good/package_with_multiple_versions-same_description,
+	bad/bad-directory
 
 2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
 
