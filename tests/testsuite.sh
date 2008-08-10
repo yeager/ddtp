@@ -21,7 +21,7 @@ if [ ! -d $TESTSUITE_DIR ]; then
 	exit 1
 fi
 
-find $TESTSUITE_DIR \( -name "*.gz" -o -name "*.bz2" -o -name "SHA256SUMS" -o -name "*.log" \) -delete
+find $TESTSUITE_DIR \( -name "*.gz" -o -name "*.bz2" -o -name "*.log" \) -delete
 
 failures=""
 
