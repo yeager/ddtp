@@ -1,3 +1,10 @@
+2008-08-10  Felipe Augusto van de Wiel  <faw@funlabs.org>
+
+	* checks/ddtp_i18n_check.sh: Commented out stable from the list of
+	valid filenames.
+	* checks/ddtp_i18n_check.sh: Not removing SHA256SUMS, since we are
+	now checking if files are valid.
+
 2008-08-10  Nicolas François  <nicolas.francois@centraliens.net>
 
 	* tests/testsuite.sh: Updated testsuite script for the new
