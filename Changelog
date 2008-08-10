@@ -1,3 +1,8 @@
+2008-08-10  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* tests/testsuite.sh: Updated testsuite script for the new
+	repository layout.
+
 2008-08-09  Nicolas François  <nicolas.francois@centraliens.net>
 
 	* checks: ddtp_i18n_check.sh moved to the checks/ directory

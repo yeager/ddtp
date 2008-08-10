@@ -14,7 +14,7 @@
 set -eu
 
 TESTSUITE_DIR="./testsuite"
-CHECK_SCRIPT="./ddtp_i18n_check.sh"
+CHECK_SCRIPT="../checks/ddtp_i18n_check.sh"
 
 if [ ! -d $TESTSUITE_DIR ]; then
 	echo "The testsuite directory '$TESTSUITE_DIR' is not a directory" >&2
