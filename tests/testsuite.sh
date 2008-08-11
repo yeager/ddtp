@@ -1,5 +1,7 @@
 #!/bin/sh
 #
+# $Id$
+#
 # Copyright (C) 2008, Felipe Augusto van de Wiel <faw@funlabs.org>
 # Copyright (C) 2008, Nicolas François <nicolas.francois@centraliens.net>
 #
