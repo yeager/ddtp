@@ -1,5 +1,15 @@
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite/bad/file_with_spaces1,
+	tests/testsuite/bad.pkgs/file_with_spaces1,
+	tests/testsuite/bad/file_with_spaces2,
+	tests/testsuite/bad.pkgs/file_with_spaces2,
+	tests/testsuite/bad/directory_with_spaces,
+	tests/testsuite/bad.pkgs/directory_with_spaces: Added new
+	testsuites.
+
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* checks/ddtp_i18n_check.sh, tests/new_test_unit.sh,
 	tests/testsuite.sh: Added Id keyword expansion.
 
