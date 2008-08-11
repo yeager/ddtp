@@ -1,3 +1,8 @@
+2008-08-11  Felipe Augusto van de Wiel  <faw@funlabs.org>
+
+	* checks/ddtp_i18n_check.sh: Added an exit trap to clean *.pkgs files.
+	* checks/ddtp_dinstall.sh: Clean the package list directory.
+
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
 	* tests/testsuite/bad/SHA256SUMS_file_not_in_dists,
