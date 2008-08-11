@@ -22,6 +22,7 @@ PACKAGE_LISTS=/srv/ddtp.debian.net/packagelist
 DDTP_DINSTALL_DIR=/srv/ddtp-dinstall
 
 CHECK_DIR="$DDTP_DINSTALL_DIR/tf.check"
+CHECK_PACKAGE_LISTS="$DDTP_DINSTALL_DIR/pkg-lists.check"
 OLD_TARGET=$(readlink "$DDTP_DINSTALL_DIR/to-dak")
 TMP_LINK="$DDTP_DINSTALL_DIR/to-dak-tmp"
 DAK_LINK="$DDTP_DINSTALL_DIR/to-dak"
@@ -37,10 +38,11 @@ done
 cd "$DDTP_DINSTALL_DIR"
 
 # Clean the check directory to prepare a new one
-rm -rf "$CHECK_DIR"
+rm -rf "$CHECK_DIR" "$CHECK_PACKAGE_LISTS"
 cp -a "$TRANSLATION_FILES" "$CHECK_DIR"
+cp -a "$PACKAGE_LISTS" "$CHECK_PACKAGE_LISTS"
 $DDTP_I18N_CHECK "$CHECK_DIR" "$PACKAGE_LISTS"
-rm -rf "$CHECK_DIR"
+rm -rf "$CHECK_DIR" "$CHECK_PACKAGE_LISTS"
 
 # Copy the new Translation files and create the new symlink
 cp -a "$TRANSLATION_FILES" "$DDTP_DINSTALL_DIR/tf.$TIMESTAMP"
