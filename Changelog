@@ -1,5 +1,22 @@
 2008-08-10  Felipe Augusto van de Wiel  <faw@funlabs.org>
 
+	* checks/ddtp_i18n_check.sh: Commented out $STABLE and removed its
+	usage from the affected code sections.
+	* checks/ddtp_i18n_check.sh: Added quotes to some variables.
+	* checks/ddtp_i18n_check.sh: Added comments to clarify some actions.
+	* checks/ddtp_i18n_check.sh: Added test to validate the existent
+	SHA256SUMS and the new generated one.
+	* tests/testsuite/bad/no-code-name2,
+	tests/testsuite/bad.pkgs/no-code-name2: Added new test.
+	* tests/testsuite/good.pkgs/package_with_multiple_versions-same_description/sid:
+	renamed etch to sid.
+	* tests/testsuite/good.pkgs/package_with_multiple_versions/sid:
+	renamed	etch to sid.
+	* tests/testsuite/bad/*/SHA256SUMS: Added missing SHA256SUMS.
+	* tests/testsuite/good/*/SHA256SUMS: Added missing SHA256SUMS.
+
+2008-08-10  Felipe Augusto van de Wiel  <faw@funlabs.org>
+
 	* tests/testsuite.sh: Do not remove SHA256SUMS.
 	* tests/testsuite/good/pristine/SHA256SUMS: Added.
 	* tests/testsuite/good.pkgs/pristine/etch: Renamed to sid.
