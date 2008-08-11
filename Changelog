@@ -1,3 +1,10 @@
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* tests/testsuite/bad/SHA256SUMS_not_in_parent_dir,
+	tests/testsuite/bad/no_SHA256SUMS,
+	tests/testsuite/bad.pkgs/SHA256SUMS_not_in_parent_dir,
+	tests/testsuite/bad.pkgs/no_SHA256SUMS: Added new test units.
+
 2008-08-11  Felipe Augusto van de Wiel  <faw@funlabs.org>
 
 	* checks/ddtp_i18n_check.sh: Added an exit trap to clean *.pkgs files.
