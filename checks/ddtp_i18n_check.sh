@@ -251,6 +251,7 @@ cd "$dists_parent_dir"
 find dists -type f |xargs sha256sum > "$SHA256SUMS.new"
 if ! cmp --quiet "$SHA256SUMS" "$SHA256SUMS.new"; then
 	echo "sha256sum mismatch!" >&2
+	diff -au "$SHA256SUMS" "$SHA256SUMS.new" >&2
 	exit 1
 fi
 rm -f "$SHA256SUMS.new"

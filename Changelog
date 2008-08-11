@@ -1,5 +1,15 @@
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite/bad/SHA256SUMS_file_not_in_dists,
+	tests/testsuite/bad/file_not_in_SHA256SUMS,
+	tests/testsuite/bad/wrong_sum_in_SHA256SUMS,
+	tests/testsuite/bad.pkgs/file_not_in_SHA256SUMS,
+	tests/testsuite/bad.pkgs/SHA256SUMS_file_not_in_dists,
+	tests/testsuite/bad.pkgs/wrong_sum_in_SHA256SUMS: Added new test
+	units.
+
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite/bad/file_with_spaces1,
 	tests/testsuite/bad.pkgs/file_with_spaces1,
 	tests/testsuite/bad/file_with_spaces2,
