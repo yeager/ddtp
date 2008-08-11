@@ -1,3 +1,13 @@
+2008-08-11  Felipe Augusto van de Wiel  <faw@funlabs.org>
+
+	* checks/ddtp_i18n_check.sh: Added a temporary working directory, we
+	now put all the generated files there and remove it with a trap.
+	* checks/ddtp_i18n_check.sh: Sort SHA256SUMS before compare them.
+	Using 'find' do not guarantee that we always have the same sequence
+	of files.
+	* checks/ddtp_i18n_check.sh: Renamed the generated lists of packages
+	to follow the name of the Translation file used to generate it.
+
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
 	* tests/testsuite/bad/SHA256SUMS_not_in_parent_dir,
