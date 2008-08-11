@@ -45,7 +45,7 @@ then
 fi
 
 # Removing trailing /
-dists_parent_dir="${1%/}"
+dists_parent_dir=${1%/}
 
 is_filename_okay () {
 	ifo_file="$1"
@@ -53,11 +53,11 @@ is_filename_okay () {
 	# Check that the file in on an "i18n" directory
 	# This ensures that the Translation-$lang files are not e.g. in
 	# dists/etch/ or dists/etch/main/
-	ifo_d=$(basename $(dirname $ifo_file))
+	ifo_d=$(basename $(dirname "$ifo_file"))
 	if [ "x$ifo_d" = "xi18n" ]; then
 
 		# Check that the file is named Translation-$lang
-		ifo_f=$(basename $ifo_file)
+		ifo_f=$(basename "$ifo_file")
 		case "$ifo_f" in
 			Translation-[a-z][a-z][a-z]_[A-Z][A-Z]) return 0 ;;
 			Translation-[a-z][a-z]_[A-Z][A-Z])      return 0 ;;
@@ -73,7 +73,7 @@ is_filename_okay () {
 is_dirname_okay () {
 	ido_dir="$1"
 
-	case $ido_dir in
+	case "$ido_dir" in
 		"$dists_parent_dir")                               return 0;;
 		"$dists_parent_dir/dists")                         return 0;;
 # TODO/FIXME: It is undecided how to update at stable/point-releases, so we
@@ -245,25 +245,25 @@ END {
 	return 0
 }
 
-cd $dists_parent_dir
+cd "$dists_parent_dir"
 find dists -type f |xargs sha256sum > "$SHA256SUMS.new"
 if ! cmp --quiet "$SHA256SUMS" "$SHA256SUMS.new"; then
 	echo "sha256sum mismatch!" >&2
 	exit 1
 fi
 rm -f "$SHA256SUMS.new"
-cd $OLDPWD
+cd "$OLDPWD"
 
 # Get the list of valid packages (sorted, uniq)
 for t in $TESTING $UNSTABLE; do
-	if [ ! -f $PACKAGES_LISTS_DIR/$t ]; then
+	if [ ! -f "$PACKAGES_LISTS_DIR/$t" ]; then
 		echo "Missing $PACKAGES_LISTS_DIR/$t" >&2
 		exit 1
 	fi
-	cut -d' ' -f 1 $PACKAGES_LISTS_DIR/$t | sort -u > $PACKAGES_LISTS_DIR/$t.pkgs
+	cut -d' ' -f 1 "$PACKAGES_LISTS_DIR/$t" | sort -u > "$PACKAGES_LISTS_DIR/$t.pkgs"
 done
 
-/usr/bin/find $dists_parent_dir |
+/usr/bin/find "$dists_parent_dir" |
 while read f; do
 	if   [ -d "$f" ]; then
 		if ! is_dirname_okay "$f"; then
@@ -274,7 +274,7 @@ while read f; do
 		# SHA256SUMS is a valid filename in dists_parent_dir
 		# We skip to the next loop because we won't check it for
 		# format, fields and encoding.
-		if [ "$f" = "$dists_parent_dir/$SHA256SUMS" ]; then
+		if [ "x$f" = "x$dists_parent_dir/$SHA256SUMS" ]; then
 			continue 
 		fi
 
@@ -290,20 +290,20 @@ while read f; do
 		fi
 
 		# Check that every packages in Translation-$lang exists
-		grep "^Package: " $f | cut -d' ' -f 2 | sort -u > $PACKAGES_LISTS_DIR/tmp.pkgs
+		grep "^Package: " "$f" | cut -d' ' -f 2 | sort -u > "$PACKAGES_LISTS_DIR/tmp.pkgs"
 		case "$f" in
 			*/$TESTING/*)  t="$TESTING";;
 			*/$UNSTABLE/*) t="$UNSTABLE";;
 		esac
-		if diff $PACKAGES_LISTS_DIR/$t.pkgs $PACKAGES_LISTS_DIR/tmp.pkgs | grep -q "^>"; then
-			rm -f $PACKAGES_LISTS_DIR/tmp.pkgs
+		if diff "$PACKAGES_LISTS_DIR/$t.pkgs" "$PACKAGES_LISTS_DIR/tmp.pkgs" | grep -q "^>"; then
+			rm -f "$PACKAGES_LISTS_DIR/tmp.pkgs"
 			echo "$f contains packages which are not in $t" >&2
 			exit 1
 		fi
-		rm -f $PACKAGES_LISTS_DIR/tmp.pkgs
+		rm -f "$PACKAGES_LISTS_DIR/tmp.pkgs"
 
 		# Check encoding
-		iconv -f utf-8 -t utf-8 < $f > /dev/null 2>&1 || {
+		iconv -f utf-8 -t utf-8 < "$f" > /dev/null 2>&1 || {
 			echo "$f is not an UTF-8 file" >&2
 			exit 1
 		}

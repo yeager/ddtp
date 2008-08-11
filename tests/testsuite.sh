@@ -16,23 +16,23 @@ set -eu
 TESTSUITE_DIR="./testsuite"
 CHECK_SCRIPT="../checks/ddtp_i18n_check.sh"
 
-if [ ! -d $TESTSUITE_DIR ]; then
+if [ ! -d "$TESTSUITE_DIR" ]; then
 	echo "The testsuite directory '$TESTSUITE_DIR' is not a directory" >&2
 	exit 1
 fi
 
-find $TESTSUITE_DIR \( -name "*.gz" -o -name "*.bz2" -o -name "*.log" \) -delete
+find "$TESTSUITE_DIR" \( -name "*.gz" -o -name "*.bz2" -o -name "*.log" \) -delete
 
 failures=""
 
 prepare_testsuite () {
 	pt_d="$1"
-	pt_basename=$(basename $pt_d)
-	pt_dirname=$(dirname $pt_d)
+	pt_basename=$(basename "$pt_d")
+	pt_dirname=$(dirname "$pt_d")
 	pt_tmp=$(mktemp -d testsuite-XXXXXX)
-	cp -aH $pt_d "$pt_tmp/test"
-	cp -aH $pt_dirname.pkgs/$pt_basename "$pt_tmp/test.pkgs"
-	find $pt_tmp -name ".svn" | xargs rm -rf
+	cp -aH "$pt_d" "$pt_tmp/test"
+	cp -aH "$pt_dirname.pkgs/$pt_basename" "$pt_tmp/test.pkgs"
+	find "$pt_tmp" -name ".svn" | xargs rm -rf
 
 	echo "$pt_tmp"
 }
@@ -45,7 +45,7 @@ clean_testsuite () {
 # The good testsuites must not fail
 for d in $TESTSUITE_DIR/good/*; do
 	tmp=$(prepare_testsuite "$d")
-	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > $d.log 2>&1; then
+	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > "$d.log" 2>&1; then
 		echo " OK* $d"
 	else
 		echo "*NO  $d"
@@ -59,7 +59,7 @@ echo ""
 # The bad testsuites must fail
 for d in $TESTSUITE_DIR/bad/*; do
 	tmp=$(prepare_testsuite "$d")
-	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > $d.log 2>&1; then
+	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > "$d.log" 2>&1; then
 		echo "*NO  $d"
 		failures="$failures $d"
 	else

@@ -25,7 +25,8 @@ if [ "$type" != "good" ] && [ "$type" != "bad" ]; then
 	usage
 fi
 
-cp -a testsuite/good/pristine testsuite/$type/$name
-find testsuite/$type/$name -name ".svn" | xargs rm -rf
+cp -a testsuite/good/pristine "testsuite/$type/$name"
+find "testsuite/$type/$name" -name ".svn" | xargs rm -rf
 
-ln -s ../good.pkgs/pristine testsuite/$type.pkgs/$name
+ln -s ../good.pkgs/pristine "testsuite/$type.pkgs/$name"
+

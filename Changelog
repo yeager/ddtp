@@ -1,3 +1,10 @@
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* checks/ddtp_i18n_check.sh, tests/new_test_unit.sh,
+	tests/testsuite.sh: Fixed quotes.
+	* tests/testsuite/good.pkgs/parent directory with spaces,
+	testsuite/good/parent directory with spaces: Added new test unit.
+
 2008-08-10  Felipe Augusto van de Wiel  <faw@funlabs.org>
 
 	* checks/ddtp_i18n_check.sh: Commented out $STABLE and removed its
