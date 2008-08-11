@@ -5,6 +5,11 @@
 
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* checks/ddtp_i18n_check.sh: Added diff -au output in case of
+	sha256sums mismatch.
+
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite/bad/SHA256SUMS_file_not_in_dists,
 	tests/testsuite/bad/file_not_in_SHA256SUMS,
 	tests/testsuite/bad/wrong_sum_in_SHA256SUMS,
