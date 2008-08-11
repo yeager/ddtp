@@ -34,7 +34,7 @@ prepare_testsuite () {
 	pt_tmp=$(mktemp -d testsuite-XXXXXX)
 	cp -aH "$pt_d" "$pt_tmp/test"
 	cp -aH "$pt_dirname.pkgs/$pt_basename" "$pt_tmp/test.pkgs"
-	find "$pt_tmp" -name ".svn" | xargs rm -rf
+	find "$pt_tmp" -name ".svn" -print0 | xargs -0 rm -rf
 
 	echo "$pt_tmp"
 }

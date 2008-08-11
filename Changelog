@@ -1,5 +1,11 @@
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite.sh: Fixed bug in the removal of the .svn
+	directories in prepare_testsuite() when a parent directory
+	contains a space.
+
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite/bad/SHA256SUMS_not_in_parent_dir/SHA256SUMS: Add
 	the SHA sum of the wrong SHA256SUMS so that it fails for the good
 	reason.
