@@ -1,5 +1,18 @@
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite/bad/SHA256SUMS_not_in_parent_dir/SHA256SUMS: Add
+	the SHA sum of the wrong SHA256SUMS so that it fails for the good
+	reason.
+	* tests/testsuite/bad/directory_with_spaces/SHA256SUMS: Add a
+	space to the filename in SHA256SUMS.
+	* tests/testsuite/bad/file_with_spaces2/SHA256SUMS: Likewise.
+	* tests/testsuite/bad/file_with_spaces1/SHA256SUMS: Likewise.
+	* tests/testsuite/bad/no-code-name2/SHA256SUMS: rename the file to
+	unstable (instead of sid) in the SHA256SUMS so that it fails for
+	the good reason.
+
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite/bad/no-code-name3,
 	tests/testsuite/bad.pkgs/no-code-name3: New test unit (testing
 	instead of lenny).
