@@ -257,13 +257,13 @@ END {
 		exit 1
 	}
 }
-" $hvf_file || return 1
+" "$hvf_file" || return 1
 
 	return 0
 }
 
 # SHA256SUMS must exist
-if [ -f "$SHA256SUMS" ]; then
+if [ ! -f "$dists_parent_dir/$SHA256SUMS" ]; then
 	echo "SHA256SUMS ($SHA256SUMS) doesn't exist"
 	exit 1;
 fi
@@ -285,7 +285,7 @@ fi
 cd "$OLDPWD"
 
 # Get the list of valid packages (sorted, uniq)
-for t in $TESTING $UNSTABLE; do
+for t in "$TESTING" "$UNSTABLE"; do
 	if [ ! -f "$PACKAGES_LISTS_DIR/$t" ]; then
 		echo "Missing $PACKAGES_LISTS_DIR/$t" >&2
 		exit 1
