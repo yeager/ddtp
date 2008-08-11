@@ -1,5 +1,11 @@
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite/bad/no-code-name3,
+	tests/testsuite/bad.pkgs/no-code-name3: New test unit (testing
+	instead of lenny).
+
+2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* checks/ddtp_i18n_check.sh: Added missing quotes.
 	* checks/ddtp_i18n_check.sh: Fixed location of SHA256SUMS.
 
