@@ -1,3 +1,14 @@
+2008-08-12  Felipe Augusto van de Wiel  <faw@funlabs.org>
+
+	* checks/ddtp_i18n_check.sh: Added $SPECIAL_FILES to track SHA256SUMS,
+	timestamp and its GPG signature. It should ease the addition of other
+	special/control files.
+	* testsuite/*/*/timestamp{,.gpg}: Added in all testsuites.
+	* checks/ddtp_i18n_check.sh: Remove Translation-*.{bz2,gz} when the
+	script fails.
+	* checks/ddtp_i18n_check.sh: Remove white space before ';;' (for
+	consistency).
+
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 
 	* tests/testsuite.sh: Fixed bug in the removal of the .svn
