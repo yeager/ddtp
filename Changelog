@@ -8,6 +8,9 @@
 	script fails.
 	* checks/ddtp_i18n_check.sh: Remove white space before ';;' (for
 	consistency).
+	* checks/ddtp_i18n_check.sh: Added diff between the list of packages
+	from DAK and the list of packages in Translation files to make it
+	easier to spot problems.
 
 2008-08-11  Nicolas François  <nicolas.francois@centraliens.net>
 

@@ -337,6 +337,7 @@ while read f; do
 			*/$UNSTABLE/*) t="$UNSTABLE";;
 		esac
 		if diff "$TMP_WORK_DIR/$t.pkgs" "$TMP_WORK_DIR/$TPKGS" | grep -q "^>"; then
+			diff -au "$TMP_WORK_DIR/$t.pkgs" "$TMP_WORK_DIR/$TPKGS" |grep "^+"
 			echo "$f contains packages which are not in $t" >&2
 			exit 1
 		fi
