@@ -34,6 +34,7 @@ prepare_testsuite () {
 	pt_tmp=$(mktemp -d testsuite-XXXXXX)
 	cp -aH "$pt_d" "$pt_tmp/test"
 	cp -aH "$pt_dirname.pkgs/$pt_basename" "$pt_tmp/test.pkgs"
+	cp "$pt_d.expected" "$pt_tmp/test.expected"
 	find "$pt_tmp" -name ".svn" -print0 | xargs -0 rm -rf
 
 	echo "$pt_tmp"
@@ -44,29 +45,44 @@ clean_testsuite () {
 	rm -rf "$ct_tmp"
 }
 
-# The good testsuites must not fail
-for d in $TESTSUITE_DIR/good/*; do
+run_test () {
+	rt_tmp="$1"
+	rt_expected_status="$2"
+	rt_status=0
+
+	$CHECK_SCRIPT "$rt_tmp/test" "$rt_tmp/test.pkgs" > "$rt_tmp/test.log" 2>&1 || {
+		rt_status=$?
+	}
+	echo "status: $rt_status" >> "$rt_tmp/test.log"
+
+	# Remove the dates in the diff headers
+	# Remove the date in the success message
+	# Remove the random part from the checker's tmp dir
+	# Remove the random part from the testsuite's tmp dir
+	sed -i -e 's/^\(\(---\|+++\) .*\)\t.*$/\1/'                                   \
+	       -e 's/\(structure validated successfully (\).*)$/\1\$SUCCESS_DATE\$)/' \
+	       -e 's/ddtp_dinstall_tmpdir\......./ddtp_dinstall_tmpdir.XXXXXX/'       \
+	       -e "s|$rt_tmp|testsuite-XXXXXX|"                                       \
+	       "$rt_tmp/test.log"
+
+	cmp --quiet "$rt_tmp/test.expected" "$rt_tmp/test.log"
+}
+
+for d in $TESTSUITE_DIR/{good,bad}/*; do
+	[ ! -d "$d" ] && continue
 	tmp=$(prepare_testsuite "$d")
-	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > "$d.log" 2>&1; then
+
+	case $(dirname "$d") in
+		"$TESTSUITE_DIR/good")	expected_status=0;;
+		"$TESTSUITE_DIR/bad")	expected_status=1;;
+	esac
+
+	if run_test "$tmp" $expected_status; then
 		echo " OK* $d"
 	else
 		echo "*NO  $d"
 		failures="$failures $d"
 	fi
-	clean_testsuite "$tmp"
-done
-
-echo ""
-
-# The bad testsuites must fail
-for d in $TESTSUITE_DIR/bad/*; do
-	tmp=$(prepare_testsuite "$d")
-	if $CHECK_SCRIPT "$tmp/test" "$tmp/test.pkgs" > "$d.log" 2>&1; then
-		echo "*NO  $d"
-		failures="$failures $d"
-	else
-		echo " OK* $d"
-	fi 
 	clean_testsuite "$tmp"
 done
 

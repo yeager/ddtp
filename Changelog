@@ -1,3 +1,13 @@
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* tests/testsuite.sh: Added function run_test.
+	* tests/testsuite.sh: Use only one loop for the good and bad
+	testsuites (provide the expected status to run_test ().
+	* tests/testsuite.sh: Compare the log of the checker with expected
+	logs (normalized to remove dates & random parts).
+	* tests/testsuite/{good,bad}/*.expected: Added expected logs from
+	the checker.
+
 2008-08-12  Felipe Augusto van de Wiel  <faw@funlabs.org>
 
 	* checks/ddtp_i18n_check.sh: Added $SPECIAL_FILES to track SHA256SUMS,

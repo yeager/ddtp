@@ -1,0 +1,4 @@
+End of block unexpected in testsuite-XXXXXX/test/dists/sid/main/i18n/Translation-de (line 28)
+p: 1, m: 1, s: 1, l: 0
+File testsuite-XXXXXX/test/dists/sid/main/i18n/Translation-de has an invalid format
+status: 1
