@@ -1,16 +1,17 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
-	* testsuite/bad/no-timestamp.gpg,
-	testsuite/bad/no-timestamp.gpg.expected,
-	testsuite/bad.pkgs/no-timestamp.gpg,
-	testsuite/bad/timestamp.gpg-in-wrong-directory1,
-	testsuite/bad/timestamp.gpg-in-wrong-directory1.expected,
-	testsuite/bad.pkgs/timestamp.gpg-in-wrong-directory1,
-	testsuite/bad/no-timestamp, testsuite/bad/no-timestamp.expected,
-	testsuite/bad.pkgs/no-timestamp,
-	testsuite/bad/timestamp-in-wrong-directory1,
-	testsuite/bad/timestamp-in-wrong-directory1.expected,
-	testsuite/bad.pkgs/timestamp-in-wrong-directory1: Added test
+	* tests/testsuite/bad/no-timestamp.gpg,
+	tests/testsuite/bad/no-timestamp.gpg.expected,
+	tests/testsuite/bad.pkgs/no-timestamp.gpg,
+	tests/testsuite/bad/timestamp.gpg-in-wrong-directory1,
+	tests/testsuite/bad/timestamp.gpg-in-wrong-directory1.expected,
+	tests/testsuite/bad.pkgs/timestamp.gpg-in-wrong-directory1,
+	tests/testsuite/bad/no-timestamp,
+	tests/testsuite/bad/no-timestamp.expected,
+	tests/testsuite/bad.pkgs/no-timestamp,
+	tests/testsuite/bad/timestamp-in-wrong-directory1,
+	tests/testsuite/bad/timestamp-in-wrong-directory1.expected,
+	tests/testsuite/bad.pkgs/timestamp-in-wrong-directory1: Added test
 	units.
 
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
