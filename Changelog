@@ -1,5 +1,11 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite/bad.pkgs/no-code-name,
+	tests/testsuite/bad.pkgs/no-code-name1: Naming consistency:
+	no-code-name renamed to no-code-name1.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite/bad/no-timestamp.gpg,
 	tests/testsuite/bad/no-timestamp.gpg.expected,
 	tests/testsuite/bad.pkgs/no-timestamp.gpg,
