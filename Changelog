@@ -1,5 +1,20 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* testsuite/bad/no-timestamp.gpg,
+	testsuite/bad/no-timestamp.gpg.expected,
+	testsuite/bad.pkgs/no-timestamp.gpg,
+	testsuite/bad/timestamp.gpg-in-wrong-directory1,
+	testsuite/bad/timestamp.gpg-in-wrong-directory1.expected,
+	testsuite/bad.pkgs/timestamp.gpg-in-wrong-directory1,
+	testsuite/bad/no-timestamp, testsuite/bad/no-timestamp.expected,
+	testsuite/bad.pkgs/no-timestamp,
+	testsuite/bad/timestamp-in-wrong-directory1,
+	testsuite/bad/timestamp-in-wrong-directory1.expected,
+	testsuite/bad.pkgs/timestamp-in-wrong-directory1: Added test
+	units.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite.sh: Keep the logs of the failing tests.
 
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
