@@ -15,6 +15,19 @@
 
 set -eu
 
+BUILD_EXPECTED=0
+for opt; do
+	case "$opt" in
+		"--build-expected")
+			BUILD_EXPECTED=1
+			;;
+		*)
+			echo "$0: Invalid option: $opt"
+			exit 1
+			;;
+	esac
+done
+
 TESTSUITE_DIR="./testsuite"
 CHECK_SCRIPT="../checks/ddtp_i18n_check.sh"
 
@@ -34,7 +47,9 @@ prepare_testsuite () {
 	pt_tmp=$(mktemp -d testsuite-XXXXXX)
 	cp -aH "$pt_d" "$pt_tmp/test"
 	cp -aH "$pt_dirname.pkgs/$pt_basename" "$pt_tmp/test.pkgs"
-	cp "$pt_d.expected" "$pt_tmp/test.expected"
+	if [ "$BUILD_EXPECTED" = "0" ]; then
+		cp "$pt_d.expected" "$pt_tmp/test.expected"
+	fi
 	find "$pt_tmp" -name ".svn" -print0 | xargs -0 rm -rf
 
 	echo "$pt_tmp"
@@ -65,7 +80,13 @@ run_test () {
 	       -e "s|$rt_tmp|testsuite-XXXXXX|"                                       \
 	       "$rt_tmp/test.log"
 
-	cmp --quiet "$rt_tmp/test.expected" "$rt_tmp/test.log"
+	if [ "$BUILD_EXPECTED" = "0" ]; then
+		cmp --quiet "$rt_tmp/test.expected" "$rt_tmp/test.log"
+	else
+		if [ "$rt_status" != "$rt_expected_status" ]; then
+			return 1
+		fi
+	fi
 }
 
 for d in $TESTSUITE_DIR/{good,bad}/*; do
@@ -83,6 +104,11 @@ for d in $TESTSUITE_DIR/{good,bad}/*; do
 		echo "*NO  $d"
 		failures="$failures $d"
 	fi
+
+	if [ "$BUILD_EXPECTED" = "1" ]; then
+		cp "$tmp/test.log" "$d.expected"
+	fi
+
 	clean_testsuite "$tmp"
 done
 

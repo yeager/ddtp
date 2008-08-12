@@ -1,5 +1,12 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite.sh: Added option --build-expected to build the
+	.expected files.
+	* tests/testsuite/bad/package-not-in-list,
+	tests/testsuite/bad.pkgs/package-not-in-list: Added test unit.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite.sh: Added function run_test.
 	* tests/testsuite.sh: Use only one loop for the good and bad
 	testsuites (provide the expected status to run_test ().
