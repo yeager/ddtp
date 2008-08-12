@@ -63,6 +63,7 @@ clean_testsuite () {
 run_test () {
 	rt_tmp="$1"
 	rt_expected_status="$2"
+	rt_test_name="$3"
 	rt_status=0
 
 	$CHECK_SCRIPT "$rt_tmp/test" "$rt_tmp/test.pkgs" > "$rt_tmp/test.log" 2>&1 || {
@@ -81,7 +82,9 @@ run_test () {
 	       "$rt_tmp/test.log"
 
 	if [ "$BUILD_EXPECTED" = "0" ]; then
-		cmp --quiet "$rt_tmp/test.expected" "$rt_tmp/test.log"
+		cp "$rt_tmp/test.log" "$rt_test_name.log"
+		cmp --quiet "$rt_tmp/test.expected" "$rt_tmp/test.log" || return 1
+		rm -f "$rt_tmp/test.log"
 	else
 		if [ "$rt_status" != "$rt_expected_status" ]; then
 			return 1
@@ -98,7 +101,7 @@ for d in $TESTSUITE_DIR/{good,bad}/*; do
 		"$TESTSUITE_DIR/bad")	expected_status=1;;
 	esac
 
-	if run_test "$tmp" $expected_status; then
+	if run_test "$tmp" $expected_status "$d"; then
 		echo " OK* $d"
 	else
 		echo "*NO  $d"

@@ -1,5 +1,9 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite.sh: Keep the logs of the failing tests.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite.sh: Added option --build-expected to build the
 	.expected files.
 	* tests/testsuite/bad/package-not-in-list,
