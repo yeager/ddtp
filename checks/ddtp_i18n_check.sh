@@ -26,7 +26,7 @@ DRY_RUN=0
 
 dists_parent_dir=""
 # If no argument indicates the PACKAGES_LISTS_DIR then use '.'
-PACKAGES_LISTS_DIR="."
+PACKAGES_LISTS_DIR=""
 
 usage () {
 	echo "Usage: $0 [options] <dists_parent_dir> [<packages_lists_directory>]" >&2
@@ -67,6 +67,7 @@ for opt; do
 			;;
 	esac
 done
+PACKAGES_LISTS_DIR=${opt:-.}
 
 if [ ! -d "$dists_parent_dir" ]; then
 	echo "missing dists_parent_dir, or not a directory" >&2
