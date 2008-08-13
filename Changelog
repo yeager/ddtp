@@ -1,5 +1,14 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite.sh: Send error messages to stderr.
+	* tests/testsuite.sh: Check the checker's options.  Add support
+	for providing checker options to run_test().  prepare_testsuite():
+	Drop the lines starting with #DEBUG# in the expected logs when
+	--debug is not specified.  Indicate the options used when a test
+	unit fails.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* checks/ddtp_i18n_check.sh: Added support for the--dry-run option
 	(do not generate the compressed files).
 	* checks/ddtp_i18n_check.sh: Added option --debugto set the DEBUG

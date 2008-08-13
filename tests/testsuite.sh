@@ -22,7 +22,7 @@ for opt; do
 			BUILD_EXPECTED=1
 			;;
 		*)
-			echo "$0: Invalid option: $opt"
+			echo "$0: Invalid option: $opt" >&2
 			exit 1
 			;;
 	esac
@@ -42,13 +42,21 @@ failures=""
 
 prepare_testsuite () {
 	pt_d="$1"
+	pt_checker_options="$2"
 	pt_basename=$(basename "$pt_d")
 	pt_dirname=$(dirname "$pt_d")
 	pt_tmp=$(mktemp -d testsuite-XXXXXX)
 	cp -aH "$pt_d" "$pt_tmp/test"
 	cp -aH "$pt_dirname.pkgs/$pt_basename" "$pt_tmp/test.pkgs"
 	if [ "$BUILD_EXPECTED" = "0" ]; then
-		cp "$pt_d.expected" "$pt_tmp/test.expected"
+		if ! echo "$pt_checker_options" | grep -q -- "--debug"; then
+			# Remove the lines which will only appear in case
+			# of --debug.
+			grep -v "^#DEBUG#" "$pt_d.expected" > "$pt_tmp/test.expected"
+		else
+			# Remove the #DEBUG# header.
+			sed -e 's/^#DEBUG#//' "$pt_d.expected" > "$pt_tmp/test.expected"
+		fi
 	fi
 	find "$pt_tmp" -name ".svn" -print0 | xargs -0 rm -rf
 
@@ -61,12 +69,13 @@ clean_testsuite () {
 }
 
 run_test () {
-	rt_tmp="$1"
-	rt_expected_status="$2"
-	rt_test_name="$3"
+	rt_options="$1"
+	rt_tmp="$2"
+	rt_expected_status="$3"
+	rt_test_name="$4"
 	rt_status=0
 
-	$CHECK_SCRIPT "$rt_tmp/test" "$rt_tmp/test.pkgs" > "$rt_tmp/test.log" 2>&1 || {
+	$CHECK_SCRIPT $rt_options "$rt_tmp/test" "$rt_tmp/test.pkgs" > "$rt_tmp/test.log" 2>&1 || {
 		rt_status=$?
 	}
 	echo "status: $rt_status" >> "$rt_tmp/test.log"
@@ -92,20 +101,23 @@ run_test () {
 	fi
 }
 
+for checker_options in "" "--dry-run" "--debug" "--dry-run --debug"; do
+	echo ""
+	echo "Testing options '$checker_options'"
 for d in $TESTSUITE_DIR/{good,bad}/*; do
 	[ ! -d "$d" ] && continue
-	tmp=$(prepare_testsuite "$d")
+	tmp=$(prepare_testsuite "$d" "$checker_options")
 
 	case $(dirname "$d") in
 		"$TESTSUITE_DIR/good")	expected_status=0;;
 		"$TESTSUITE_DIR/bad")	expected_status=1;;
 	esac
 
-	if run_test "$tmp" $expected_status "$d"; then
+	if run_test "$checker_options" "$tmp" $expected_status "$d"; then
 		echo " OK* $d"
 	else
 		echo "*NO  $d"
-		failures="$failures $d"
+		failures="$failures $d.log (options: '$checker_options')"
 	fi
 
 	if [ "$BUILD_EXPECTED" = "1" ]; then
@@ -113,6 +125,7 @@ for d in $TESTSUITE_DIR/{good,bad}/*; do
 	fi
 
 	clean_testsuite "$tmp"
+done
 done
 
 echo ""
