@@ -1,5 +1,12 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* tests/testsuite/bad/2blocks-without-md5.expected,
+	tests/testsuite/bad/2blocks-without-md5,
+	tests/testsuite/bad.pkgs/2blocks-without-md5: Added new test unit
+	with multiple errors to tests the handling of --debug.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite.sh: Send error messages to stderr.
 	* tests/testsuite.sh: Check the checker's options.  Add support
 	for providing checker options to run_test().  prepare_testsuite():
