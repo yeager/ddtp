@@ -1,5 +1,12 @@
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
+	* checks/ddtp_i18n_check.sh: Added support for the--dry-run option
+	(do not generate the compressed files).
+	* checks/ddtp_i18n_check.sh: Added option --debugto set the DEBUG
+	variable.
+
+2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* tests/testsuite/bad.pkgs/no-code-name,
 	tests/testsuite/bad.pkgs/no-code-name1: Naming consistency:
 	no-code-name renamed to no-code-name1.
