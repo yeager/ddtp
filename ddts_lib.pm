@@ -40,6 +40,22 @@ my $mADDRwithUserName = qr/([ "\<\>\(\)\w+\.\@-]+)/;
 # Number of days before we ignore the owner when sending descriptions to translate
 my $OWNER_EXPIRE = 28;
 
+# This is _copied_ from /org/ddtp.debian.net/ddts.cgi
+sub get_versions ($) {
+        my $desc_id = shift;
+
+        my @versions=();
+
+        my $sth = $dbh->prepare("SELECT version FROM version_tb WHERE description_id=?");
+        $sth->execute($desc_id);
+
+        my $version;
+        while(($version) = $sth->fetchrow_array) {
+                push @versions,$version;
+        }
+        return (@versions);
+}
+
 # This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
 sub desc_to_parts ($) {
         my $desc = shift;
@@ -73,6 +89,10 @@ sub own_a_description ($$$) {
 	my $desc_id = shift;
 	my $lang = shift;
 	my $owner = shift;
+
+	if ($owner eq "") {
+		return 0;
+	}
 
 	eval {
 		$dbh->do("DELETE FROM owner_tb WHERE description_id = ? AND language = ? AND lastsend < (CURRENT_DATE - ?::int4)", undef,
@@ -364,10 +384,13 @@ sub get_untrans_file_from_db
 
 	my ($description,$prioritize,$package,$source,$active,$owner) = $sth->fetchrow_array ;
 
+	my @versions=get_versions($description_id);
+
 	$body .="\n"
 		."# Source: $source\n"	
 		."# Package(s): $package\n"	
-		."# Prioritize: $prioritize\n";	
+		."# Prioritize: $prioritize\n"	
+		."# Versions: " . join(", ",@versions) . "\n";
 	if ($active) {
 		$body .= "# This Description is active\n";
 	}
