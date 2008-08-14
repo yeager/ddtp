@@ -2,11 +2,11 @@
 
 cd ~ddtp/ddts/bin/
 
-tee -a ../log/mailin | ./mailparser.pl 2> ../log/mailparser.err.log.$$ > ../log/mailparser.log.$$
+tee -a ../log/mailin | ./mailparser.pl 2> ../log/mailparser.err.log-$$ > ../log/mailparser.log-$$ || true
 
-cat ../log/mailparser.err.log.$$ >>../log/mailparser.err.log
-cat ../log/mailparser.log.$$ >>../log/mailparser.log
+cat ../log/mailparser.err.log-$$ >>../log/mailparser.err.log
+cat ../log/mailparser.log-$$ >>../log/mailparser.log
 
-rm ../log/mailparser.err.log.$$
-rm ../log/mailparser.log.$$
+rm ../log/mailparser.err.log-$$
+rm ../log/mailparser.log-$$
 
