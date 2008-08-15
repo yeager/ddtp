@@ -38,7 +38,7 @@ my $mADDR = qr/([\w+.@-]+)/;
 my $mADDRwithUserName = qr/([ "\<\>\(\)\w+\.\@-]+)/;
 
 # Number of days before we ignore the owner when sending descriptions to translate
-my $OWNER_EXPIRE = 28;
+my $OWNER_EXPIRE = 0;
 
 # This is _copied_ from /org/ddtp.debian.net/ddts.cgi
 sub get_versions ($) {
