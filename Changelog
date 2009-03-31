@@ -1,5 +1,15 @@
 2009-03-31  Nicolas François  <nicolas.francois@centraliens.net>
 
+	Fix the testsuite after the change of the TESTING name.
+	* tests/testsuite/good.pkgs/pristine/lenny: Moved to
+	tests/testsuite/good.pkgs/pristine/squeeze
+	* tests/testsuite/good.pkgs/package_with_multiple_versions/lenny:
+	Moved to tests/testsuite/good.pkgs/package_with_multiple_versions/squeeze
+	* tests/testsuite/good.pkgs/package_with_multiple_versions-same_description/lenny:
+	Moved to tests/testsuite/good.pkgs/package_with_multiple_versions-same_description/squeeze
+
+2009-03-31  Nicolas François  <nicolas.francois@centraliens.net>
+
 	* checks/ddtp_i18n_check.sh: Updated after the new Lenny release.
 	* checks/ddtp_i18n_check.sh: Only generate the bz2 compressed
 	files. The non compressed files are no more provided, hence the
