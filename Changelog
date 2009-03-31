@@ -1,3 +1,10 @@
+2009-03-31  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* checks/ddtp_i18n_check.sh: Updated after the new Lenny release.
+	* checks/ddtp_i18n_check.sh: Only generate the bz2 compressed
+	files. The non compressed files are no more provided, hence the
+	script should no be run twice on the same directory.
+
 2008-08-12  Nicolas François  <nicolas.francois@centraliens.net>
 
 	* tests/testsuite/bad/2blocks-without-md5.expected,
