@@ -1,3 +1,13 @@
+2011-02-19  Nicolas François  <nicolas.francois@centraliens.net>
+
+	* checks/ddtp_i18n_check.sh: New STABLE and TESTING names
+	* tests/testsuite/good.pkgs/pristine/squeeze: Moved to 
+	tests/testsuite/good.pkgs/pristine/wheezy
+	* tests/testsuite/good.pkgs/package_with_multiple_versions/squeeze:
+	Moved to tests/testsuite/good.pkgs/package_with_multiple_versions/wheezy
+	* tests/testsuite/good.pkgs/package_with_multiple_versions-same_description/squeeze:
+	Moved to tests/testsuite/good.pkgs/package_with_multiple_versions-same_description/wheezy
+
 2009-03-31  Nicolas François  <nicolas.francois@centraliens.net>
 
 	Fix the testsuite after the change of the TESTING name.
