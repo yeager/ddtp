@@ -1,4 +1,4 @@
-use strict;
+#use strict;
 use POSIX qw(strftime);
 use DB_File::Lock;
 use Text::Iconv;
@@ -59,6 +59,39 @@ sub ddtss_match
   }
 }
   
+# Get list of suggestions packages
+sub DDTSS_Get_Suggestions
+{
+  my $db = shift;
+  my $lang = shift;
+  
+  my @suggestions;
+  
+  @suggestions=get_suggestions($lang);
+  # $id, $package, $md5, $importer, $importtime
+  return [ map { 
+      my $refuse = "";
+      $db->get("suggestion/$_->[0]/refuse", $refuse);
+      [ $_->[0], $_->[1], $_->[2], $_->[3], $_->[4], $refuse ] } sort { $b->[0] <=> $a->[0] } @suggestions ];
+  #return [@suggestions];
+}
+
+# Get list of suggestions packages
+sub DDTSS_Get_Suggestion_Infos
+{
+  my $db = shift;
+  my $suggestion_id = shift;
+
+  my %suggestion=get_suggestion_infos($suggestion_id);
+
+  my $refuse = "";
+  $db->get("suggestion/$suggestion_id/refuse", $refuse);
+
+  $suggestion{'refuse'}=$refuse;
+  
+  return %suggestion;
+}
+
 # Get list of untranslated packages
 sub DDTSS_Get_Untranslated
 {
@@ -279,6 +312,28 @@ sub DDTSS_Load_Wordlist
   return $wordlist;
 }
 
+sub DDTSS_Get_Team
+{
+  my $db = shift;
+  my $lang = shift;
+
+  my @team;  
+  ddtss_match( $db, "aliases/", sub {
+    my ($key, $value) = @_;
+    return if $value !~ m,^$lang$,;
+    return if $key !~ m,aliases/(.*)/lastlanguage$,;
+    my $user = $1;
+    my $trans = 0;
+    $db->get("aliases/$user/counttranslations", $trans);
+    my $review = 0;
+    $db->get("aliases/$user/countreviews", $review);
+
+    push @team, [ $user, $trans, $review ];
+  } );
+
+  return \@team;  
+}
+
 sub DDTSS_Get_Translated
 {
   my $db = shift;
@@ -295,8 +350,8 @@ sub DDTSS_Get_Translated
   # Should be ordered by time ascending
   @trans = reverse @trans;   # Now descending
   
-  if( scalar(@trans) > 10 )
-  { splice @trans, 10 }   # Keep only the last 10
+  if( scalar(@trans) > 20 )
+  { splice @trans, 20 }   # Keep only the last 10
 
 #  use Data::Dumper;
 #  print Dumper(\@trans);
@@ -572,6 +627,21 @@ sub process_incoming
   }
 }
 
+sub submit_one_suggestion
+{
+  my($package,$version,$description_md5,$translation,$language,$importer);
+
+  $package =  shift(@_);
+  $version =  shift(@_);
+  $description_md5 =  shift(@_);
+  $translation =  shift(@_);
+  $language =  shift(@_);
+  $importer =  shift(@_);
+
+  return add_suggestion_to_db($package,$version,$description_md5,$translation,$language,$importer);
+
+}
+
 sub submit_one_package
 {
   my($lang,$package);
@@ -640,6 +710,7 @@ sub submit_one_package
     $db->del("$lang/packages/$package/owner");
     $db->del("$lang/packages/$package/long");
     $db->del("$lang/packages/$package/data");
+    $db->del("$lang/packages/$package/age");
     $db->del("$lang/packages/$package/reviewers");
     $db->del("$lang/packages/$package/timestamp");
     $db->del("$lang/packages/$package/oldshort");
@@ -875,6 +946,7 @@ sub process_data
   DDTSS_Kill_Oldest_Request($db,$lang);
   
   $db->put("$lang/packages/$package/data", $data);
+  $db->put("$lang/packages/$package/age", time() );
   $db->put("$lang/packages/$package", "untranslated,$prio" );
   $db->put("descrmatch/$descr",$package);
   $db->del($key);
@@ -907,6 +979,15 @@ sub setup_email_connection
   return $sender;
 }
 
+sub DDTSS_Get_commonpackages
+{
+  #my $db = shift;
+  my $text = shift;
+
+  my @commonpackages=get_commonpackages_by_text($text);
+
+  return @commonpackages;
+}
 
 1;
 

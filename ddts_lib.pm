@@ -1,6 +1,6 @@
 use lib '/org/ddtp.debian.net/ddts/bin/';
-use diagnostics;
-use strict;
+#use diagnostics;
+#use strict;
 use ddts_config;
 use ddts_common;
 
@@ -11,7 +11,7 @@ use MIME::Parser;
 use MIME::Entity;
 use Text::Iconv;
 
-my $start= shift(@ARGV);
+#my $start= shift(@ARGV);
 
 my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
 
@@ -38,22 +38,24 @@ my $mADDR = qr/([\w+.@-]+)/;
 my $mADDRwithUserName = qr/([ "\<\>\(\)\w+\.\@-]+)/;
 
 # Number of days before we ignore the owner when sending descriptions to translate
-my $OWNER_EXPIRE = 0;
+# Must be greater than zero, otherwise we'll keep fetching the same description over and over
+my $OWNER_EXPIRE = 15;
 
 # This is _copied_ from /org/ddtp.debian.net/ddts.cgi
 sub get_versions ($) {
-        my $desc_id = shift;
+	my $desc_id = shift;
 
-        my @versions=();
+	my @versions=();
 
-        my $sth = $dbh->prepare("SELECT version FROM version_tb WHERE description_id=?");
-        $sth->execute($desc_id);
+	my $sth = $dbh->prepare("SELECT package,version FROM package_version_tb WHERE description_id=?");
+	$sth->execute($desc_id);
 
-        my $version;
-        while(($version) = $sth->fetchrow_array) {
-                push @versions,$version;
-        }
-        return (@versions);
+	my $package;
+	my $version;
+	while(($package,$version) = $sth->fetchrow_array) {
+		push @versions,"$package ($version)";
+	}
+	return (@versions);
 }
 
 # This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
@@ -303,7 +305,7 @@ sub get_untrans
 	  }
 	  else
 	  {
-	    $sth = $dbh->prepare("SELECT description_id FROM description_tb ".
+	    $sth = $dbh->prepare("SELECT description_id FROM package_version_tb ".
 	                         "WHERE description_id in (SELECT description_id FROM active_tb) and package=?");
 	    $sth->execute($package);
 	  }
@@ -322,10 +324,12 @@ sub get_untrans
 	my $description_id;
 	my $found = 0;
 	my $locked = 0;
+	my @all_descr;
 
 	while(($description_id) = $sth->fetchrow_array) {
 	  # If not in force mode we need to check that this isn't translated
 	  print STDERR "Found description ID $description_id\n";
+	  push @all_descr, $description_id;
 	  $found++;
 	  if( not $force )
 	  {
@@ -360,7 +364,7 @@ sub get_untrans
 		die "All descriptions for package $package already fetched by others\n";
 	} else {
 		status "WARNING: All found descriptions skipped (force=$force)";
-		die "All descriptions for package $package already translated\n";
+		die "All descriptions for package $package already translated (checked ".join(",",@all_descr).")\n";
 	}
 	return ($body);
 }
@@ -457,6 +461,216 @@ sub get_untrans_file_from_db
 		}
 	}
 	return $body;
+}
+
+
+sub add_suggestion_to_db
+{
+	my $package= shift(@_);
+	my $version= shift(@_);
+	my $description_md5= shift(@_);
+	my $translation= shift(@_);
+	my $language= shift(@_);
+	my $importer= shift(@_);
+	
+	my $oldtranslation;
+
+	# get the description_id
+	my $d_id;
+	my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE description_md5=?");
+	$sth->execute($description_md5);
+	($d_id) = $sth->fetchrow_array;
+
+	# get the translation
+	$sth = $dbh->prepare("SELECT translation FROM translation_tb WHERE description_id=? and language=?");
+	$sth->execute($d_id,$language);
+	($oldtranslation) = $sth->fetchrow_array;
+
+	if ((defined($oldtranslation) and ($importer eq "rosetta"))) {
+		my $fh;
+        	open ($fh, ">>/tmp/ddts.log") or return undef;
+		print $fh "           md5: $description_md5\n";
+		print $fh "       package: $package\n";
+		print $fh "   translation: $translation\n";
+		print $fh "oldtranslation: $oldtranslation\n";
+		print $fh "Translation is already translated\n\n";
+		print $fh "\n\n";
+		close $fh;
+		return "Translation is translated";
+	}
+
+	my $body = get_untrans_file_from_db($language,"",$d_id);
+	if (not (defined($oldtranslation))) {
+                ($oldtranslation) = ($body =~ /^Description-[^:]+: (.*\n(?: .*\n)+)/m);
+	}
+
+	if ( $oldtranslation !~ /^Description/ ) {
+		$oldtranslation="Description-$language: ".$oldtranslation;	
+	}
+	if ( $translation !~ /^Description/ ) {
+		$translation="Description-$language: ".$translation;	
+	}
+
+	my $fh;
+        open ($fh, ">>/tmp/ddts.log") or return undef;
+	print $fh "           md5: $description_md5\n";
+	print $fh "       package: $package\n";
+	print $fh "   translation: $translation\n";
+	print $fh "oldtranslation: $oldtranslation\n";
+	print $fh "\n\n";
+	close $fh;
+
+	if ($oldtranslation eq $translation) {
+		return "Translation don't have any changes";
+	} else {
+		eval {
+			$dbh->do("INSERT INTO suggestion_tb (package, version, description_md5, translation, language, importer, importtime) VALUES (?,?,?,?,?,?,CURRENT_DATE);", undef, $package,$version,$description_md5,$translation,$language,$importer);
+			$dbh->commit;   # commit the changes if we get this far
+		};
+	}
+
+	return undef;
+
+}
+
+sub get_suggestions
+{
+	my $language= shift(@_);
+	
+        my @suggestions=();
+
+        my $sth = $dbh->prepare("SELECT suggestion_id,package,description_md5,importer,importtime FROM suggestion_tb WHERE language=?");
+        $sth->execute($language);
+
+        my ($id,$package,$md5,$importer,$importtime);
+        while(($id,$package,$md5,$importer,$importtime) = $sth->fetchrow_array) {
+                push @suggestions, [$id, $package, $md5, $importer, $importtime];
+        }
+        return (@suggestions);
+
+}
+
+sub get_suggestion_infos
+{
+	my $suggestion_id= shift(@_);
+
+	my %suggestion;
+
+        my $sth = $dbh->prepare("SELECT package,version,description_md5,translation,language,importer,importtime FROM suggestion_tb WHERE suggestion_id=?");
+        $sth->execute($suggestion_id);
+
+	my ($package,$version,$description_md5,$translation,$language,$importer,$importtime);
+        while(($package,$version,$description_md5,$translation,$language,$importer,$importtime) = $sth->fetchrow_array) {
+
+		$suggestion{'package'}=$package;
+		$suggestion{'version'}=$version;
+		$suggestion{'description_md5'}=$description_md5;
+		$suggestion{'suggestion'}=$translation."\n";
+		$suggestion{'language'}=$language;
+		$suggestion{'importer'}=$importer;
+		$suggestion{'importtime'}=$importtime;
+        }
+
+	# get more....
+
+	# get the description
+	$sth = $dbh->prepare("SELECT description_id,description,prioritize,package,source FROM description_tb WHERE description_md5=?");
+	$sth->execute($suggestion{'description_md5'});
+	($suggestion{'description_id'},$suggestion{'description'},$suggestion{'prioritize'},$suggestion{'packages'},$suggestion{'source'}) = $sth->fetchrow_array;
+
+	my @versions=get_versions($suggestion{'description_id'});
+	$suggestion{'versions'}= join(", ",@versions);
+
+	# get the translation
+	$sth = $dbh->prepare("SELECT translation FROM translation_tb WHERE description_id=? and language=?");
+	$sth->execute($suggestion{'description_id'},$suggestion{'language'});
+	($suggestion{'translation'}) = $sth->fetchrow_array;
+
+	my $body = get_untrans_file_from_db($suggestion{'language'},"",$suggestion{'description_id'});
+	if (not (defined($suggestion{'translation'}))) {
+                ($suggestion{'translation'}) = ($body =~ /^Description-[^:]+: (.*\n(?: .*\n)+)/m);
+	}
+
+
+	if ( $suggestion{'description'} !~ /^Description: / ) {
+		$suggestion{'description'}='Description: '.$suggestion{'description'};	
+	}
+	if ( $suggestion{'translation'} !~ /^Description/ ) {
+		$suggestion{'translation'}="Description-$suggestion{'language'}: ".$suggestion{'translation'};	
+	}
+	if ( $suggestion{'suggestion'} !~ /^Description/ ) {
+		$suggestion{'suggestion'}="Description-$suggestion{'language'}: ".$suggestion{'suggestion'};	
+	}
+
+	
+        return (%suggestion);
+}
+
+sub get_translation_by_md5
+{
+	my $description_md5= shift(@_);
+	my $language= shift(@_);
+
+	my $translation;
+
+	# get the description_id
+	my $d_id;
+	my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE description_md5=?");
+	$sth->execute($description_md5);
+	($d_id) = $sth->fetchrow_array;
+
+	# get the translation
+	$sth = $dbh->prepare("SELECT translation FROM translation_tb WHERE description_id=? and language=?");
+	$sth->execute($d_id,$language);
+	($translation) = $sth->fetchrow_array;
+
+	return $translation;
+}
+
+sub get_commonpackages_by_text
+{
+	my @commonpackages;
+
+	my $description=shift;
+
+	sub get_description_id {
+		my $md5sum= shift(@_);
+
+		my $description_id;
+
+		my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE description_md5=?");
+		$sth->execute($md5sum);
+		($description_id) = $sth->fetchrow_array;
+		return $description_id;
+	}
+
+	my $md5sum_description=md5_hex($description);
+	my $description_id=get_description_id($md5sum_description);
+
+	my @parts = desc_to_parts($description);
+	my $count=0;
+	foreach (@parts) {
+		my $sth = $dbh->prepare("SELECT description_id FROM part_description_tb WHERE part_md5=?");
+		$sth->execute(md5_hex($_));
+
+		my $desc_id;
+		my $count_common=0;
+		my $commonpackage=" $count : ";
+		while(($desc_id) = $sth->fetchrow_array) {
+			next if ($desc_id eq $description_id) ;
+			my @versions=get_versions($desc_id);
+			$count_common++;
+			$commonpackage.=join(", ",@versions) . "; ";
+		}
+                push @suggestions, [$id, $package, $md5, $importer, $importtime];
+		if ($commonpackage eq " $count : ") {
+			$commonpackage.=" no other package description; ";
+		}
+                push @commonpackages, [$count_common, $commonpackage];
+		$count++;
+	}
+
+	return (@commonpackages);
 }
 
 1;

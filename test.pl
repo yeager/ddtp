@@ -16,7 +16,17 @@ foreach my $key (keys %hash)
 {
 #  if( $key =~ m,^../requests/, )
 #  { push @todo, $key }
+#  next unless $key =~ m,^([^/]+)/logs/(\d+)/(.+),;
+#  next if $2 < 1220047200;
+  
+  next unless $key =~ /^it/;
+
   print "Key: $key: $hash{$key}\n";
+#  print "Key: $key\n";
+  
+#  $key = "$1/done/$3";
+  
+#  print "Key: $key: $hash{$key}\n";
   
   eval {
     my $str = Encode::decode("utf8", $hash{$key}, Encode::FB_CROAK);
@@ -41,6 +51,8 @@ tie %hash,  'DB_File::Lock', $db_hash, O_RDWR, 0666, $DB_BTREE, "write"
 #{
 #  delete $hash{$key};
 #}
+exit;
+
 foreach my $key (keys %hash)
 {
   if( $key =~ m,pt_PT/, )

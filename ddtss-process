@@ -8,7 +8,7 @@
 # that and so eventually this program will completely disappear.
 
 use strict;
-use warnings;
+#use warnings;
 
 BEGIN { 
   exit if( scalar grep { $_ > 10 } split / *, */, qx(uptime |sed "s/.*average: //") );

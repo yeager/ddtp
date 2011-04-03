@@ -21,14 +21,15 @@ tie %hash,  'DB_File::Lock', $db_hash, O_RDONLY, 0666, $DB_BTREE, "read"
   or die "Cannot tie $db_hash ($!)\n";
 
 my @dependancies = (
-   [ qr,^(\w+)/packages/([\w.+-]+)$, => '$1/packages/$2/data' ],
+   [ qr,^(\w+)/packages/([\w.+-]+)$, => '$1/packages/$2' ],
    [ qr,^(\w+)/, => 'root/$1' ],
-   [ qr,^(\w+)/packages/([\w.+-]+)/\w+, => '$1/packages/$2/data' ],
+   [ qr,^(\w+)/packages/([\w.+-]+)/\w+, => '$1/packages/$2' ],
    [ qr,^lock/(.*)$,   => '$1'],
    [ qr,^users/(.*)$, =>  'aliases/$hash{$key}'],
    [ qr,^aliases/(\w+)$, => 'users/$hash{$key}'],
    [ qr,^aliases/(\w+)/\w+$, => 'aliases/$1'],
    [ qr,^todo/.*, => 'root/todo'],
+   [ qr,^suggestion/.*, => 'root/suggestion'],
 );
 
 ### Missing TODO!!!
@@ -77,7 +78,7 @@ foreach my $key (@remove)
 }
 foreach my $key (@archive)
 {
-  print "Archiving: $key\n";
+#  print "Archiving: $key\n";
 }
 
 untie %hash;
