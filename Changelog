@@ -1,0 +1,4 @@
+2011-07-26  Nicolas François  <nicolas.francois@centraleins.net>
+
+	* bin/mailparser: Introduce changes already applied in churro.
+	Keep the script failing in case the mailparser fails.
