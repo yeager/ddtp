@@ -41,6 +41,21 @@ my $mADDRwithUserName = qr/([ "\<\>\(\)\w+\.\@-]+)/;
 # Must be greater than zero, otherwise we'll keep fetching the same description over and over
 my $OWNER_EXPIRE = 15;
 
+sub get_parttrans ($) {
+	my $milestone = shift;
+
+	my @packages=();
+
+	my $sth = $dbh->prepare("SELECT package from description_milestone_tb join active_tb on description_milestone_tb.description_id=active_tb.description_id join description_tb on description_milestone_tb.description_id=description_tb.description_id where milestone=? order by package");
+	$sth->execute("$milestone");
+
+	my $package;
+	while(($package) = $sth->fetchrow_array) {
+		push @packages,"$package";
+	}
+	return (@packages);
+}
+
 # This is _copied_ from /org/ddtp.debian.net/ddts.cgi
 sub get_versions ($) {
 	my $desc_id = shift;
