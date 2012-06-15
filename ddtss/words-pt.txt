@@ -1,0 +1,96 @@
+aggregator	agregador
+arcade	arcada
+archive	arquivo
+available	disponível
+backend	backend (não traduzir)
+blank	vazio (por preencher)
+boot	arranque da máquina/sistema
+bootloader	gestor de arranque
+browse	navegar, explorar (explorar soa melhor)
+browser	navegador, explorador
+cache	cache (não traduzir)
+case sensitive	sensível a maiúsculas/minúsculas
+colon	dois pontos (:)
+comma	vírgula
+commit	cometer, submeter
+compiler	compilador
+connection	ligação
+core	núcleo
+custom	personalizar
+data	dados
+date	data
+default	predefinido ou predefinição
+desktop	ambiente de trabalho
+developer	programador
+directory	directório
+display	mostrador
+drag	arrastar
+drag & drop	arrastar e largar
+dropdown list	lista de desenrolar
+dump	despejar
+email	mail, email ou correio electrónico
+engine	motor, engenho
+environment	ambiente
+feature	funcionalidade, característica ou apresenta (it features...) (o que soar melhor)
+file	ficheiro (não usar arquivo)
+folder	pasta
+font	tipo de letra ou font (não usar fonte)
+frontend	frontend (não traduzir)
+hardlik	hardlink (não traduzir)
+header	cabeçalho
+hosted	alojado
+host	máquina ou anfitrião
+hostname	nome da máquina
+interpreter	interpretador
+key	chave ou tecla (dependente do contexto)
+laptop	pc portátil
+leak	fuga
+librarie	biblioteca
+link	atalho ou link
+login	login ou início de sessão
+log	log, registo ou relatório
+logout	logout ou fim de sessão
+mail	mail, email ou correio electrónico
+maintainer	responsável pelo pacote
+manpage	manual
+memory	memória
+network	rede
+news	noticias ou news
+output	saída ou resultado
+pager	paginador
+password	palavra-passe
+path	caminho (ex /caminho/para/uma/localização)
+pattern	padrão
+player	jogador ou reprodutor (dependente do contexto)
+port	porto, porta ou porte (dependente do contexto)
+preview	pré-visualização ou antevisão
+printer	impressora
+print	imprimir ou escrever (dependente do contexto)
+provide	disponibilizar
+random	aleatório ou sorteado
+root	o utilizador root ou raiz (dependente do contexto)
+run	correr ou executar
+schedule	agenda ou horário
+scheduled	agendado
+screen	écran ou monitor
+script	script (é um ficheiro com sequências de comandos mas, não traduzir)
+serial port	porta série
+similar	semelhante
+simlink	link simbólico
+sorted	organizado
+source	fonte
+space	espaço
+split	dividir
+spool	spoll (não traduzir)
+standard	standard ou normalizado (não usar padrão)
+stream	fluxo
+tag	etiqueta
+time	hora ou outra definição temporal
+tool	ferramenta
+toolkit	conjunto de ferramentas
+upstream	fonte original do programa
+user	utilizador
+web based	baseado em web
+whitespace	espaço em branco
+wrapper	wrapper (não traduzir)
+you	você (não tratar o leitor por tu)
