@@ -1,4 +1,7 @@
 #use strict;
+
+die "DDTSS.pm is deprecated, use the DDTSS_Pg.pm module which provides the same interface but transparently uses the PostgreSQL database";
+
 use POSIX qw(strftime);
 use DB_File::Lock;
 use Text::Iconv;

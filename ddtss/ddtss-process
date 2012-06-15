@@ -15,7 +15,7 @@ BEGIN {
 }
 # This is the installation directory
 use lib '/home/kleptog/perl/ddtss2';
-use DDTSS;
+use DDTSS_Pg;
 
 process_todo();
 process_reviewed();

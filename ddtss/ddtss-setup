@@ -4,75 +4,69 @@
 # create the initial database, or to update the parameters later on.
 
 use strict;
+use Pg_BDB;
 
-my @langs = qw(da de es fi fr hu id it ja km_KH ko nb nl pl sv zh_CN pt pt_BR eo zh_TW ca cs uk vi ml ru sk);
+my @langs = qw(da de es fi fr gl hu id it ja km_KH kn ko nb nl pl sv zh_CN pt pt_BR eo zh_TW ca cs uk vi ml ru sk sr bg);
 my @disabled_langs = qw(go);
 
-use DB_File::Lock;
-my %hash;
-my $db_hash = "ddtss2.db";
-umask 0111;
-
-tie %hash,  'DB_File::Lock', $db_hash, O_RDWR | O_CREAT, 0666, $DB_BTREE, "write"
-  or die "Cannot tie $db_hash ($!)\n";
-
+my $db = Pg_BDB->open_write();
 # Language codes available for translations
-$hash{'langs'} = join(",", @langs);
-$hash{"langs/disabled"} = join(",",@disabled_langs);
+$db->put('langs', join(",", @langs));
+$db->put("langs/disabled", join(",",@disabled_langs));
 
 # Set default values for all languages 
 for my $lang (@langs)
 {
 # Minimum number of untranslated descriptions to have at any time
-  $hash{"$lang/config/minuntranslated"} = '1';
+  $db->put("$lang/config/minuntranslated", '1');
 # Number of reviewers before sending, can be zero
-  $hash{"$lang/config/numreviewers"} = '3';
+  $db->put("$lang/config/numreviewers", '3');
 # Do we require translators to be registered?
-  $hash{"$lang/config/requirelogin"} = '0';
+  $db->put("$lang/config/requirelogin", '1');
 }
 
 # Special value for nl
-$hash{'nl/config/minuntranslated'} = '3';
-$hash{'nl/config/numreviewers'} = '2';
-
-$hash{'de/config/minuntranslated'} = '4';
-$hash{'da/config/minuntranslated'} = '3';
-$hash{'da/config/numreviewers'} = '2';
-$hash{'ja/config/minuntranslated'} = '1';
-$hash{'km_KH/config/minuntranslated'} = '1';
-$hash{'fr/config/minuntranslated'} = '4';
-$hash{'fr/config/numreviewers'} = '2';
-$hash{'es/config/minuntranslated'} = '50';
-$hash{'es/config/numreviewers'} = '2';
-$hash{'pl/config/minuntranslated'} = '2';
-$hash{'it/config/minuntranslated'} = '3';
-$hash{'fi/config/minuntranslated'} = '2';
-$hash{'pt_PT/config/minuntranslated'} = '3';
-$hash{'pt_PT/config/numreviewers'} = '2';
-$hash{'eo/config/numreviewers'} = '1';
-$hash{'pt_BR/config/minuntranslated'} = '3';
-$hash{'zh_TW/config/numreviewers'} = 2;
-$hash{'zh_TW/config/minuntranslated'} = 2;
-$hash{'ca/config/minuntranslated'} = 2;
-$hash{'cs/config/minuntranslated'} = 2;
-$hash{'cs/config/numreviewers'} = '2';
-$hash{'zh_CN/config/minuntranslated'} = 2;
-$hash{'vi/config/requirelogin'} = '1';
-$hash{'vi/config/numreviewers'} = '1';
-$hash{'ru/config/numreviewers'} = '2';
-$hash{'sk/config/numreviewers'} = '1';
+$db->put('ca/config/minuntranslated', 2);
+$db->put('cs/config/minuntranslated', 2);
+$db->put('cs/config/numreviewers', '2');
+$db->put('da/config/minuntranslated', '3');
+$db->put('da/config/numreviewers', '2');
+$db->put('da/config/requirelogin', '0');
+$db->put('de/config/minuntranslated', '4');
+$db->put('de/config/requirelogin', '0');
+$db->put('eo/config/numreviewers', '1');
+$db->put('es/config/minuntranslated', '50');
+$db->put('es/config/numreviewers', '2');
+$db->put('fi/config/minuntranslated', '2');
+$db->put('fr/config/minuntranslated', '4');
+$db->put('fr/config/numreviewers', '2');
+$db->put('it/config/minuntranslated', '3');
+$db->put('ja/config/minuntranslated', '1');
+$db->put('km_KH/config/minuntranslated', '1');
+$db->put('kn/config/minuntranslated', '1');
+$db->put('nl/config/minuntranslated', '3');
+$db->put('nl/config/numreviewers', '2');
+$db->put('pl/config/minuntranslated', '2');
+$db->put('pl/config/requirelogin', '0');
+$db->put('pt_BR/config/minuntranslated', '3');
+$db->put('pt_PT/config/minuntranslated', '3');
+$db->put('pt_PT/config/numreviewers', '2');
+$db->put('ru/config/numreviewers', '2');
+$db->put('sk/config/numreviewers', '1');
+$db->put('uk/config/requirelogin', '0');
+$db->put('vi/config/numreviewers', '1');
+$db->put('vi/config/requirelogin', '1');
+$db->put('zh_CN/config/minuntranslated', 2);
+$db->put('zh_TW/config/minuntranslated', 2);
+$db->put('zh_TW/config/numreviewers', 2);
 
 # Email address of DDTS
-$hash{'config/serveremail'} = '<pdesc@ddtp.debian.net>';
+$db->put('config/serveremail', '<pdesc@ddtp.debian.net>');
 # This email (if present) will be BCC'd for any outgoing email
-$hash{'config/debugemail'} = '<test@kleptog.org>';
+$db->put('config/debugemail', '<test@kleptog.org>');
 # Your email address. The DDTS will send its replies to this address so 
 # you have to be able to feed those emails to ddtss-process
-$hash{'config/clientemail'} = 'Martijns DDTSS <ddtss@kleptog.org>';
+$db->put('config/clientemail', 'Martijns DDTSS <ddtss@kleptog.org>');
 
-#delete $hash{'todo/in-data/13843.1155550817'};
-
-#delete $hash{'aliases/felipewiel'};
-
-untie %hash;
+$db->close();
 
