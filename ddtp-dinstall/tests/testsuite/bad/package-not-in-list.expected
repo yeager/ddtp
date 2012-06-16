@@ -1,0 +1,7 @@
+Failed to compare the SHA256SUMS, they are not identical!
+--- /tmp/ddtp_dinstall_tmpdir.XXXXXX/SHA256SUMS.sorted
++++ /tmp/ddtp_dinstall_tmpdir.XXXXXX/SHA256SUMS.new.sorted
+@@ -1 +1 @@
+-17076d825c10c327ddc491c2a2bf51960d15ccd479dbe3cf1b1688fd1ad155d2  dists/sid/main/i18n/Translation-de
++3c4d15f18f3d4727e33adf753e86953055ba676b78aea7e956911ad003d7b9bd  dists/sid/main/i18n/Translation-de
+status: 1
