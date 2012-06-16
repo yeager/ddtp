@@ -1,0 +1,1458 @@
+abbreviate	afkorten
+abort	afbreken
+aborting	stoppen
+about	over ...
+absent	afwezig, niet voorkomend
+accelerator	Sneltoets
+accept	accepteren; accept only <x>: slechts <x> toestaan
+access key	toegangstoets
+access	toegang[zn], benaderen[ww]; access denied: geen toegang; access time: toegangstijd
+accessed	toegang verleent[zn], benadert[ww]
+account	account
+action	actie, bewerking
+active	Actief
+actor	Acteur
+actual	werkelijk
+adaptor	adapter, uitbreidingskaart
+add	optellen, toevoegen (=add to)
+address	adres[zn], aanspreken[ww]
+adjust	aanpassen
+adjustable	instelbaar
+administration	Beheer
+affect	beïnvloeden
+aggregate	Aggregatie
+alias	alias
+align	uitlijnen
+allocate	reserveren
+allow	toestaan (causaal), mogelijk maken (consecutief)
+alpha	Alfa
+alpha channel	alfa kanaal
+alternate	(af-) wisselen
+alternative key	alternatieve toets
+alter	veranderen
+ambiguous	dubbelzinnig
+analog	Analoog
+analysis	Analyse
+ancestor	voorouder
+anchor	verwijzing[zn], koppelen[ww], anker
+animated	bewegend
+animation	Animatie
+anonymous	Anoniem
+answer mode	Antwoordstand
+append	achteraan toevoegen; toevoegen
+application	Applicatie, toepassing
+application launcher	Starterapplet
+apply	toepassen
+appropriate	passend
+arbitrary	willekeurig
+archive	archief
+area grid	gebiedsrooster
+argument	argument v.e. optie/programma, parameter v.e. functie
+armor	beveiliging
+array	lijst
+arrow key	Pijltoets
+article	Artikel
+ascending order	Aflopende volgorde
+ascending	stijgend, oplopend
+aspect ratio	beeldverhouding, onderlinge verhoudingen
+assertion	assertion failed: bewering onjuist
+assignment	toekenning
+assign	toekennen
+asynchronous	Asynchroon
+atime	toegangstijd
+at sign	apenstaartje ('@')
+attach	bijvoegen
+attachment	bijvoegsel
+attempt	proberen[ww], poging[zn]
+attribute	toewijzen aan[ww], attribuut[zn]
+authenticate	authenticeren
+authentication	authenticatie
+author	Auteur
+authorisation	autorisatie (zonder 'h'!)
+authoritative	gezaghebbend
+authorization	autorisatie (zonder 'h'!)
+authorize	autoriseren
+authorized	gemachtigd; "not authorized" = "niet gemachtigd"
+autocompletion	automatische aanvulling
+auto crypto	automatische versleuteling
+auto-detect	automatisch detecteren
+autofill	Autovullen
+availability	beschikbaarheid
+available	beschikbaar
+average	Gemiddeld
+axis	As
+backend	backend
+background	Achtergrond
+backquote	aanhalingsteken openen ('`')
+backslash	backslash
+backspace	backspace
+backup diskette	reservediskette
+backup	reservekopieën bewaren[ww], reservekopie, back-up[zn]
+bad	verkeerd, onbekend, onjuist
+balance	Balans
+banner	advertentie, banner
+bar	balk; bar (zie foo); verticale streep ('	')
+base	grondtal; basis
+batch	automatisch, op de achtergrond, batch(bestand)
+behavior	gedrag
+binary	binair
+binding	Verbinding
+binomial distribution	Binominale distributie
+bit	bit; beetje
+blank	spatie[zn], leeg[bn], blanko
+blinking cursor	Knipperende cursor
+block buffer	blokbuffer
+blocked	Geblokkeerd
+block quote	blok aanhaling
+block special file	blokapparaatbestand
+blur image	afbeelding vervagen
+body	inoud
+bold	Vet
+book mark	favoriet
+bootloader	bootloader, opstartprogramma
+boot	opstarten
+border	omranding
+brace	accolade ('{' of '}')
+bracket	vierkante haak ('[' of ']')
+branch	Tak
+breakpoint	breekpunt
+break	scheiden, afbreken[ww]; scheiding[zn]
+bricks	Stenen
+brightness	helderheid
+broadcast	uitzenden; broadcast address: verzendadres
+browse	bladeren
+buffer	bufferen[ww], een stuk geheugen, buffer[zn]
+bug	bug, (programmeer)fout
+build	compileren, bouwen
+built-in	ingebouwd
+busy	Bezig
+button	knop
+byte	byte
+cache	cache (of zie buffer)
+calculator	Rekenmachine
+calendar	Kalender
+call	Bellen
+cancel	annuleren/afbreken
+canonical	gebruikelijk
+capitals lock	caps lock, hoofdlettertoets
+caption	bijschrift, titel
+capture	vastleggen
+caret	dakje ('^')
+carriage return	return, enter
+cartridge	cartridge, inktpatroon
+case	geval; upper/lower case: hoofd-/kleine letter; `ignore case': hoofd-/kleine letters negeren
+case sensitive	hoofdlettergevoelig
+catch	afvangen
+categories	categorieën
+cd-rewriter	cdrom-drive / cd-brander, cd-rewriter
+cd-rom	cdrom-drive / cd-brander, cd-rewriter, liever CD dan CDROM
+cell	cel, vakje
+cellular	Cellulair
+center	Centreren
+certificate	certificaat; certificaten
+chain	ketting, opeenvolging; samenvoegen[ww]
+channel	Kanaal
+character encoding	tekensetcodering
+character	(letter)teken
+character set	tekenset; tekencel
+charset	tekenset; tekencel
+char cell	tekencel
+char special file	byteapparaatbestand
+chat	chatten
+check bit	Controle bit
+check box	vinkje; keuzevakje
+checksum	controlesom
+child	dochter, onderliggend
+child process	dochterproces
+circular	circulair
+classification	Classificatie
+class	klasse
+clear	leegmaken, wissen
+click	Klikken
+client	cliënt
+clipboard	klembord
+clobber	overschrijven
+clock frequency	klokfrequentie, kloksnelheid
+close	Sluiten
+coefficient	Coëfficiënt
+collaboration	Samenwerking
+collate	Samenvoegen; sorteren
+collision	Botsing
+colon	dubbele punt (':')
+colorization	gebruik van kleur
+color	kleur
+column	kolom
+combo box	combo-box
+comma	komma
+command	commando, evt. opdracht
+command line	commandoregel; Opdrachtregel
+command line options	Opdrachtregel opties
+comment	commentaar
+common properties	Algemene eigenschappen
+compare	Vergelijken
+compatible	compatibel, passend
+compiler	compiler
+compile	vertalen, samenstellen (meerdere elementen naar een geheel), compileren (van broncode)
+complete	aanvullen/voltooien (evt. invullen (van formulier))[ww], volledig[bn]
+completed	voltooid
+completion	voltooiïng
+compliant	voldoend aan
+compose	opstellen
+compress	inpakken, comprimeren
+compression	compressie
+computer	computer
+concatenate	samenvoegen
+condition	voorwaarde
+conduit	Buis
+confidential	Vertrouwelijk
+configuration	Configuratie; instelling(en)
+configure	configureren/instellen
+confirmation	Bevestiging
+confirm	Bevestigen
+conflict	tegenstrijdig zijn met[ww], conflict[zn]
+connection	verbinding
+connect	verbinden
+consecutive	opeenvolgend
+consist of	bestaan uit
+console	commandoregel, terminal, bedieningspaneel
+constraint	Beperking
+construct	opbouwen
+constructor	(programmeertechnisch) constructor
+content	inhoud, documenten
+contents	inhoud, inhoudsopgave
+context	context
+continue	doorgaan
+contributors	medewerkers
+control character	besturingsteken
+control	controle, besturing, beheer
+control key	controltoets
+conversion	Conversie
+convert	converteren
+customized	aangepaste
+copy	kopiëren[ww], kopie[zn]
+copyright	auteursrecht(zn); copyright (c) xxx: copyright
+core	core dump: geheugendump; kern
+core file	Core bestand
+correlation	Correlatie
+corresponding	overeenkomende, bijbehorende
+correspond	overeenkomen
+corrupt	bederven[ww], met fouten[bn]
+corrupted	beschadigd
+cost	Kosten
+count	tellen[ww], aantal[zn]
+covariance	Covariantie
+cpu	processor
+create	aanmaken
+credential	indentificatie
+credit	krediet
+criteria range	Criteriumbereik
+critical error	Kritische fout
+critical	kritiek
+cross-reference	Kruisreferentie
+ctime	aanmaaktijd
+cumulative	Cumulatief
+current	huidig
+cursor	cursor
+cursor keys	pijltoetsen
+custom	aangepast
+customize	Aanpassen
+custom window	aangepast venster
+cut	knippen, afkappen (zie truncate)
+cyclic	cyclisch
+cyrillic	cyrillisch
+dash	liggend streepje ('-')
+database	database
+data	gegevens
+deadlock	patstelling
+debug	debug information: afluistermeldingen;
+debugger	debugger
+dec	dec (=december), decimaal
+decimal	decimaal
+declaration	declaratie
+declare	declareren
+decline	afnemen; bedanken (voor een uitnodiging)
+decode	decoderen
+decrease	afnemen; Verkleinen
+decrement	verminderen[ww], vermindering[zn]
+decryption	ontsleuteling
+decrypt	ontsleutelen
+default	standaard
+defer	uitstellen
+define	definiëren
+definition	definitie
+defunct	gestopt
+delay	vertraging
+delete key	wistoets, delete-toets
+delete	verwijderen
+delimiter	scheidingsteken
+deny	ontkennen, ontzeggen; access denied: geen toegang
+department	afdeling, departement
+dependence	Afhankelijkheid
+dependency	afhankelijkheid
+deprecate	afkeuren
+derived	Afgeleid
+descend	afdalen
+descending	aflopend
+descending sort	Aflopend sorteren
+description	omschrijving
+descriptor	Beschrijving; indicator
+desktop background	achtergrond
+desktop	bureaublad
+desktop environment	desktopomgeving
+desktop publishing	desktop publishing
+destination	bestemming
+destroy	Vernietigen
+detached	losgemaakt
+detect	detecteren, ontdekken
+detection	Detectie
+development	ontwikkeling
+device	apparaat
+diagonal	Diagonaal
+dial	Inbellen
+dialog box	dialoogvenster
+dialout device	Externe toegang
+differ	verschillen
+digest	verzameling
+digit	cijfer
+digits	Cijfers
+dimension	Dimensie
+dip sw	dipswitch (dual in-line package)
+direction	Richting
+directive	stuurcommando, opdracht
+directory	map
+disable	uitzetten, niet gebruiken; uitschakelen
+disassemble	disassembleren, ontleden
+discard	verwerpen; verwijderen
+disc	(=disk): schijf
+disconnect	Verbinding verbreken
+discrete	Discreet
+disk	(=disc): schijf
+disk drive	schijfstation
+diskette	diskette
+disk label	schijfnaam
+disk operating system	besturingssysteem
+dismiss	Negeren
+displace	verschuiven, verplaatsen
+display	laten zien[ww], scherm[zn], beeldscherm, vertooning, weergave
+dissipation	Dissipatie
+distinguished	onderscheiden
+distinguish	onderscheiden
+distribute	Verspreiden
+distribution list	Verspreidingslijst
+dithering	Ditheren
+divert	uit elkaar lopen, omleiden
+divide	delen (rekenkundige operatie), verdelen
+division by zero	Deling door nul
+dock	docken, verankeren ?!!
+document	document
+domain	domein
+dot	punt
+downgrade	degraderen, downgraden
+download	downloaden
+download key	downloadknop
+down	verbroken (van verbinding), uitgeschakeld
+drawer	lade
+drawing area	Tekengebied
+drive letter	driveletter, stationsletter
+driver	stuurprogramma
+drive	station
+drop-down menu	keuzelijst
+drop	Laten vallen
+druid	Druïde
+dtp	desktop publishing
+dumb terminal	domme Terminal
+dump	dumpen[ww]
+duplicate	dupliceren[ww], duplicaat[zn], dubbel[bn], klonen
+dynamic	dynamisch
+echo	schrijven[ww]
+e-commerce	e-commerce, e-handel
+edge	Rand
+edit	bewerken
+editor	editor, bewerker; uitgever
+effects	Effecten
+e.g.	bijvoorbeeld
+eject	uitwerpen
+electronic mail	Elektromische post
+ellipsis	ellipsis, weglating
+email address	e-mailadres (aan elkaar)
+e-mail	e-mail
+email	e-mail
+email message	e-mailbericht (aan elkaar)
+embed	inbedden
+emoticon	emoticon, smiley
+emulate	emuleren
+emulation	emulatie
+enable	aanzetten, gebruiken
+encode	coderen
+encoding	Codering
+encryption	versleuteling
+encrypt	versleutelen
+end key	end-toets
+english	Engels
+enter	invoeren
+enter key	entertoets
+entity	Entiteit
+entry	item (evt. ingang)
+enumerate	nummeren, opnoemen
+environment	omgeving
+environment variable	omgevingsvariabele
+eof	bestandseinde
+epoch	periode
+equal	gelijk; equals: is gelijk aan; equal sign: is-gelijk teken ('=')
+equation	Vergelijking
+erase	wissen
+error	fout
+error message	foutmelding
+escape	escape sequence/character: stuurcode; escape key: Esc toets
+escape key	escapetoets
+evaluate	evalueren, berekenen
+event	evenement, gebeurtenis
+example	voorbeeld
+exceed	overschrijden; exceeded: `xxx [level] exceeded': `te veel xxx'; quota exceeded: te veel schijfruimte in gebruik
+exception	uitzondering
+exchange	uitwisselen
+exclude	uitsluiten
+exclusive or	XOR
+executable file	uitvoerbaar bestand
+executable	uitvoerbaar, uitvoerbaar bestand, uitvoerbaar programma
+execute	uitvoeren
+exist	bestaan
+exit	beëindigen; afsluiten
+expanded memory	Expanded geheugen
+expand	uitbreiden, (haakjes e.d.) wegwerken
+expected location	verwachte locatie
+expect	verwachten
+expire	verlopen
+explicit state	Expliciete status
+explorer	verkenner
+exponential notation	Exponentiële notatie
+export	exporteren
+expression	uitdrukking; expressie
+extension	extensie(bestand), uitbreiding
+extract	extraheren, uitpakken, filteren
+fail	mislukken
+false	onwaar (logisch), verkeerd
+fancy	elegant
+faq	veelgestelde vragen(-lijst)
+fatal	fataal
+fault	defect, fout (erger dan error); segmentation fault: segmentoverschrijding
+favorite	Favoriet
+feature	functie, mogelijkheid
+field	veld, kolom
+fifo	fifo
+file	bestand; file descriptor: bestandsindicator
+file name	bestandsnaam
+file server	fileserver, bestandsserver
+file system	bestandssysteem
+filing cabinet	archief
+fill	(op)vullen
+filter	filter
+find	zoeken
+finished	voltooid
+finish	voltooien
+fitness	geschiktheid
+fixed font	Fixed Lettertype
+fix	repareren
+flag	vlag, optie
+flat bed scanner	vlakbedscanner
+float	zweven[ww], (datatype) float[zn], drijvende komma
+floppy	diskette
+flow analysis	Stromingsanalyse
+flowchart	Stromingskaart
+flush	doorspoelen
+focus	focus
+folder	map
+follow	volgen
+font	lettertype
+font size	tekengrootte (archaïsch: korpsgrootte)
+foo	foo / bla
+footer	onderregel; voetnoot
+footnote	voetnoot
+force	forceren
+forecast	Voorspelling
+foreground	Voorgrond
+foreign	vreemd
+fork	een nieuw proces beginnen
+format	bestandssysteem aanmaken(ww, bij schijven), opmaken(ww, bij tekst), opmaak(znw, v.e. boodschap), indeling(znw, v.e. bestand)
+form feed	pagina-einde (stuurteken)
+form	Formulier
+formula	Formule
+foul up	bederven
+fourier analysis	Fouriëranalyse
+fraction	Fractie
+frame	frame, kader, raam (zie window)
+free software	Vrije Software
+free	vrijgeven[ww], vrij[bn]
+frequency	Frequentie
+frontend	frontend
+full pathname	volledig pad
+full screen	volledig scherm; schermvullende
+function	functie (alle bet.)
+function key	functietoets
+fuzzy	wazig, vaag, onduidelijk
+gallery	galerij
+garbage	rommel, onzin
+general	algemeen
+generate	genereren
+generic	algemeen
+geometry	Geometrie
+gid	groepnummer
+global	Globaal
+gradient	Gradiënt
+grammar	grammatica
+graph	Grafiek
+graphical user interface	Grafische gebruikersinterface
+graphics	grafische voorstelling, grafische modus
+grid	Raster
+group	groep
+grovel	doorspitten
+gutter	Goot
+hacker	kwaadwillende indringer; klassieke betekenis: bevlogen, creatief programmeur, probleemoplosser
+halt	stoppen[ww]
+ham	(tegenhanger van spam): onterecht als ongewenste reclame geclassificeerde e-mail
+handle	behandelen[ww]
+handler	verwerker
+hang up	ophangen[ww];
+hard disk	harde schijf, harddisk
+hard link	vaste koppeling
+hardware	apparatuur
+hash	frommelen[ww], hekje ('#') [zn]; hash table: frommeltabel
+header	kop
+headword	Hoofdwoord
+hello world	Hallo wereld
+help	helpen[ww], hulp[zn]
+hex	hexadecimaal
+hidden file	verborgen bestand
+hidden	verborgen
+hide	Verbergen
+hierarchy	hiërarchie
+highlight	oplichten, markeren, accentueren
+history	geschiedenis, commando-logbestand (bash)
+home directory	persoonlijke map; thuismap
+home key	home-toets
+home page	homepage, thuispagina, webstek (vlaams)
+home	startpagina, beginpagina, thuis, persoonlijk
+homogeneous environment	Homogene omgeving
+host	host, computer, server
+hostname	computernaam, hostnaam
+host name	Hostnaam
+hot key	Sneltoets
+housekeeping	Hiushouding
+hue	tint, nuance, nuancering, kleur
+human readable	leesbaar
+hypertext	hypertekst
+iconify	minimaliseren
+icon	pictogram
+identical	identiek
+identifier	(variabele-)naam, Identificatie
+idle	inactief, inactiviteits-, wachtend
+ignore	negeren
+illegal	ongeldig
+image	afbeelding
+image morphing	grafische overgang
+implementation	Implementatie
+implement	xx not implemented: xx is niet ingeprogrammeerd; implementation: uitvoering
+implicit	impliciet
+import	importeren
+inactive window	Inactief venster
+inbox	postvak in
+inch	inch, duim
+incidence	vóórkomen
+include	opnemen, insluiten[ww]
+incomplete	incompleet
+inconsistent	niet samenhangend
+increase	toenemen
+incremental update	Incrementeel toenemen
+increment	ophogen[ww], ophoging[zn]
+indent	inspringen
+index	index
+info	info (programma), informatie
+information	Informatie
+initial	begin-
+initialization	initialisatie
+inkjet printer	inkjetprinter
+inode	inode
+input	invoeren[ww], invoer[zn]
+input/output	Invoer/uitvoer
+insensitive version	ongevoelige versie
+insertion point	Invoerpunt
+insert key	invoegtoets
+insert	tussenvoegen[ww], (=insert key) Insert toets [zn]
+install	installeren
+instance	instantie, realisatie
+instruction pointer	instructiepointer
+integer	geheel getal
+interaction	Interactie
+intercept	ondervangen, onderscheppen
+interface	interface
+internal bug	Interne bug
+internal error	Interne fout
+internal	intern
+international	Internationaal
+internet	internet
+internet provider	internetprovider
+interpret	interpreteren
+interrupt	onderbreken[ww], interrupt[zn]
+intersect	Doorkruisen
+int	(=integer): geheel getal
+intuitive	Intuïtief
+invalid	ongeldig
+invert	Inverteren
+invert selection	Inverteer selecteer
+invisible	onzichtbaar
+invoke	aanroepen
+ioctl	ioctl
+i/o subsystem	I/O subsysteem
+ip address	IP-adres
+italic	cursief
+item	item
+iteration	iteratie, herhaling
+job	opdracht, taak
+join	samenvoegen
+jumper	brugje, jumper
+junk	troep, onzin
+justify	uitlijnen (van tekst), rechtvaardigen
+kernel	kernel
+key binding	sneltoets
+keyboard shortcut	Sneltoets
+keyboard	toetsenbord
+keymap control	Toetsenlayoutbeheer
+keymap	toetsenbordindeling
+key	sleutel, toets
+keyword	Sleutelwoord, trefwoord
+kill app	Vernietig programma
+kill	doden, vernietigen
+label	label[zn]; v. opschrift voorzien[ww]
+lambda	lambda (lisp)
+landscape	landschap, liggend (bij afdrukken)
+language	taal
+launcher	Starter
+launch icon	starticoon
+layer	Laag
+layout	opmaak, layout
+leading	voor(af)gaand
+led	led, lichtgevende diode
+length	lengte
+letter key	lettertoets, tekentoets
+letter	letter, teken; brief
+level	niveau
+levels of includes	geneste includes
+library	bibliotheek
+license agreement	Licentieovereenkomst
+license	licentie
+light-emitting diode	led, lichtgevende diode
+light precipitation	lichte neerslag
+lime	felgroen
+limits	Limieten
+line arguments	opdrachtregel-argumenten
+linear transfer	lineaire overdracht
+line	lijn (grafisch), regel (tekst); line width: lijndikte (grafisch), regellengte (tekst)
+link	linken(ww, deel v.h. compileerproces), koppelen(ww, bestand), koppeling[zn]
+link location	doeladres
+lisp	lisp
+list	tonen[ww], lijst[zn]
+load	laden[ww], belasting[zn]; load average; gemiddelde (systeem-)belasting
+loadtime	laadtijd
+locale	(taal-)gebied, taaldefinitie
+localisation	lokalisatie
+localization	lokalisatie
+local	lokaal
+location	locatie (geen lokatie)
+lock	vergrendelen[ww], afsluiten[ww], slot[zn]
+logical	Logisch
+log in	aanmelden
+login	(=log in): aanmelden (oud: inloggen)
+log	Logboek
+log out	afmelden
+logout	(=log out): afmelden (oud: uitloggen)
+look	Kijken
+lookup	(=look up): opzoeken
+loop	lus
+luminosity	lichtgevend vermogen, lichtsterkte
+machine	machine, computer
+macro	macro
+mailbox	postvak
+mail client	E-mailprogramma
+mail server	E-mail server
+mail to	E-mail naar
+mail	via e-mail versturen[ww], e-mail[zn]
+main body	Inhoud
+maintainer	onderhouder (vaak kan: auteur)
+maintenance	onderhoud
+major device number	hoofdapparaatnummer
+major	groot, belangrijk(ste)
+malformed	ongeldig, verkeerd formaat
+manager	Beheer
+mandatory	verplicht
+man pages	Man Pagina's
+manual	Handleiding
+manual page	Handleiging
+map	kaart, plattegrond[zn]; zoeken bij, omzetten naar[ww]
+margin	kantlijn; marges
+mark	markeren[ww], markering[zn]; marker; markering, teken
+matching	overeenkomstig
+match	vergelijken[ww], overeenkomst[zn]
+matrix printer	matrixprinter, naaldprinter
+maximize	maximaliseren
+media	media
+median	Mediaan
+meeting	bijeenkomst
+member	lid
+memory exhausted	geheugen vol/geen geheugen meer beschikbaar (afh. v. Engelse toonzetting)
+memory full	geheugen vol/geen geheugen meer beschikbaar (afh. v. Engelse toonzetting)
+memory	geheugen
+menubar	menubalk
+menu item	menu-item
+menu	menu
+merchantability	verkoopbaarheid
+merge	Bijeenvoegen; samenvoegen
+message	Bericht; melding
+metafile	Metabestand
+meta	meta
+method	methode (alle bet.)
+microchip	microchip
+mime type	Mimetype
+mini icons	mini-pictogrammen
+minimize	minimaliseren
+minor device number	subapparaatnummer
+minor faults	kleine problemen
+mirror	(bijv. v.e. site) spiegelserver; mirror, kopie, alternatieve bron; in RAID-terminologie: reservekopie
+mirroring	(bijv. v.e. site) kopiëren
+miscellaneous	diversen
+missing	ontbrekend
+mixer device	mix-apparaat
+modal	Modale (waarde)
+model	Midek
+modem	modem
+mode	modus
+modifier	Extra toets
+modify	Bewerken; veranderen
+modus	modus
+monitor	beelscherm
+monochrome	monochroom
+motherboard	moederbord
+mount	aankoppelen; mount point: aankoppelpunt (oud: aanhechten, hechtpunt)
+mounting	aankoppelen; mount point: aankoppelpunt (oud: aanhechten, hechtpunt)
+mount point	aankoppelpunt
+mouse cursor	Muispijl
+mouse	muis
+mouse pad	muismat
+mouse wheel	muiswiel
+move	verplaatsen
+multi	multi-
+mutually exclusive	wederzijds uitgesloten
+mutually	wederzijds
+name	naam
+nameserver	nameserver
+national	nationaal, landelijk
+native	eigen, landseigen
+negation	ontkenning, tegengestelde
+negative binomial	Negatief binomiaal
+negative	negatief
+nest	nesten
+network	netwerk
+newline	regeleinde
+news site	Nieuwspagina
+next	volgende
+nick	bijnaam, alias
+node	node
+none	geen
+normal distribution	Normale verdeling
+notation	notatie
+notebook	Laptop
+note	let op, merk op
+notice	Informatie; opmerking
+notification	Informatie
+notify	aankondigen, berichten [ww]
+null	leeg, null character: nulteken
+number converter	Nummer omzetting
+numbered list	Genummerde lijst
+number	getal, nummer(indien sequentieel)
+number key	cijfertoets
+number theory	Nummertheorie
+numeric	numeriek
+object	object
+oblique	Scheef
+obscure	obscuur, verborgen, onduidelijk
+observations	Observeringen
+obsolete	verouderd
+obstack	objectstapel
+obtain	verkrijgen
+occur	vóórkomen
+oct	oct (=october), octaal
+offset	plaats (in bestand, geheugen)
+omit	weglaten
+opacity	Ondoorzichtigheid
+opcode	opcode, instructie-code
+open	openen[ww], open[bv]
+operand	operand
+operating system	besturingssysteem
+operation	aktie; operatie
+operator	operator (rekenkundig etc.)
+optional	optioneel
+option	optie
+options	Opties
+order	volgorde, (soms richting)
+orientation	oriëntatie
+origin	Oorsprong
+orthflow	Orthostroming
+outbox	postvak uit
+outline	Rand
+output	schrijven[ww], uitvoer[zn]
+overflow	overschrijding, ook afhankelijk van context; "stack overflow" = "overloop van de/een stack"
+override	overschrijven, vervangen
+overrun	overloop
+overwrite	overschrijven
+owner	eigenaar
+package	pakket; the XXX package: het pakket XXX; dit pakket
+packet	Pakket
+pack	Inpakken
+packman	packman
+padding	(op)vulling
+pad	opvullen
+page down	volgende, volgende scherm
+page	pagina, pagina's
+pager	pager; semafoon; Werkbladwisselaar
+page up	vorige, vorig scherm
+paginate	opmaken, pagineren, geschikt maken voor afdrukken
+palette	Palet
+pane	kader
+panelize	Paneliseren
+panel	Paneel
+panic	"Paniek"; gebruik ervan afhankelijk van context: bijv. "panic button" = "noodknop"
+paragraph	alinea
+parallel	parallel
+parameter	parameter
+parcel	Pakket
+parent directory	bovenliggende map
+parenthesis	haakje ('(' of ')')
+parent	moeder; parent directory: bovenliggende map
+parity	pariteit
+parse	ontleden; parse error: ontleedfout; soms is de term "verwerken" begrijpelijker
+parser	parser, ontleder
+partition	partitioneren[ww], partitie[zn]
+pass	meegeven aan[ww]
+password	wachtwoord
+paste	plakken
+path	pad
+pattern	patroon
+peak indicator	Piek-indicator
+pearson correlation	Pearson Correlatie
+peer	connection reset by peer: verbinding verbroken door invloed van buitenaf
+pending	in behandeling, bezig
+pending signal	wachtende signalen
+performance	prestatie(s); performance penalty: aanslag op de prestaties
+perform	uitvoeren
+periodic	Periodiek
+period	punt ('.'), periode
+permission	Permissie; toegangsrecht
+permissions	toegangsrechten
+persistent	blijvend
+photo	foto
+physical memory	fysiek geheugen
+picker button	kiesknop
+picker settings	kiesinstellingen
+pid	procesnummer
+pilot device	Pilot apparaat
+pipe	doorsluizen[ww], pijp[zn]
+pixel	pixel, beeldpunt
+placeholder	plaatshouder
+place	Plaatsen
+play	Afspelen
+please	a.u.b. (meestal weglaten)
+plus	plus, plusteken ('+')
+pointer	wijzer
+point	Punt
+poisson distribution	Poisson-distributie
+policy	beleid
+polygon	Polygoon
+polyline	Polylijn
+pooled variance	Gepoolde variantie
+popup menu	popupmenu
+portable	overdraagbaar
+port	geschikt maken voor een bepaalde architectuur[ww], poort[zn]
+portmapper	portmapper
+portrait	staand (van papier bij afdrukken), portret
+position	positie
+positive	positief
+postal box	postbus
+postfix	achtervoegsel
+post office	Postkantoor
+post	posten (v.e. bericht); na-
+post processing	nabewerking
+post processor	Nabewerking
+postscript	postscript; naschrift
+power management	energiebeheer
+precedence	voorrang
+precede	voor(af)gaan
+predicate	predikaat, eigenschap
+preferences	voorkeuren, (persoonlijke) instellingen
+preference	voorkeur
+prefix	voorvoegsel
+premature	voorbarig
+prepend	voorvoegen
+preserve	behouden
+press	druk op
+pretty-print	mooi afdrukken
+preview	Voorbeeld; voorbeeldweergave
+previous	voorafgaande
+primary colors	Primaire Kleuren
+print	afdrukken
+print area	Afdrukgebied
+printer	printer
+print screen	schermafdruk(knop)
+priority	Prioriteit; voorrang
+private key	Privésleutel
+private messages	Privéberichten
+private	persoonlijk, privaat
+problem	Probleem
+procedure	functie (programmeertechnisch)
+process	behandelen[ww], proces[zn]; processing xxx: bezig met xxx
+process id	Proces ID
+processor	processor (=CPU)
+profile	de (uitvoer-)tijd meten[ww], gebruikersinstellingen[zn], profiel
+program	programma, programma's
+progress bar	Voortgangsindicator
+progress	voortgang
+promise	beloven[ww], belofte[zn]
+prompt	vragen[ww], prompt[zn]
+propagation	Propagatie
+properties	eigenschappen
+property	eigenschap
+proportional font	Proportioneel lettertype
+protected	afgeschermd, beveiligd, beschermd
+protected workbooks	beschermde werkboeken
+protection	Bescherming
+protocol	protocol
+provide	aanbieden, voorzien in
+provision	Provisie
+public	algemeen, publiekelijk
+public key	Publieke sleutel
+publish	publiceren
+purge	wissen; zuiveren
+qualifier	bepaling
+query	verzoek[zn], verzoeken, opvragen, aanvragen[ww]
+queue	(wacht-)rij
+quit	afsluiten
+quota	(=disk quota) hoeveelheid beschikbare schijfruimte
+quote	aanhalingsteken (''' of '"'), citaat
+quoting	Citeren
+radar map	Radarkaart
+radio button	keuzerondje
+radix	radix, grondtal
+random access memory	RAM-geheugen
+random	willekeurig
+range	bereik
+rank	graad, stand, rang
+rate	snelheid, ratio
+rating	waardering
+ratio	Verhouding
+raw data	Ruwe data
+raw memory	Grof geheugen
+raw	ruw
+read	lezen
+read only	alleen-lezen (mag losser vertaald worden)
+readout	Uitgelezen waardes
+ready	klaar...
+real	(datatype) real[zn], werkelijk[bn]
+real memory	Echt geheugen
+realm	gebied
+real path	echt pad
+real time	Realtime
+reap	oogsten
+reboot	Herstarten
+receive	ontvangen
+receptivity	Ontvankelijkheid
+recipient	ontvanger
+recognize	herkennen, unrecognized: onbekend
+record	structuur, record, opname[zn]; opnemen[ww]
+rectangle	Rechthoek
+recurrence	Herhaling
+recursion	recursie
+recursively	recursief
+recycle bin	prullenbak
+redirect	omleiden[ww], omleiding[zn]
+redisplay	Opnieuw weergeven
+redo	Opnieuw
+reference	verwijzing, cross-~: verwijzing, de~: verwijzing, back-~: terugverwijzing
+refresh	vernieuwen, Verversen
+refuse	weigeren
+regexp	reguliere expressie
+region	gebied
+register	registreren[ww], register(-variabele) [zn]
+regression analysis	Regressie-analyse
+regular expression	reguliere expressie
+regular	regulier
+regulate	Reguleren
+rehash	herfrommelen
+re-	her-, opnieuw -
+reject	verwerpen
+relationship	Relatie
+release notes	opmerkingen bij deze uitgave
+release	uitgave[zn]; uitgeven, vrijgeven[ww], vrijlaten
+remote	ver, tele-, op afstand, op een/de andere computer
+remove	verwijderen
+rename	hernoemen
+render	weergave opbouwen, weergeven
+repeat	herhalen
+replacement	vervanger; vervanging
+replace	vervangen
+replicate	kopiëren
+reply	beantwoorden[ww], antwoord[zn]
+report	rapporteren/melden
+reports	Rapporten
+request	vragen om[ww], aanvraag[zn]
+require	vereisen
+reserved blocks	gereserveerde blokken
+reset	opnieuw instellen
+resident	Blijvend
+resident memory	Blijvend geheugen
+residual	esterend
+resize	Afmetingen wijzigen
+resolution	Resolutie
+resolve hostname	hostnaam opzoeken
+resolve	oplossen (bijv. v. conflict), opzoeken
+resource	hulpbron
+response	antwoord, reactie
+restart	Herstarten
+restrict	beperken
+restricted	verboden, beperkt
+result	resultaat, antwoord
+resume	hervatten, doorgaan
+retain	aanhouden
+retrieve	opzoeken, halen uit, ophalen
+retry	Opnieuw
+return receipt	ontvangstbevestiging
+return	terugkeren[ww], Return- of Enter-toets of -teken [zn]
+reverse	ongedaan maken, omkeren
+reverse video	Negatieve video
+revert	terug naar, terugzetten, terugdraaien
+revived	opnieuw tot leven gebracht
+revoke	herroepen
+rewind	terugspoelen
+rewritable cd-rom	herbeschrijfbare cdrom
+rich text	opgemaakte tekst
+root directory	Hoofdmap
+root	hoofdmap, systeembeheerder
+root window	Root-venster
+rotate	Draaien
+row	rij
+rpm package	RPM pakket
+rule	(grammaticale) regel, (=ruler) lijn
+run	uitvoeren[ww], doorloop[zn]
+sample	voorbeeld, monster
+sampling	Sampelen
+saturation	verzadiging
+save as	Opslaan als
+save	opslaan
+scalable	Schaalbaar
+scalar	Scalair
+scale	Schaal
+scaling factor	Schalingsfactor
+scanner	(lexicografisch, ihb flex) inleesfunctie; scanner
+scan	scannen; zoeken
+schedule manager	agendabeheer
+scientific notation	Wetenschappelijke notatie
+score	score; partituur (v. muziek)
+screen	(beeld)scherm
+screen saver	schermbeveiliging
+screen shot	schermafdruk
+script	script
+scrollbar	schuifbalk
+scrollbars	Schuifbalken
+scroll	schuiven[ww], schuif-[bn]
+search domains	Zoekdomein
+search engine	zoekmachine
+search path	zoekpad
+search string	zoektekst
+search	zoeken
+secondary colors	Secundaire kleuren
+section	sectie
+secure channel	Beveiligd kanaal
+secure keyboard	Beveiligd toetsenbord
+security	Beveiliging
+seed	beginwaarde (v. willekeurige getallenreeks)
+seek	seek on <stroom>: <stroom> positioneren
+seek to	gaan naar
+segmentation fault	Segmentatie Fout
+selection	Selectie
+select	selecteren, markeren
+semicolon	puntkomma (';')
+send	zenden, verzenden(bij e-mail e.d.)
+sense	Detecteren
+sensitive	Gevoelig
+separate	scheiden[ww], afzonderlijk[bn]
+separator	scheidings(teken)
+sequence	reeks
+sequential	opeenvolgend
+serif	schreef; sans serif: zonder schreef
+server	server
+service	dienst, voorziening
+session	sessie
+set	set, verzameling[zn]; instellen[ww]
+setting	instelling
+settings	Instellingen
+setup	instellen, opzetten
+severity	Ernst
+shaped text	gevormde tekst
+share	delen
+shared	gedeeld
+shared memory	Gedeeld geheugen
+shell	shell
+shift key	shifttoets
+shift	shift(toets), opschuiven
+ship	vrijgeven, uitgeven, beschikbaar stellen
+shortcut	sneltoets
+show	tonen
+shuffle	willekeurige volgorde
+shut down	Afsluiten
+signal	signaal
+signature block	ondertekening
+signature	ondertekening
+signed	ondertekend
+sign	ondertekenen
+similar	gelijksoortig
+simply	eenvoudig (niet: simpel)
+size-based	op grootte
+size box	Schaalknop
+size	grootte, afmeting
+skeleton	raamwerk, skelet
+skewness	Verschovenheid
+skew	schuintrekken
+skip	overslaan
+slanted	hellend
+slant	Scheefheid
+slashed cross	Doorgestreept kruis
+slash	slash
+slave	slaaf
+sleeping	Slaapt
+slice	snede
+slider	schuif
+slot	lege/open plaats
+slow terminals	langzame terminal
+smart	Slim
+smart terminal	Slimme terminal
+smiley	emoticon, smiley
+smoke	roken
+smooth	vloeiend
+snapshot	schermafdruk; momentopname
+snooze	Slaapstand
+socket	socket
+software	programmatuur
+solid lines	Vaste lijnen
+solid model	Vast model
+sort	sorteren; sort key: sorteersleutel
+sound card	geluidskaart
+source	bron(-code)
+source code	Broncode
+space bar	spatiebalk
+space character	Spatiekarakter
+space	spatie(toets, teken), ruimte (ergens tussen), witruimte
+spam	ongewenste reclame, ongewenste e-mail
+sparse	schaars
+spawn	voortbrengen
+special character	Speciaal karakter
+special characters	speciale tekens (soms ook diakritische tekens)
+special file	apparaatbestand
+specification	specificatie
+specific	bepaalde (a specific application: een bepaalde toepassing)
+specified	opgegeven
+specifier	aanduiding
+specify	aangeven, opgeven
+spell checker	Spellingscontrole
+spelling checker	spellingcontrole
+spell	Spellen
+spool	mail spool: map met e-mail; print spool: map met printopdrachten; spoolen
+spreadsheet	rekenblad
+squeeze	squeeze blanks: meerdere spaties vervangen door één
+stabilize	Stabiliseren
+stacking	stapeling
+stack	stapel; the I2C stack: de I2C-stack
+stale	verouderd
+standard deviation	Standaarddeviatie
+standard	Standaard
+starting	begin-
+start page	startpagina, beginpagina
+startup files	opstartbestanden
+startup	Opstarten
+startup program	Opstartprogramma
+stat	cannot stat <bestand>: kan de status van <bestand> niet opvragen
+state	Status
+static	statisch, blijvend
+statistics	Statistieken
+statusbar	statusbalk
+status	status
+stderr	standaard foutuitvoer
+stdin	standaard invoer
+stdio	standaard in- en uitvoer
+stdout	standaard uitvoer
+step increment	in stappen verhogen
+sticky notes	plakbriefjes
+stock ticker	Aandelentikker
+stop	stoppen
+storage	Opslag
+story	verhaal
+stream	stroom
+strikethrough	Doorgehaald
+string	letter- of tekenreeks (-rij)
+stripchart program	stripchart programma
+strip	strippen
+struct	structuur
+structure diagram	structuurdiagram
+style sheet	stijlblad
+style	Stijl
+subject	Onderwerp
+submit	Insturen
+subscribe	inschrijven, aanmelden
+subscript	index
+subshell support	subshell-ondersteuning
+substitution	vervanging
+substring	deelreeks, subtekst
+success	succes
+suffix	achtervoegsel
+suggest	aanbevelen, suggereren
+superblock	superblok
+superfluous	overbodig
+superscript	superscript
+super user	systeembeheerder
+support	ondersteuning
+suppress	onderdrukken
+suspend	Slaapstand, uitstellen
+sustain	aanhouden
+swallowed	ingebed, opgenomen
+swap	omkeren[ww], swap[zn]; swap file/disk: wisselbestand/-schijf, Wisselen
+switch level	Schakelaarstand
+sylk file	Symbolische verwijzing
+symbolic link	symbolische koppeling, symbolische verwijzing
+symbol	symbool, teken
+symlink	(=symbolic link): symbolische koppeling
+symmetric control	Symmetrisch element
+synchronize	Synchroniseren
+sync	(=synchronize): synchroniseren
+syntax error	syntaxisfout
+syntax highlighting	accentuering
+syntax	syntaxis, schrijfwijze
+system administrator	Systeembeheerder
+system call	systeemfunctie, systeemaanroep
+system configuration	Systeemconfiguratie
+system disk	systeemschijf
+system settings	systeeminstellingen
+system	systeem
+tab key	tabtoets, tabulatortoets
+table of contents	inhoudsopgave
+table	tabel
+tab	tab; tab width: tablengte
+tabulator key	tabtoets, tabulatortoets
+tag	merk(teken), tag, element (in HTML), markering
+tall	hoog
+tape	band
+tar archive	tar archief
+tarball	tar-archief
+target	doel
+target file	doelbestand
+task	taak
+temp file	tijdelijk bestand
+template	sjabloon[ww], model-[bn]
+temporary buffer	tijdelijke buffer
+temporary	tijdelijk
+terminal	terminal
+terminate	afsluiten (alle bet.), Beeindigen
+term	term, tijdsbestek
+term variable	TERM variabele
+test	Testen
+text area	tekstvlak
+text editor	teksteditor
+text only	Alleen tekst
+text	tekst
+textual name	tekstuele naam
+theme	thema, stijl
+thread	thread (in programmeren); discussie (serie e-mailberichten over bep. onderwerp)
+threshold	drempel(-waarde)
+thumb nail	miniatuurvoorbeeld, voorbeeld
+thumb nails	Voorbeelden
+ticker properties	Tickereigenschappen
+tick	Tik
+tilde	tilde
+tile	Tegel
+timed out	(bijv. van verbinding:) ... kwam niet tot stand binnen de tijdslimiet
+time format	Tijdformaat
+timeout	tijdslimiet, verlooptijd
+timestamp	tijd(stempel)
+time zone	tijdzone
+title	titel
+to boot	opstarten
+to browse	bladeren
+to copy	kopiëren
+toc	(=table of contents): inhoudsopgave
+todo list	TODO Lijst
+toggle	schakelaar
+token	(lexicografisch) eenheid, woord
+tolerance	Tolerantie
+toolbar	werkbalk
+tool	Gereedschap
+tool menu	Gereedschapmenu
+tools	hulpmiddelen
+tooltip	tekstballon, hulpballon, Zwevende tip
+topic	onderwerp
+to refresh	bijwerken, vernieuwen
+to save	opslaan
+to upgrade	opwaarderen, bijwerken, vernieuwen
+trace	volgen
+track	spoor[zn], volgen[ww]
+traditional	traditioneel, gebruikelijk
+trailing	achter(af)komend
+transfer	overdracht
+transfer statement	Transfer-opdracht
+transient	tijdelijk
+transitive	Overzetbaar
+translate	Vertalen
+transmission channel	transmissiekanaal
+transmission	transmissie
+transparent	transparant, doorschijnend
+transpose	Transponeren
+trap	afvangen[ww]
+trashcan	prullenbak
+trash	Prullenbak
+tray	vak, systeemvak
+tree	Boom
+trim	Trimmen
+truncate	afkappen (zie cut)
+trust	vertrouwen
+tty	tty; terminal
+tutorial	handleiding, inleiding; hulptekst
+type bindings	typebindingen
+type mismatch	Typen ongelijk
+types	typen[meerv. van type]
+type	typen[ww], type, soort[zn]
+uid	gebruikersnummer
+unary	unair
+unbalanced	ongebalanceerd
+unclutter	opruimen
+uncompress	uitpakken, decomprimeren (oud)
+undelete	Terughalen
+underflow	onderloop
+underline	Onderstrepen
+underscore	laag liggend streepje ('_')
+undo	ongedaan maken
+unexpected end	Onverwacht einde
+unexpected error	onverwachte fout
+unexpected	onverwacht
+unified	samengevoegd
+unify	samenvoegen
+uninstall	Deïnstalleren
+union	(als struct) vereniging
+unknown host	Onbekende host
+unknown	onbekend
+unlink	ontkoppelen, losmaken
+unload	Ontladen
+unlock	losmaken[ww], ontsluiten[ww]
+unmatched	niet overeenkomend; onovertroffen; xxx komt niet overeen
+unmount	(v.e. bestandssysteem) afkoppelen, (oud: losmaken)
+unrecognized	niet herkende, onbekend
+unsigned	positief (van integer); niet ondertekend (van e-mail)
+unsubscribe	opzeggen, afmelden
+untitled	naamloos
+update	bijwerken[ww], Verversen
+upgrade	opwaarderen[ww], nieuwere versie
+upload	uploaden
+up-to-date	bijgewerkt, up-to-date
+urgent condition	Dringende conditie
+usage	gebruik; `usage: xxx' : `aanroep: xxx'
+user defined	Aangepast
+user directory	persoonlijke map
+user friendly	gebruikersvriendelijk (let op: niet: gebruiksvriendelijk)
+user	gebruiker
+user interface	Gebruikersinterface
+username	gebruikersnaam
+valid chars	Geldige karakters
+valid	geldig
+value	waarde
+variable	variabele[zn], wisselend[bn]
+variance	Variant
+vector graphics	Vectorafbeeldingen
+vector	vector
+vendor	Verkoper
+verbatim	letterlijk
+verbose	veel informatie geven
+verify	Verifiëren, controleren
+version	versie
+vertical alignment	Verticale uitlijning
+vertical	Verticaal
+videoboard	grafische kaart
+viewport	Huidig werkblad
+view	weergeven, tonen (tonen heeft de voorkeur), Bekijken
+violation	schending
+virtual desktop	Virtuele Desktop
+virtual	virtueel
+visualization	Visualisatie
+volatile	vluchtig
+volume	deel; multi volume: meerdelig; geluidsniveau
+volume label	schijfnaam
+wallet	portefeuille
+wallpaper	Achtergrond
+warning	let op, waarschuwing(preventief); warning-: waarschuwings-
+warp	verspringen
+warranty	garantie
+watch file	Bestand in de gaten houden
+weak	kwetsbaar, zwak
+web page	Webpagina
+web portal	webportaal
+web site	website, webstek, webpagina, internetpagina
+web	(het) web
+weight	Gewicht
+weird	merkwaardig, vreemd
+what's related	verwante onderwerpen, zie ook
+whitespace	witruimte
+widget	widget, onderdeel, element (v.e. grafische interface)
+width	breedte
+wildcard	jokerteken
+window manager	Vensterbeheer, windowmanager
+window	venster
+wizard	assistent
+word	woord(alle bet.)
+word wrap	regels afbreken
+workbook	Werkboek
+working directory	werkmap
+workspace	werkruimte
+work	Werk
+world wide web	wereldwijde web
+wrap around	doorlopen, terugkomen
+wrap	doorlopen, afbreken (van regels), terugloop
+write protected	tegen schrijven beveiligd
+write-protection	schrijfbeveiliging
+write	schrijven
+x align	X uitlijning
+x server	X-server
+yellow pages	Gouden Gids
+yield	opleveren
+zero	met nultekens vullen[ww], nul[zn]
+zigzagline	zigzaglijn
+zoom	Zoomen
+interact	te communiceren, in wisselwerking staan
+interacting	te communiceren, in wisselwerking staan
+explanation	uitleg
+mail transport agent	mail transport agent
+metapackage	metapakket
+need	behoefte, nood
+require	vereis
+programming	programmering
+cipher	cijferschrift, geheimschrift
+customizing	aanpassen
+parsing	ontleden
+you	u (niet jij)
+your	uw (niet jouw)
+caller	aanroeper
+like	georiënteerde, -actige
+full width character	vollebreedte teken
+utilities	hulpprogramma's
+signing algorithm	ondertekeningsalgorithme
+boot block	opstartblock
+developer	ontwikkelaar
+boot floppy	opstartdiskette
+fortune cookie	gelukskoekje
+check	controleren
+versatile veelzijdig
+dictionary	woordenboek
+character set	karaktergroep
+refer	refereren aan, verwijzen naar
+aware	bewust

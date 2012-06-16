@@ -1,0 +1,12 @@
+packet	пакет
+package	пакунок
+bundle	клунок
+shell	оболонка
+wraper	обгортка
+binary	двійковий
+runtime	виконавчий
+default	типовий, стандартний
+script	сценарій
+pool	схованка
+2D	двовимірний
+3D	тривимірний
