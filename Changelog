@@ -1,0 +1,192 @@
+2011-07-30  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* update0.5.sh: Use the ddts-stats scripts instead of one from a
+	home directory. And redirect logs / error messages.
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2packages_tb.sh: After failure to download, do not
+	indicate success to download.
+	* Packages2packages_tb.sh: Harmonize logs with a date prefix.
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* ddts-stats: Ignore HTTP code 200 and 304.
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* ddts-stats: Cleanup.
+	* ddts-stats: Use /srv instead of /org
+	* ddts-stats: USe warn instead of print STDERR.
+	* ddts-stats: Report progress messages to stdout, errors to
+	stderr.
+	* ddts-stats: Only warn when getting the popcon file fails.
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* ddts-stats: Added script to update the translation statistics.
+	* update.sh: Use the ddts-stats scripts instead of one from a home
+	directory. And redirect logs / error messages.
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2db.pl: is_description_id_active() added.
+	* Packages2db.pl: Do not inject description_id in active_tb when
+	already in active_tb (and do not compute or re-inject their
+	parts).
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2packages_tb.pl: Ignore errors when injecting
+	descriptions in the temporary database. Errors are expected since
+	duplicate entries are injected. There is no urgency to fix this.
+	Wait for a Translation-en file.
+
+2011-07-28  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* packages_tb2Packages.pl: Remove dead code (DIST / SECTION).
+	* packages_tb2Packages.pl: Do not output the database to stdout.
+	File name must be provided as parameter.
+	* Packages-lliurex2packages_tb.sh, Packages2packages_tb.sh:
+	Adapted accordingly: run bzip2 on the generated file.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2db.pl: Fix typo in comment 'differnet'
+	* Packages2db.pl: Add warnings when a transaction could not be
+	concluded.
+	* completeTranslations.pl: Likewise.
+	* Packages2packages_tb.pl: Likewise.
+	* Packages2packages_tb.pl: description_md5 is NOT NULL, insert a
+	default "0" value. This will have to be cleaned up later by
+	removing this column.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* file2Translation.pl: Add option --with-version to indicate the
+	package version in the Translation file.
+	* file2Translation_udd.sh: use file2Translation.pl --with-version
+	instead of file2Translation_udd.pl.
+	* file2Translation_udd.pl: Removed.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* file2Translation_udd.sh: Added missing script.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* file2Translation_udd.pl: Same cleanup as file2Translation.pl.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* file2Translation.sh: Run md5sum --check with the --quiet option.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* checkTranslations.pl: Fix German typo.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* update.sh, update0.5.sh: Put logs to
+	LOGDIR=/srv/ddtp.debian.net/cronlog. Only display stderr messages
+	in the cron mails.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* file2Translation_udd.pl: Added as it is currently on churro.
+	* update0.5.sh: The UDD Tranlation files are updated here in
+	churro.
+
+2011-07-26  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2packages_tb.sh: Fix typo. Download of Packages from
+	mirror was broken.
+
+2011-07-25  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2db.sh: Added function load_distribution() to
+	commonalize the different blocks.
+
+2011-07-25  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2packages_tb.sh: Redirect errors to stderr.
+	* Packages2packages_tb.pl: Redirect messages to stdout.
+	* packages_tb2Packages.pl: Redirect messages to stdout.
+	* packages_tb2Packages.pl: Remove open_stdout(). open is just one
+	line.
+
+2011-07-25  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* file2Translation.pl: Remove dead code. md5_hex not used.
+	$package duplicated. And commented test code removed.
+
+2011-07-25  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* Packages2packages_tb.pl: Packages2packages_tb.pl loads
+	descriptions into a psql table. This table is used by
+	packages_tb2Packages.pl to produce a Packages file with all the
+	packages independently from an architecture. Since
+	packages_tb2Packages.pl does not dump the md5 into this Packages
+	file, there is no need to load the md5 from
+	Packages2packages_tb.pl (and no need to compute these md5).
+	Note: The SQL layout should be adjusted, but I have some secret
+	goal to get rid of the complete table anyway.
+
+2011-07-25  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	* packages_tb2Packages.pl: Remove dead code. parse_header_format
+	inherited from Packages2packages_tb.pl. Hashes %descrmd5,
+	%descrlist, %total_counts, %important_packages not used. We do not
+	need LWP::Simple, strftime, md5_hex.
+	* Packages2packages_tb.pl: Remove dead code. Hashes %descrmd5,
+	%descrlist, %total_counts, %important_packages not used.  We do
+	not need LWP::Simple, strftime
+
+2011-07-25  Nicolas Francois  <nicolas.francois@centraliens.net>
+
+	Introduce changes already applied to the DDTP server
+	* db2web.sh: Add link to the Squeeze and Wheezy statistics.
+	* db2web.sh: Changed y axes (no more logscale and limits changed
+	from 0:15000 to 1:27000).
+	* sql_layout.txt: Add table package_version_tb.
+	* Packages2db.pl: Populate the package_version_tb table in
+	addition to version_tb.
+	* sql_layout.txt: Add table suggestion_tb.
+	* Packages2db.sh: Comment out gaia, lenny and etch
+	* Packages2db.sh: Added Squeeze and Wheezy
+	* ddt.cgi: Use the package_version_tb table instead of version_tb
+	table to display the package and version instead of just the
+	version.
+	* db_change_lang.pl: Do not convert pt to pt_BR anymore.
+	* db_change_lang.pl: Convert km to km_KH.
+	* Translation2db.sh: For some reasons, this script, which do not
+	seem to be used, was changed to remove consecutive duplicate lines
+	(maybe to remove extra empty lines?).
+	* update.sh: Compute the statistics for wheezy and squeeze instead
+	of lenny and etch
+	* update0.5.sh: Likewise.
+	* completeTranslations.pl: It seems the intent of the change is
+	that the list of descriptions which are checked for being already
+	completed is extended without regard of any existing translations
+	for their package.
+	* file2Translation.sh: Process wheezy instead of lenny (in
+	addition to sid)
+	* file2Translation.sh: To check the validity of ftp-master files,
+	download the list of packages and versions for squeeze instead of
+	etch.
+	* file2Translation.sh: Remove consecutive duplicate lines from the
+	./file2Translation.pl output (maybe to remove extra empty lines?).
+	* file2Translation.pl (get_packageinfos): Only return the md5 and
+	not the package.
+	* file2Translation.pl: get_description_ids and foreach (package,
+	version) loop replaced by make_translation_file(). Use the
+	package_version_tb table to pick description for a package and
+	version. + other changes
+	* Packages2packages_tb.sh: Updated list of architectures. Removed
+	alpha, arm, hppa, hurd-i386, m68k. Added kfreebsd-i386,
+	kfreebsd-amd64.
+	* Packages2packages_tb.sh: Updated list of distributions: sarge
+	etch lenny changed to squeeze wheezy (i.e. oldstable dropped)
+	* Packages2packages_tb.sh: Report failure to wget.
+	* logrotate.config: comment out the compress options (this is the
+	default).
