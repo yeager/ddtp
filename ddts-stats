@@ -16,6 +16,7 @@ die $DBI::errstr unless $dbh;
 
 my @langs = map { $_->[0] } @{ $dbh->selectall_arrayref("SELECT DISTINCT language FROM translation_tb") };
 my %longnames = (
+    bg => 'Bulgarian',
     da => 'Danish',
     de => 'German',
     ca => 'Catalan',
@@ -31,6 +32,7 @@ my %longnames = (
     pt => 'Portugese',
     ru => 'Russian',
     sk => 'Slovak',
+    sr => 'Serbian',
     sv => 'Swedish',
     uk => 'Ukrainian',
     es => 'Spanish',
@@ -96,7 +98,12 @@ sub load_packages
 sub process_package
 {
   my $hash = shift;
-  my $md5 = md5_hex( $hash->{Description}."\n" );
+  my $md5;
+  if( defined $hash->{"Description-md5"} ) {
+    $md5 = $hash->{"Description-md5"};
+  } else {
+    $md5 = md5_hex( $hash->{Description}."\n" );
+  }
 #  print "$hash->{Package} : $md5\n";
   my $package = $hash->{Package};
   $descrlist{$package}{$md5} = 0;
@@ -104,9 +111,6 @@ sub process_package
   $descrlist{$package}{priority} = $hash->{Priority};
   $descrlist{$package}{md5} = $md5;
 
-  print "[".$hash->{Description}."]\n" if $package eq "kuvert";
-  print "$package: $hash->{Priority} ($md5)\n" if $package eq "kuvert";
-  
   if( $hash->{Priority} =~ /required|important|standard/ )
   { $important_packages{$package}{$md5} = 0 }
 }
@@ -128,7 +132,7 @@ sub count_packages
     
     if( not defined $descrmd5{$md5} )
     {
-      warn "Can't find md5 ($md5), package $package\n";
+      print "Can't find md5 ($md5), package $package in $DIST\n";
       next;
     }
     my $desc_id = $descrmd5{$md5};

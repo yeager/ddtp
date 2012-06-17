@@ -4,7 +4,6 @@ DROP TABLE suggestion_tb;
 DROP TABLE packages_tb;
 
 DROP TABLE package_version_tb;
-DROP TABLE version_tb;
 
 DROP TABLE owner_tb;
 
@@ -101,19 +100,11 @@ CREATE INDEX owner_tb_1_IDX ON owner_tb (language);
 CREATE INDEX owner_tb_2_IDX ON owner_tb (owner);
 CREATE UNIQUE INDEX owner_tb_3_IDX ON owner_tb (description_id,language);
 
-CREATE TABLE version_tb
-(
-  version_id serial PRIMARY KEY ,
-  version text NOT NULL,
-  description_id integer NOT NULL REFERENCES description_tb
-);
-CREATE INDEX version_tb_1_IDX ON version_tb (description_id);
-CREATE UNIQUE INDEX version_tb_3_IDX ON version_tb (description_id,version);
-
 CREATE TABLE package_version_tb
 (
   package_version_id serial PRIMARY KEY ,
   package text NOT NULL,
+  source text NOT NULL,
   version text NOT NULL,
   description_id integer NOT NULL REFERENCES description_tb
 );
@@ -121,6 +112,7 @@ CREATE INDEX package_version_tb_1_IDX ON package_version_tb (description_id);
 CREATE INDEX package_version_tb_2_IDX ON package_version_tb (package);
 CREATE UNIQUE INDEX package_version_tb_3_IDX ON package_version_tb (description_id,package,version);
 CREATE INDEX package_version_tb_4_IDX ON package_version_tb (package,version);
+CREATE INDEX package_version_tb_5_IDX ON package_version_tb (source);
 
 CREATE TABLE packages_tb
 (
@@ -152,3 +144,44 @@ CREATE TABLE suggestion_tb
 );
 CREATE INDEX suggestion_tb_1_IDX ON suggestion_tb (package);
 CREATE INDEX suggestion_tb_2_IDX ON suggestion_tb (package,language,description_md5);
+
+
+
+DROP TABLE description_milestone_tb;
+
+CREATE TABLE description_milestone_tb (
+    description_milestone_id serial PRIMARY KEY,
+    description_id integer NOT NULL,
+    milestone text NOT NULL
+);
+
+CREATE INDEX description_milestone_tb1_IDX ON description_milestone_tb (description_id);
+CREATE INDEX description_milestone_tb2_IDX ON description_milestone_tb (milestone);
+CREATE UNIQUE INDEX description_milestone_tb3_IDX ON description_milestone_tb (description_id,milestone);
+
+DROP TABLE collection_milestone_tb;
+
+CREATE TABLE collection_milestone_tb (
+    collection_milestone_id serial PRIMARY KEY,
+    collection text NOT NULL,
+    name text NOT NULL,
+    nametype integer NOT NULL
+);
+
+CREATE INDEX collection_milestone_tb1_IDX ON collection_milestone_tb (name,nametype);
+CREATE UNIQUE INDEX collection_milestone_tb2_IDX ON collection_milestone_tb (name,nametype,collection);
+
+
+DROP TABLE statistic_tb;
+
+CREATE TABLE statistic_tb (
+    statistic_id serial PRIMARY KEY,
+    value integer NOT NULL,
+    date date NOT NULL,
+    stat text NOT NULL
+);
+
+CREATE INDEX statistic_tb1_IDX ON statistic_tb (stat);
+CREATE INDEX statistic_tb2_IDX ON statistic_tb (date);
+CREATE UNIQUE INDEX statistic_tb13IDX ON statistic_tb (stat,date);
+

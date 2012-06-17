@@ -11,17 +11,23 @@ load_distribution ()
 	for part in $parts
 	do
 		file="Packages_${distribution}_${part}"
+		transfile="Translation-en_${distribution}_${part}"
 
 		echo `date`: ${distribution}/${part}
 
+                if [ -r "$transfile.bz2" ] ; then
+                        bunzip2 -k -f $transfile.bz2
+                else
+                        transfile=""
+                fi
 		bunzip2 -k -f $file.bz2
 		echo `date`: Packages bunzip2
 
 #		[ "$distribution" = "lliurex" ] && distribution="gaia"
-		$INPORT2DB $file $distribution
+		$INPORT2DB $file $distribution $transfile
 		echo `date`: data in db
 
-		rm -f $file
+		rm -f $file $transfile
 	done
 }
 

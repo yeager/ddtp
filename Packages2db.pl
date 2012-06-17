@@ -5,6 +5,7 @@ use strict;
 
 my $packagefile= shift(@ARGV);
 my $distribution= shift(@ARGV);
+my $description_en_file= shift(@ARGV);   # Optional
 
 my $description_id;
 my $description_tag_id;
@@ -52,6 +53,7 @@ sub desc_to_parts ($) {
 sub scan_packages_file {
 	my $filename= shift(@_);
 	my $distribution= shift(@_);
+	my $description_en= shift(@_);
 
 	my $package;
 	my $prioritize;
@@ -61,6 +63,8 @@ sub scan_packages_file {
 	my $source;
 	my $priority;
 	my $section;
+	my @task;
+	my @tag;
 	my $version;
 
 	sub get_old_description_id {
@@ -68,7 +72,10 @@ sub scan_packages_file {
 
 		my $old_description_id;
 
-		my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE package=?");
+		#my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE package=?");
+		#my $sth = $dbh->prepare("SELECT description_id from package_version_tb where package=?");
+		# better without LIMIT ?
+		my $sth = $dbh->prepare("SELECT description_id from package_version_tb where package=? order by description_id DESC LIMIT 1");
 		$sth->execute($package);
 		($old_description_id) = $sth->fetchrow_array;
 		return $old_description_id;
@@ -125,6 +132,7 @@ sub scan_packages_file {
 		my $description_id= shift(@_);
 		my $version= shift(@_);
 		my $package= shift(@_);
+		my $source= shift(@_);
 
 		my $package_version_id;
 
@@ -134,7 +142,7 @@ sub scan_packages_file {
 
 		if (not $package_version_id) {
 			eval {
-				$dbh->do("INSERT INTO package_version_tb (description_id,package,version) VALUES (?,?,?);", undef, $description_id, $package, $version);
+				$dbh->do("INSERT INTO package_version_tb (description_id,package,version,source) VALUES (?,?,?,?);", undef, $description_id, $package, $version, $source);
 				$dbh->commit;   # commit the changes if we get this far
 			};
 			if ($@) {
@@ -142,20 +150,97 @@ sub scan_packages_file {
 				$dbh->rollback; # undo the incomplete changes
 			}
 		}
+	}
 
-		my $version_id;
+	sub save_milestone_to_db {
+		my $description_id= shift(@_);
+		my $priority= shift(@_);
+		my $section= shift(@_);
+		my @task= @_;
 
-		$sth = $dbh->prepare("SELECT version_id FROM version_tb WHERE description_id=? and version=?");
-		$sth->execute($description_id, $version);
-		($version_id) = $sth->fetchrow_array;
+		my $sth = $dbh->prepare("DELETE FROM description_milestone_tb WHERE description_id=?  and 
+                                                                                    not milestone like 'rtrn:%' and 
+                                                                                    not milestone like 'popc:%' and 
+                                                                                    not milestone like 'part:%'");
+		$sth->execute($description_id);
 
-		if (not $version_id) {
+		eval {
+			$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "prio:$priority");
+			$dbh->commit;   # commit the changes if we get this far
+		};
+		if ($@) {
+			warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'prio:$priority' into description_milestone_tb: $@\n";
+			$dbh->rollback; # undo the incomplete changes
+		}
+
+		eval {
+			$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "sect:$section");
+			$dbh->commit;   # commit the changes if we get this far
+		};
+		if ($@) {
+			warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'sect:$section' into description_milestone_tb: $@\n";
+			$dbh->rollback; # undo the incomplete changes
+		}
+
+		foreach (@task) {
 			eval {
-				$dbh->do("INSERT INTO version_tb (description_id,version) VALUES (?,?);", undef, $description_id, $version);
+				$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "task:$_");
 				$dbh->commit;   # commit the changes if we get this far
 			};
 			if ($@) {
-				warn "Packages2db.pl: failed to INSERT description_id '$description_id', version '$version' into version_tb: $@\n";
+				warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'task:$_' into description_milestone_tb: $@\n";
+				$dbh->rollback; # undo the incomplete changes
+			}
+		}
+	}
+
+	sub save_tag_milestone_to_db {
+		my $description_id= shift(@_);
+		my @tags= @_;
+
+		my @splittags;
+
+                foreach my $in (@tags) {
+			#print "  $description_id task: $in\n";
+	                if ($in =~ m/^([^{]*)\{([^}]*)\}(.*)$/) {
+		                my $prefix  = $1;
+		                my $postfix = $3;
+		                my @list = split /,/,$2;
+		                foreach my $o (@list) {
+			                push @splittags, $prefix.$o.$postfix;
+			                }
+	                } else {
+		                push @splittags, $in;
+	                }
+                }
+
+		#print "$description_id task: " . join(" ", @splittags) . "\n";
+
+		foreach (@splittags) {
+			eval {
+				$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "tags:$_");
+				$dbh->commit;   # commit the changes if we get this far
+			};
+			if ($@) {
+				warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'tags:$_' into description_milestone_tb: $@\n";
+				$dbh->rollback; # undo the incomplete changes
+			}
+		}
+	}
+
+	sub save_oldtranslang_milestone_to_db {
+		my $description_id= shift(@_);
+		my @oldtranslangs = @_;
+
+		print "     save_oldtranslang_milestone_to_db: $description_id task: " . join(" ", @oldtranslangs) . " #:$#oldtranslangs\n";
+
+		foreach (@oldtranslangs) {
+			eval {
+				$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "rtrn:$_");
+				$dbh->commit;   # commit the changes if we get this far
+			};
+			if ($@) {
+				warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'oldtranslangs:$_' into description_milestone_tb: $@\n";
 				$dbh->rollback; # undo the incomplete changes
 			}
 		}
@@ -176,9 +261,11 @@ sub scan_packages_file {
 	}
 
 	open (PACKAGES, "$filename") or die "open packagefile failed";
+	my $in_descr = 0;
 	while (<PACKAGES>) {
 		if ($_=~/^$/) {
 			my $description_orig=$description;
+			my @oldtranslang;
 			eval {
 				$description_id=get_description_id($description_orig);
 				if ($description_id) {
@@ -197,12 +284,21 @@ sub scan_packages_file {
 					my $old_description_id=get_old_description_id($package);
 					if ($old_description_id) {
 						print "   changed description from $package ($source)\n" ;
+                                                # search for translations of the old description:
+	                                        # SELECT language FROM translation_tb where description_id=
+						my $lang;
+						my $sth = $dbh->prepare("SELECT language FROM translation_tb where description_id=?");
+						$sth->execute($old_description_id);
+						while(($lang) = $sth->fetchrow_array) {
+							#print "       old description was translated in $lang\n" ;
+							push @oldtranslang,$lang;
+						}
 					}
 					my $md5=md5_hex($description_orig);
 					$dbh->do("INSERT INTO description_tb (description_md5, description, package, source, prioritize) VALUES (?,?,?,?,?);", undef, $md5,$description,$package,$source,$prioritize);
 					$description_id=get_description_id($description_orig);
 					$dbh->do("INSERT INTO description_tag_tb (description_id, tag, date_begin, date_end) VALUES (?,?,CURRENT_DATE,CURRENT_DATE);", undef, $description_id,$distribution);
-					print "   add new description from $package ($source) with $prioritize\n" ;
+					print "   add new description from $package ($source) with prio $prioritize\n" ;
 				}
 				$dbh->commit;   # commit the changes if we get this far
 			};
@@ -211,7 +307,14 @@ sub scan_packages_file {
 				$dbh->rollback; # undo the incomplete changes
 			}
 			if (($description_id)) {
-				save_version_to_db($description_id,$version,$package);
+				save_version_to_db($description_id,$version,$package,$source);
+			}
+			if (($description_id)) {
+				save_milestone_to_db($description_id,$priority, $section, @task);
+				save_tag_milestone_to_db($description_id,@tag);
+				if ($#oldtranslang>=0) {
+					save_oldtranslang_milestone_to_db($description_id,@oldtranslang);
+				}
 			}
 			if (($description_id) and ($distribution eq 'sid')) {
 				if (! is_description_id_active($description_id)) {
@@ -255,6 +358,7 @@ sub scan_packages_file {
 			$version=$1;
 		}
 		if (/^Tag: (.+)/) { # new item
+			@tag=split(',? +',$1);
 			$tag=$1;
 			$prioritize += 1;
 			$prioritize += 2 if $tag =~ /role[^ ]+program/i;
@@ -263,6 +367,9 @@ sub scan_packages_file {
 			$prioritize -= 2 if $tag =~ /role[^ ]+source/i;
 			$prioritize -= 1 if $tag =~ /role[^ ]+shared-lib/i;
 			$prioritize -= 1 if $tag =~ /role[^ ]+data/i;
+			# In newer packages files this can be split over multiple lines
+			# This is a hack to prevent these lines being added to the description
+			$in_descr = 0;
 		}
 		if (/^Priority: (\w+)/) { # new item
 			$priority=$1;
@@ -287,7 +394,7 @@ sub scan_packages_file {
 		if (/^Maintainer: (.*)/) { # new item
 		}
 		if (/^Task: (.*)/) { # new item
-			$priority="task";
+			@task=split('[, ]+',$1);
 			$prioritize+=2;
 		}
 		if (/^Section: (\w+)/) { # new item
@@ -304,15 +411,75 @@ sub scan_packages_file {
 		}
 		if (/^Description: (.*)/) { # new item
 			$description=$1 . "\n";
+			# Following lines are part of this
+			$in_descr = 1;
 		}
-		if (/^ /) {
+		if (/^ / and $in_descr) {
+		        # in_descr is because tag can also be multiple lines
 			$description.=$_;
+		}
+		if (/^Description-md5: (.*)/) { # new item
+		        my $md5 = $1;
+		        if (defined $description_en->{$md5}) {
+		                $description = $description_en->{$md5}{'Description-en'} . "\n";
+                        }
 		}
 	}
 	close PACKAGES or die "packagefile failed";
 }
 
+sub parse_header_format
+{
+  my $fh = shift;
+  my $sub = shift;
+
+  my $lastfield = undef;
+  my $hash;
+  while(<$fh>)
+  {
+    chomp;
+    if( /^([\w.-]+): (.*)/ )
+    {
+      $lastfield = $1;
+      $hash->{$1} = $2;
+    }
+    elsif( /^( .*)/ )
+    {
+      $hash->{$lastfield} .= "\n$_";
+    }
+    elsif( /^$/ )
+    {
+      $sub->( $hash );
+      $hash = {};
+      $lastfield = undef;
+    }
+  }
+}
+
+# Loads the english translation file, indexed by md5
+sub load_english_translations
+{
+        my $filename = shift;
+        my $description_en = {};
+        
+        my $process_descr = sub {
+                my $hash = shift;
+                if( not exists $hash->{'Description-en'} ) {
+                        die "Bad description $hash->{'Description-md5'}";
+                }
+                $description_en->{$hash->{'Description-md5'}} = $hash;
+        };
+	open my $fh, "<", "$filename" or die "open description_en file $filename failed";
+	parse_header_format($fh, $process_descr);
+	return $description_en;
+}
+
+my $description_en = {};
+if ( $description_en_file ) {
+        $description_en = load_english_translations($description_en_file);
+}
+        
 if ( -r $packagefile ) {
-	scan_packages_file($packagefile,$distribution)
+	scan_packages_file($packagefile,$distribution,$description_en)
 }
 

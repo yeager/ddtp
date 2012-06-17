@@ -13,6 +13,19 @@ for distribution  in $DISTRIBUTION
 do
 	for part in $PART
 	do
+		# Download Translation-en file if present
+		file="Packages/Translation-en_${distribution}_${part}"
+		echo `date`: Translation-en ${distribution}/${part}
+		
+                [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation_en.bz2
+                wget -P Packages -q -m -nd \
+                    http://ftp.de.debian.org/debian/dists/${distribution}/${part}/i18n/Translation-en.bz2 && {
+                        echo `date`: Translation-en file downloaded
+                } || {
+                        echo `date`: Failed to download Translation-en ${distribution}/${part} 1>&2
+                }
+                [ -s Packages/Translation-en.bz2 ] && mv Packages/Translation-en.bz2 $file.bz2
+		
 		for arch in $DISTS
 		do
 			file="Packages/Packages_${distribution}_${part}_${arch}"

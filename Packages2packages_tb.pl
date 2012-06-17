@@ -48,7 +48,7 @@ sub process_package
 			  $hash->{Task},
 			  $hash->{Section},
 			  $hash->{Description},
-			  "0" # This is set as NOT NULL, but should be removed from the sql layout.
+			  $hash->{"Description-md5"} || "0",
 			  );
     $dbh->commit;   # commit the changes if we get this far
   };

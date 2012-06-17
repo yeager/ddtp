@@ -7,9 +7,6 @@ LOGPREFIX=$LOGDIR/update.cron.$(date "+%Y%m%d-%H%M")
 
 [ ! -d "$LOGDIR" ] && mkdir "$LOGDIR"
 
-# This should be removed later -- Nekral
-date
-
 date                                      >> $LOGPREFIX.log
 ./Packages2packages_tb.sh                 >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./Packages2db.sh                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
@@ -22,6 +19,9 @@ date                                      >> $LOGPREFIX.log
 ./ddts-stats wheezy                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./ddts-stats squeeze                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
+./popcon2db.pl                            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+./fill_statistic.pl                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+
 #cp -a /home/grisu/public_html/ddtp/* /var/www/ddtp/
 
 echo -n "Rotating (/srv/ddtp.debian.net/logrotate.config)" ... >> $LOGPREFIX.log
@@ -31,6 +31,3 @@ echo "OK"                                 >> $LOGPREFIX.log
 date                                      >> $LOGPREFIX.log
 
 cat $LOGPREFIX.err
-
-# This should be removed later -- Nekral
-date
