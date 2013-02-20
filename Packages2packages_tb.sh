@@ -17,7 +17,7 @@ do
 		file="Packages/Translation-en_${distribution}_${part}"
 		echo `date`: Translation-en ${distribution}/${part}
 		
-                [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation_en.bz2
+                [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation-en.bz2
                 wget -P Packages -q -m -nd \
                     http://ftp.de.debian.org/debian/dists/${distribution}/${part}/i18n/Translation-en.bz2 && {
                         echo `date`: Translation-en file downloaded
