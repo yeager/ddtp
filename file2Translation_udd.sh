@@ -6,7 +6,7 @@ cd ~ddtp
 LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
 #DISTS="lenny squeeze wheezy sid"
-DISTS="squeeze wheezy sid"
+DISTS="squeeze wheezy jessie sid"
 
 rm -rf Translation_udd
 

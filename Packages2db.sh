@@ -36,6 +36,7 @@ load_distribution ()
 PARTS="main contrib"
 load_distribution squeeze $PARTS
 load_distribution wheezy $PARTS
+load_distribution jessie $PARTS
 
 # Clear active before loading sid (which is what counts as active)
 psql ddtp -c "TRUNCATE active_tb"

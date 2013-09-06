@@ -7,7 +7,7 @@ cd ~ddtp
 
 DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc"
 PART="main contrib"
-DISTRIBUTION="squeeze wheezy sid"
+DISTRIBUTION="squeeze wheezy jessie sid"
 
 for distribution  in $DISTRIBUTION
 do

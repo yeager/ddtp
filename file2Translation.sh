@@ -7,7 +7,8 @@ LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where
 
 #DISTS="lenny sid"
 #DISTS="squeeze sid"
-DISTS="wheezy sid"
+#DISTS="wheezy sid"
+DISTS="jessie sid"
 
 mkdir -p packagelist
 cd packagelist

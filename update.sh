@@ -18,6 +18,7 @@ date                                      >> $LOGPREFIX.log
 ./ddts-stats sid                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./ddts-stats wheezy                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./ddts-stats squeeze                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+./ddts-stats jessie                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 ./popcon2db.pl                            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./fill_statistic.pl                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
