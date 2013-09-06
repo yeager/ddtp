@@ -1,15 +1,10 @@
-Thu Aug 14 05:10:44 CEST 2008
-  Today (and now daily) the new Translation-Files are on 
-  ftp-master.debian.org and it's mirrors.
-
-  The apt-source on ddtp.debian.net will be deleted! Change your
-  apt/sources.list !
-
-Mon Aug 11 21:36:47 CEST 2008
-  I changed the server today, to fighting with the spam problem.
-
-  The server will _not_ send mails out, if the server don't send 
-    - any new description or
-    - find any nice attachment
-
-  If you have any problems, write a mail to grisu@debian.org
+Sat Apr 16 17:17:44 CEST 2011
+  Now I know how to give news to all teams. I also know
+  a little bit about how to configure language-dependent settings
+  such as number of reviews and authorization for
+  anonymous work.
+  
+  If you want to change something to your language settings, please
+  ask.
+  
+  Christian Perrier <bubulle@debian.org>
