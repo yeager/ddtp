@@ -4,7 +4,6 @@ use POSIX qw(strftime);
 use Pg_BDB;
 use Data::Dumper;
 use Text::Iconv;
-use Mail::Sender;
 use Algorithm::Diff::XS qw(compact_diff);
 
 use ddts_lib;
@@ -961,31 +960,6 @@ sub process_data
   $db->del($key);
 
   DDTSS_Log( $db, "$lang/packages/$package/log", time()." processed from todo" );
-}
-
-# Setup Mail::Sender object
-# No longer used for the sending/receiving of data, but it is used for sending verification emails for accounts
-sub setup_email_connection
-{
-  my $db = shift;
-  my ($from,$to,$mailserver,$emaildebug);
-  $db->get("config/clientemail",$from);
-  $db->get("config/serveremail",$to);
-  $db->get("config/mailserver",$mailserver);
-  $db->get("config/debugemail",$emaildebug);
-  
-  if( not defined $mailserver )
-  { $mailserver = "127.0.0.1" }
-  
-  my $sender = new Mail::Sender { smtp => $mailserver, 
-                                 from => $from, 
-                                 to => $to, 
-#                                 to => "<ddtss\@kleptog.org>", 
-                                 subject => 'nothing', 
-                                 on_errors => 'die',
-                                 (defined $emaildebug ? (bcc => $emaildebug) : ()) };
-                               
-  return $sender;
 }
 
 sub DDTSS_Get_commonpackages

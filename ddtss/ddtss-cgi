@@ -7,6 +7,7 @@ use lib '/org/ddtp.debian.net/ddtss';
 use DDTSS_Pg;
 use LWP::Simple;
 #use Text::Iconv;
+use MIME::Entity;
 use CGI qw/escapeHTML/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
@@ -1881,17 +1882,26 @@ sub display_createlogin
     $db->put( "aliases/$alias/key", $key );
 
     # We want to unlock the database before trying to send the message
-    my $sender = setup_email_connection($db);
-    
+
+    my ($from,$emaildebug);
+    $db->get("config/clientemail",$from);
+    $db->get("config/debugemail",$emaildebug);
+
+    my $email = MIME::Entity->build( Type => 'text/plain',
+                                     From => $from,
+                                     To => $email,
+#                                    To => "<ddtss\@kleptog.org>",
+                                     Subject => 'Confirm DDTSS account',
+                                     (defined $emaildebug ? (Bcc => $emaildebug) : ()),
+                                     Data => "To confirm you account ($alias) on the DDTSS, please follow this link\n".
+                                             "http://$http_host$self/verifylogin?a=$alias&k=$key\n\n".
+                                             "If you did not create an account, please ignore this email.\n".
+                                             "DDTSS (Debian Distributed Translation Server Satelite)\n" );
+
+    $email->send();
+
     DDTSS_Close($db);
-    
-    $sender->MailMsg({to => $email, 
-                      subject => 'Confirm DDTSS account', 
-                      msg => "To confirm you account ($alias) on the DDTSS, please follow this link\n".
-                             "http://$http_host$self/verifylogin?a=$alias&k=$key\n\n".
-                             "If you did not create an account, please ignore this email.\n".
-                             "DDTSS (Debian Distributed Translation Server Satelite)\n"});
-    
+
     goto_main_display("Logon creation succesful, email sent.");
     return;
   }
