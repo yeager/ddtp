@@ -9,16 +9,20 @@ LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where
 #DISTS="squeeze sid"
 #DISTS="wheezy sid"
 DISTS="jessie sid"
-
+date
+echo "Downloading package lists from http://ftp-master.debian.org/i18n/ ..."
 mkdir -p packagelist
 cd packagelist
-for distribution in $DISTS squeeze md5sum timestamp timestamp.gpg
+wget -q -m -nd http://ftp-master.debian.org/i18n/md5sum || \
+	echo "failed to wget http://ftp-master.debian.org/i18n/md5sum"
+for distribution in $(cut -c33- < md5sum)
 do
+	echo "  $distribution"
 	rm -f $distribution
 	wget -q -m -nd http://ftp-master.debian.org/i18n/$distribution || \
 		echo "failed to wget http://ftp-master.debian.org/i18n/$distribution"
 done
-md5sum --check --quiet md5sum
+md5sum --check md5sum
 cd ..
 
 rm -rf Translation-files_new
