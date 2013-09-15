@@ -52,7 +52,7 @@ $sth->execute;
 	print "$d_count package descriptions;<br>\n";
 	print "<br>\n";
 
-	open  (FILE, ">>$logdir/stat")            or die "log-file";
+	open  (FILE, ">>$logdir/stat")            or die "Could not open $logdir/stat ($!)";
 	printf FILE "%s %5d\n", $time, $d_count;
 	close (FILE);
 
@@ -63,7 +63,7 @@ $sth->execute;
 	print "$a_count package descriptions are active;<br>\n";
 	print "<br>\n";
 
-	open  (FILE, ">>$logdir/stat-uptodate")            or die "log-file";
+	open  (FILE, ">>$logdir/stat-uptodate")            or die "Could not open $logdir/stat-uptodate ($!)";
 	printf FILE "%s %5d\n", $time, $a_count;
 	close (FILE);
 
@@ -89,11 +89,11 @@ while(($lang) = $sth->fetchrow_array) {
 
 	print "lang $lang has $ta_count ($pa_count) active translations from $t_count translations;<br>\n";
 
-	open  (FILE, ">>$logdir/stat-$lang")            or die "log-file";
+	open  (FILE, ">>$logdir/stat-$lang")            or die "Could not open $logdir/stat-$lang ($!)";
 	printf FILE "%s %5d\n", $time, $t_count;
 	close (FILE);
 
-	open  (FILE, ">>$logdir/stat-trans-sid-$lang")            or die "log-file";
+	open  (FILE, ">>$logdir/stat-trans-sid-$lang")            or die "Could not open $logdir/stat-trans-sid-$lang ($!)";
 	printf FILE "%s %5d %5d %5d\n", $time, $a_count, $ta_count, $pa_count ;
 	close (FILE);
 }
