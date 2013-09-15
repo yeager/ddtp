@@ -71,7 +71,6 @@ gnuplot ../lib/all-stat.gnuplot
 cd ..
 
 mv www/index.html.new www/index.html
-cp -a ddt.cgi www
 mkdir -p www/gnuplot
 cp -a gnuplot/* www/gnuplot
 
