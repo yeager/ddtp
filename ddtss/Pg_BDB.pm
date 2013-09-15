@@ -5,7 +5,7 @@ package Pg_BDB;
 use DBI;
 use DBD::Pg qw(:pg_types);
 #DBI->trace(1);
-my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
+my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my ($_dbh, $_inuse);
 sub _get_handle()
