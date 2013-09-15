@@ -50,4 +50,4 @@ cp -a ./Translation-files_new/ ./Translation-files_to-check
 rm -rf Translation-files
 mv Translation-files_new Translation-files
 
-/srv/scripts/ddtp_dinstall.sh
+./ddtp-dinstall/ddtp_dinstall.sh
