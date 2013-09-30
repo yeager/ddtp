@@ -45,7 +45,7 @@ my %longnames = (
 my $data = "/srv/ddtp.debian.net/Packages/";
 
 my $DIST = shift || "etch";
-my $ARCH = "i386";
+my $ARCH = "amd64";
 my $SECTION = "main";
 
 my $POPCON = "http://popcon.debian.org/by_vote";
