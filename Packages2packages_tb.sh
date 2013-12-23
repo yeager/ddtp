@@ -55,6 +55,11 @@ do
 		do
 			file="Packages/Packages_${distribution}_${part}_${arch}.bz2"
 
+			# Skip files older than 2 days...
+			if [ -n "$(find "$file" -mtime +2)" ] ; then
+				echo "skipped $file, too old"
+				continue
+			fi
 			[ -f $file ] && echo -n `date`: $file
 			[ -f $file ] && bzcat $file | $INPORT2DB
 			[ -f $file ] || echo no $file
