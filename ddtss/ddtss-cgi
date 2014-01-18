@@ -1890,6 +1890,7 @@ sub display_createlogin
 
     my $email = MIME::Entity->build( Type => 'text/plain',
                                      From => $from,
+                                     Sender => $from,
                                      To => $email,
 #                                    To => "<ddtss\@kleptog.org>",
                                      Subject => 'Confirm DDTSS account',

@@ -1229,9 +1229,11 @@ sub mailparser () {
 	#
 	# Create mail answer
 	#
+	my $server_from_address = 'pdesc@ddtp.debian.net';
 	my $mail_out = build MIME::Entity::				# build mail header
 			Type		=> "multipart/mixed",
 			From		=> $server_from_address,
+			Sender		=> $server_from_address,
 			To		=> $from,
 			Bcc		=> "$log_address{$lang_postfix}, $server_log_address",
 			Subject		=> "nothing",
