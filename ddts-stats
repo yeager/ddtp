@@ -89,7 +89,7 @@ sub fetch_data
 sub load_packages
 {
   print "Loading package file\n";
-  my $fh = open_bz2_file( "/org/ddtp.debian.net/Packages/Packages_${DIST}_main_${ARCH}.bz2" );
+  my $fh = open_bz2_file( "/org/ddtp.debian.net/Packages/Packages_${DIST}_main_${ARCH}.gz" );
   parse_header_format( $fh, \&process_package );
   close $fh;
 }
@@ -335,7 +335,7 @@ sub open_bz2_file
  
   my $fh;
  
-  open $fh, "bzcat $file |" or die "Couldn't open $file ($!)\n";
+  open $fh, "zcat $file |" or die "Couldn't open $file ($!)\n";
   
   return $fh;
 }
