@@ -279,6 +279,11 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	$sth->execute($description_id);
 
 	($description,$prioritize,$package,$source) = $sth->fetchrow_array ;
+	if(!defined $description) {
+	        print header(-status => 404);
+	        print "Package not found\n";
+	        exit(0);
+        }
 
 	print "Content-type: text/html; charset=UTF-8\n";	
 	print "\n";	
