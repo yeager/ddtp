@@ -13,8 +13,6 @@ use strict;
 BEGIN { 
   exit if( scalar grep { $_ > 10 } split / *, */, qx(uptime |sed "s/.*average: //") );
 }
-# This is the installation directory
-use lib '/home/kleptog/perl/ddtss2';
 use DDTSS_Pg;
 
 process_todo();
