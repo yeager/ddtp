@@ -5,9 +5,9 @@ DB2FILE="./packages_tb2Packages.pl"
 
 cd ~ddtp
 
-DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc"
+DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc armhf arm64 ppc64el s390x"
 PART="main contrib"
-DISTRIBUTION="squeeze wheezy jessie sid"
+DISTRIBUTION="squeeze wheezy jessie sid stretch"
 
 for distribution  in $DISTRIBUTION
 do

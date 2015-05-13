@@ -34,9 +34,10 @@ load_distribution ()
 #load_distribution lliurex gaia
 
 PARTS="main contrib"
-load_distribution squeeze $PARTS
+#load_distribution squeeze $PARTS
 load_distribution wheezy $PARTS
 load_distribution jessie $PARTS
+load_distribution stretch $PARTS
 
 # Clear active before loading sid (which is what counts as active)
 psql ddtp -c "TRUNCATE active_tb"
