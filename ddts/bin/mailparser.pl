@@ -969,6 +969,14 @@ sub mailparser () {
 	my $head_in = $mail_in -> head;
 	   $head_in -> unfold;				# remove internal new line in all fields
 
+	if( $head_in->get("Return-Path") =~ /^<>/ ) {
+		warning "Apparently a bounce: " . $head_in->get("Return-Path");
+		exit 0;
+	}
+	if( $head_in->get("X-DDTS-Mail") =~ /^server/ ) {
+		warning "DDTS mail: " . $head_in->get("X-DDTS-Mail");
+		exit 0;
+	}
 	my $from       = $head_in -> get('From'      );
 	my $reply_to   = $head_in -> get('Reply-To'  );
 	my $mailto     = $head_in -> get('To'        );
