@@ -80,7 +80,7 @@ elif [ ! -d "$PACKAGES_LISTS_DIR" ]; then
 	usage
 fi
 
-STABLE="jessie"
+#STABLE="jessie"
 TESTING="stretch"
 UNSTABLE="sid"
 
@@ -140,13 +140,13 @@ is_dirname_okay () {
 		"$dists_parent_dir/dists")                         return 0;;
 # TODO/FIXME: It is undecided how to update at stable/point-releases, so we
 #             don't allow files to $STABLE.
-		"$dists_parent_dir/dists/$STABLE")                 return 0;;
-		"$dists_parent_dir/dists/$STABLE/main")            return 0;;
-		"$dists_parent_dir/dists/$STABLE/main/i18n")       return 0;;
-		"$dists_parent_dir/dists/$STABLE/contrib")         return 0;;
-		"$dists_parent_dir/dists/$STABLE/contrib/i18n")    return 0;;
-		"$dists_parent_dir/dists/$STABLE/non-free")        return 0;;
-		"$dists_parent_dir/dists/$STABLE/non-free/i18n")   return 0;;
+#		"$dists_parent_dir/dists/$STABLE")                 return 0;;
+#		"$dists_parent_dir/dists/$STABLE/main")            return 0;;
+#		"$dists_parent_dir/dists/$STABLE/main/i18n")       return 0;;
+#		"$dists_parent_dir/dists/$STABLE/contrib")         return 0;;
+#		"$dists_parent_dir/dists/$STABLE/contrib/i18n")    return 0;;
+#		"$dists_parent_dir/dists/$STABLE/non-free")        return 0;;
+#		"$dists_parent_dir/dists/$STABLE/non-free/i18n")   return 0;;
 		"$dists_parent_dir/dists/$TESTING")                return 0;;
 		"$dists_parent_dir/dists/$TESTING/main")           return 0;;
 		"$dists_parent_dir/dists/$TESTING/main/i18n")      return 0;;
@@ -332,7 +332,7 @@ fi
 cd "$OLDPWD"
 
 # Get the list of valid packages (sorted, uniq)
-for t in "$STABLE" "$TESTING" "$UNSTABLE"; do
+for t in "$TESTING" "$UNSTABLE"; do
 	if [ ! -f "$PACKAGES_LISTS_DIR/$t" ]; then
 		echo "Missing $PACKAGES_LISTS_DIR/$t" >&2
 		exit 1
@@ -345,7 +345,8 @@ while read f; do
 	if   [ -d "$f" ]; then
 		if ! is_dirname_okay "$f"; then
 			echo "Wrong directory name: $f" >&2
-			exit 1
+			echo "Continuing..." >&2
+#			exit 1
 		fi
 	elif [ -f "$f" ]; then
 		# If $f is in $SPECIAL_FILES, we skip to the next loop because
@@ -371,7 +372,7 @@ while read f; do
 		TPKGS=$(basename "$f").pkgs
 		grep "^Package: " "$f" | cut -d' ' -f 2 | sort -u > "$TMP_WORK_DIR/$TPKGS"
 		case "$f" in
-			*/$STABLE/*)   t="$STABLE";;
+#			*/$STABLE/*)   t="$STABLE";;
 			*/$TESTING/*)  t="$TESTING";;
 			*/$UNSTABLE/*) t="$UNSTABLE";;
 		esac

@@ -8,7 +8,7 @@ LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where
 #DISTS="lenny sid"
 #DISTS="squeeze sid"
 #DISTS="wheezy sid"
-DISTS="jessie sid stretch"
+DISTS="sid stretch"
 date
 echo "Downloading package lists from http://ftp-master.debian.org/i18n/ ..."
 mkdir -p packagelist
