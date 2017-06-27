@@ -7,7 +7,7 @@ cd ~ddtp
 
 DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc armhf arm64 ppc64el s390x"
 PART="main contrib"
-DISTRIBUTION="squeeze wheezy jessie sid stretch"
+DISTRIBUTION="wheezy jessie stretch sid buster"
 
 for distribution  in $DISTRIBUTION
 do
@@ -16,7 +16,7 @@ do
 		# Download Translation-en file if present
 		file="Packages/Translation-en_${distribution}_${part}"
 		echo `date`: Translation-en ${distribution}/${part}
-		
+
                 [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation-en.bz2
                 wget -P Packages -q -m -nd \
                     http://ftp.de.debian.org/debian/dists/${distribution}/${part}/i18n/Translation-en.bz2 && {
@@ -25,7 +25,7 @@ do
                         echo `date`: Failed to download Translation-en ${distribution}/${part} 1>&2
                 }
                 [ -s Packages/Translation-en.bz2 ] && mv Packages/Translation-en.bz2 $file.bz2
-		
+
 		for arch in $DISTS
 		do
 			file="Packages/Packages_${distribution}_${part}_${arch}"
@@ -75,4 +75,3 @@ done
 # Regular vacuum to cut disk usage
 echo -n "`date`: "
 psql ddtp -c "VACUUM"
-

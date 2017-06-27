@@ -6,7 +6,7 @@ cd ~ddtp
 LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
 #DISTS="lenny squeeze wheezy sid"
-DISTS="squeeze wheezy jessie sid"
+DISTS="wheezy jessie stretch sid"
 
 rm -rf Translation_udd
 
@@ -15,7 +15,7 @@ do
 	sed -e "s/ [^ ][^ ]*$//" < packagelist/$distribution | sort | uniq > Packages/packagelist-$distribution
 	for lang in $LANGS
 	do
-		mkdir -p Translation_udd/dists/$distribution/main/i18n/ 
+		mkdir -p Translation_udd/dists/$distribution/main/i18n/
 		./file2Translation.pl --with-version $distribution $lang | uniq | gzip > Translation_udd/dists/$distribution/main/i18n/Translation-$lang.gz
 		echo `date`: create the $distribution/Translation-$lang
 	done

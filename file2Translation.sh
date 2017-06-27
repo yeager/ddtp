@@ -8,7 +8,7 @@ LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where
 #DISTS="lenny sid"
 #DISTS="squeeze sid"
 #DISTS="wheezy sid"
-DISTS="sid stretch"
+DISTS="sid buster"
 date
 echo "Downloading package lists from http://ftp-master.debian.org/i18n/ ..."
 mkdir -p packagelist
@@ -32,7 +32,7 @@ do
 	sed -e "s/ [^ ][^ ]*$//" < packagelist/$distribution | sort | uniq > Packages/packagelist-$distribution
 	for lang in $LANGS
 	do
-		mkdir -p Translation-files_new/dists/$distribution/main/i18n/ 
+		mkdir -p Translation-files_new/dists/$distribution/main/i18n/
 		./file2Translation.pl $distribution $lang | uniq > Translation-files_new/dists/$distribution/main/i18n/Translation-$lang
 		echo `date`: create the $distribution/Translation-$lang
 	done

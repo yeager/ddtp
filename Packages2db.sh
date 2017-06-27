@@ -35,9 +35,10 @@ load_distribution ()
 
 PARTS="main contrib"
 #load_distribution squeeze $PARTS
-load_distribution wheezy $PARTS
+#load_distribution wheezy $PARTS
 load_distribution jessie $PARTS
 load_distribution stretch $PARTS
+load_distribution buster $PARTS
 
 # Clear active before loading sid (which is what counts as active)
 psql ddtp -c "TRUNCATE active_tb"
@@ -53,4 +54,3 @@ pg_dump ddtp | gzip > pg_dump/pg_ddts.dump.gz
 cp -a pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz
 
 chmod 644 pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz
-
