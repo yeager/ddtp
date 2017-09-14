@@ -330,7 +330,7 @@ router	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 routine	Suggerimento: invariato, procedura<br><br>Non a glossario
 runner	Suggerimento: esecutore (riferito ai programmi)Non a glossario
 running average	Suggerimento: media mobile<br><br>Non a glossario
-runtime	Suggerimento: invariato (specialmente se aggettivo), o parafrasidel tipo "al momento/durante l'esecuzione"<br><br>Non a glossario
+runtime	Suggerimento: invariato (specialmente se aggettivo), o parafrasi del tipo "al momento/durante l'esecuzione"<br><br>Non a glossario
 runtime library	libreria runtime<br><br>Secondo votazione DDTP
 rvalue	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 salt	sale<br><br>Riferito a un generatore di numeri pseudo-casuali.<br><br>[fonte: http://tp.linux.it/glossario.html]
