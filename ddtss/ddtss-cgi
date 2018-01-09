@@ -1345,7 +1345,7 @@ sub display_translate_screen
   
 #  $long_tr =~ s/^\.\s*$//mg;
   
-  my ($patch) = ($data =~ m,^# patch http:(//[^\s]+),m);
+  my ($patch) = ($data =~ m,^# patch http://[^/]+(/[^\s]+),m);
   
   print $q->header(-type =>'text/html', -charset => "UTF-8");
   print $q->start_html( -title => "DDTSS ($lang): $title", -onload => 'document.forms[0].submit.disabled=1', @html_headers ),
