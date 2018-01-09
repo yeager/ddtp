@@ -205,8 +205,10 @@ sub wordlist_display
         $q->start_html( -title => "DDTSS wordlist ($lang)", @html_headers ),
         $q->h1("DDTSS wordlist ($lang)");
 
-  print $q->p( "The wordlist is merely a convenience to help with consistent translation. If a word in the wordlist appear in the untranslated description, it becomes underlined and when you hover the mouse over it it will display the translation."),
-        $q->p( "There is no limitation to what can appear in this list. It is case-insensetive." ),
+  print $q->p( "The word list below is used to help you with consistent translation of the package descriptions. Here is how: All words in a package description that are also in the word list are underlined, and when you hover your mouse pointer over one of them, its listed translation is shown as a tooltip."),
+        $q->p( "If you want to update the word list, discuss this within your translation team first then post to the debian-l10n mailing list, or better, contribute to the ",
+            $q->a( {-href => "https://alioth.debian.org/scm/browser.php?group_id=30358"}, "ddtp.git repository" ).".",
+        "There are no requirements for the list items and they are case insensitive." ),
         $q->a( {-href => $self}, "Back" );
   
   if( not defined $wordlist )
