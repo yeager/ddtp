@@ -207,7 +207,7 @@ sub wordlist_display
 
   print $q->p( "The word list below is used to help you with consistent translation of the package descriptions. Here is how: All words in a package description that are also in the word list are underlined, and when you hover your mouse pointer over one of them, its listed translation is shown as a tooltip."),
         $q->p( "If you want to update the word list, discuss this within your translation team first then post to the debian-l10n mailing list, or better, contribute to the ",
-            $q->a( {-href => "https://alioth.debian.org/scm/browser.php?group_id=30358"}, "ddtp.git repository" ).".",
+            $q->a( {-href => "https://alioth.debian.org/plugins/scmgit/cgi-bin/gitweb.cgi?p=debian-l10n/ddtp.git;a=summary"}, "ddtp.git repository" ).".",
         "There are no requirements for the list items and they are case insensitive." ),
         $q->a( {-href => $self}, "Back" );
   
