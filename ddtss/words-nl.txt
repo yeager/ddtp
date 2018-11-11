@@ -1,86 +1,88 @@
 abbreviate	afkorten
-abort	afbreken
-aborting	stoppen
+abort 	voortijdig afbreken
+aborting 	voortijdig afbreken, wordt voortijdig afgebroken
 about	over ...
 absent	afwezig, niet voorkomend
-accelerator	Sneltoets
+accelerator 	sneltoets
 accept	accepteren; accept only <x>: slechts <x> toestaan
+access 	toegang, benaderen; access denied: toegang geweigerd; access time: toegangstijd
 access key	toegangstoets
-access	toegang[zn], benaderen[ww]; access denied: geen toegang; access time: toegangstijd
-accessed	toegang verleent[zn], benadert[ww]
+access time 	toegangstijd
+accessed 	benaderd; couldn't be accessed = was niet toegankelijk
 account	account
 action	actie, bewerking
-active	Actief
-actor	Acteur
-actual	werkelijk
+active 	actief
+actor 	actor
+actual 	werkelijk, feitelijk
 adaptor	adapter, uitbreidingskaart
-add	optellen, toevoegen (=add to)
-address	adres[zn], aanspreken[ww]
+add 	optellen; add to: toevoegen
+address 	adres, aanspreken
 adjust	aanpassen
 adjustable	instelbaar
-administration	Beheer
+administration 	beheer
 affect	beïnvloeden
-aggregate	Aggregatie
+aggregate 	bijeenvoeging, bijeengevoegd, bijeenvoegen
 alias	alias
 align	uitlijnen
 allocate	reserveren
-allow	toestaan (causaal), mogelijk maken (consecutief)
-alpha	Alfa
+allow 	toestaan, mogelijk maken
+alpha 	alfa
 alpha channel	alfa kanaal
-alternate	(af-) wisselen
-alternative key	alternatieve toets
-alter	veranderen
+alter 	veranderen
+alternate 	afwisselen, verwisselen, alternatief
+alternative key 	alternatieve toets
 ambiguous	dubbelzinnig
-analog	Analoog
-analysis	Analyse
+analog 	analoog
+analysis 	analyse
 ancestor	voorouder
-anchor	verwijzing[zn], koppelen[ww], anker
+anchor 	gemarkeerd punt, verankeren
 animated	bewegend
-animation	Animatie
-anonymous	Anoniem
-answer mode	Antwoordstand
-append	achteraan toevoegen; toevoegen
-application	Applicatie, toepassing
-application launcher	Starterapplet
+animation 	animatie
+anonymous 	anoniem
+answer mode 	antwoordmodus
+append 	achteraan toevoegen
+application 	toepassing, toepassingsprogramma
+application launcher 	toepassingsprogramma-starter
 apply	toepassen
 appropriate	passend
 arbitrary	willekeurig
 archive	archief
 area grid	gebiedsrooster
-argument	argument v.e. optie/programma, parameter v.e. functie
+argument 	argument
 armor	beveiliging
 array	lijst
-arrow key	Pijltoets
-article	Artikel
-ascending order	Aflopende volgorde
+arrow key 	pijltjestoets
+article 	artikel
 ascending	stijgend, oplopend
-aspect ratio	beeldverhouding, onderlinge verhoudingen
-assertion	assertion failed: bewering onjuist
-assignment	toekenning
+ascending order	aflopende volgorde
+aspect ratio 	beeldverhouding
+assertion 	bewering
 assign	toekennen
-asynchronous	Asynchroon
+assignment	toekenning
+asynchronous 	asynchroon
+at sign 	apenstaartje
 atime	toegangstijd
-at sign	apenstaartje ('@')
 attach	bijvoegen
 attachment	bijvoegsel
-attempt	proberen[ww], poging[zn]
-attribute	toewijzen aan[ww], attribuut[zn]
+attempt 	proberen, poging
+attribute 	toewijzen aan, attribuut
 authenticate	authenticeren
 authentication	authenticatie
-author	Auteur
-authorisation	autorisatie (zonder 'h'!)
+author 	auteur
+authorisation 	machtiging, vergunning
 authoritative	gezaghebbend
-authorization	autorisatie (zonder 'h'!)
-authorize	autoriseren
-authorized	gemachtigd; "not authorized" = "niet gemachtigd"
-autocompletion	automatische aanvulling
+authorization 	machtiging, vergunning
+authorize 	machtigen, goedkeuren
+authorized 	gemachtigd, goedgekeurd
 auto crypto	automatische versleuteling
-auto-detect	automatisch detecteren
-autofill	Autovullen
+auto detect 	automatisch detecteren
+autocompletion 	automatische aanvulling
+autofill 	automatisch invullen
 availability	beschikbaarheid
 available	beschikbaar
-average	Gemiddeld
-axis	As
+average 	gemiddeld
+aware 	bewust
+axis 	as
 backend	backend
 background	Achtergrond
 backquote	aanhalingsteken openen ('`')
