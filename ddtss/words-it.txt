@@ -1,54 +1,56 @@
-account	Invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-action/RPG	Suggerimento: ruolo/azione<br><br>Non a glossario
-add-on	Suggerimento: addon, componente/modulo aggiuntivo<br><br>Non a glossario
-addon	Suggerimento: invariato, componente/modulo aggiuntivo<br><br>Non a glossario
+account	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
+action/RPG	ruolo/azione<br><br>Suggerimento non a glossario
+add-on	addon, componente/modulo aggiuntivo<br><br>Suggerimento non a glossario
+addon	invariato, componente/modulo aggiuntivo<br><br>Suggerimento non a glossario
 alert	avviso<br><br>[fonte: http://tp.linux.it/glossario.html]
-alias	Suggerimento: invariato<br><br>Non a glossario
+alias	invariato<br><br>Suggerimento non a glossario
 append	accodare<br><br>[fonte: http://tp.linux.it/glossario.html]
-applet	Invariato<br><br>Va usato al femminile, essendo derivato da "application" (applicazione)<br><br>[fonte: http://tp.linux.it/glossario.html]
+applet	invariato<br><br>Va usato al femminile, essendo derivato da "application" (applicazione)<br><br>[fonte: http://tp.linux.it/glossario.html]
 argument	argomento<br><br>In particolare quando ci si riferisce a una funzione.<br><br>[fonte: http://tp.linux.it/glossario.html]
-ASCII art	Invariato<br><br>Non a glossario, ma con votazione DDTP
+ASCII art	invariato<br><br>Non a glossario, ma con votazione DDTP
 assemble	assemblare<br><br>[fonte: http://tp.linux.it/glossario.html]
 assembler	assemblatore<br><br>Inteso come il programma as(1).<br><br>[fonte: http://tp.linux.it/glossario.html]
 associative array	array associativo<br><br>[fonte: http://tp.linux.it/glossario.html]
-audit	Suggerimento: invariato<br><br>Non a glossario
+audit	invariato<br><br>Suggerimento non a glossario
 authentication	autenticazione<br><br>[fonte: http://tp.linux.it/glossario.html]
 autoprobe	autorilevamento<br><br>[fonte: http://tp.linux.it/glossario.html]
-aware	Suggerimento: compatibile<br><br>Es:UPnP - => compatibile con UPnP<br><br>Non a glossario
-back-end	Suggerimento: backend<br><br>Non a glossario
-backend	Suggerimento: invariato<br><br>Non a glossario
+aware	compatibile<br><br>Es:UPnP - => compatibile con UPnP<br><br>Suggerimento non a glossario
+back-end	backend<br><br>Suggerimento non a glossario
+backend	invariato<br><br>Suggerimento non a glossario
 background	sfondo<br><br>Valido sia per processi che per finestre.<br><br>[fonte: http://tp.linux.it/glossario.html]
 backport	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 backtick	apice inverso<br><br>[fonte: http://tp.linux.it/glossario.html]
 backtrace	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-backwards-compatible	Suggerimento: compatibile a ritroso, compatibile all'indietro, retrocompatibile<br><br>Non a glossario
+backwards-compatible	compatibile a ritroso, compatibile all'indietro, retrocompatibile<br><br>Suggerimento non a glossario
 bad	non valido<br><br>Non vincolante, dipende troppo dal contesto.<br><br>[fonte: http://tp.linux.it/glossario.html]
-ban	Suggerimento: invariato, bandire (terminologia chat)<br><br>Non a glossario
-batch	Suggerimento: in serie, di massa, non interattivo, invariato<br><br>Non a glossario
-benchmark	Suggerimento: invariato<br><br>Non a glossario
-bigrams	bigrammi<br><br>[fonte: http://tp.linux.it/glossario.html]
-binding	Suggerimento: collegamenti<br><br>Es: Python binding -> collegamenti Python, ma dipende da contesto<br><br>Non a glossario
-bit-rate	Suggerimento: bitrate<br><br>Non a glossario
+ban	invariato, bandire (terminologia chat)<br><br>Suggerimento non a glossario
+batch	in serie, di massa, non interattivo, invariato<br><br>Suggerimento non a glossario
+benchmark	invariato<br><br>Suggerimento non a glossario
+bigram	bigramma<br><br>[fonte: http://tp.linux.it/glossario.html]
+binding	collegamenti<br><br>Es: Python binding -> collegamenti Python, ma dipende da contesto<br><br>Suggerimento non a glossario
+bit-rate	bitrate<br><br>Suggerimento non a glossario
 bookmark	segnalibro<br><br>[fonte: http://tp.linux.it/glossario.html]
-bootloader	Suggerimento: invariato<br><br>Non a glossario
-bot	Suggerimento: Invariato<br><br>Non a glossario
-bouncer	Suggerimento: invariato (terminologia IRC)<br><br>Non a glossario
+bootloader	invariato<br><br>Suggerimento non a glossario
+bot	invariato<br><br>Suggerimento non a glossario
+bouncer	invariato (terminologia IRC)<br><br>Suggerimento non a glossario
 break	forzare<br><br>Relativamente alla crittografia e alla sicurezza dei sistemi<br><br>[fonte: http://tp.linux.it/glossario.html]
 breakpoint	punto di interruzione<br><br>[fonte: http://tp.linux.it/glossario.html]
 bridge	invariato<br><br>Solo se ci si riferisce al dispositivo di rete.<br><br>[fonte: http://tp.linux.it/glossario.html]
 broadcast	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 buffer	invariato<br><br>Genere maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 buffered	bufferizzato<br><br>[fonte: http://tp.linux.it/glossario.html]
-bug	Suggerimento: invariato, segnalazione<br><br>Non a glossario
-build	Suggerimento: compilare, generare<br><br>Non a glossario
-built-in	Suggerimento: incorporato<br><br>Non a glossario
-business logic	logica applicativa<br>Relativa allo sviluppo di applicazioni.<br><br>Non a glossario
-cache	Suggerimento: invariato<br><br>Non a glossario
-canvas	Suggerimento: invariato<br><br>Non a glossario
+bug	invariato, segnalazione<br><br>Suggerimento non a glossario
+build	compilare, generare<br><br>Suggerimento non a glossario
+building   compilare, generare<br><br>Suggerimento non a glossario
+built-in	incorporato<br><br>Suggerimento non a glossario
+business logic	logica applicativa<br>Relativa allo sviluppo di applicazioni.<br><br>Suggerimento non a glossario
+cache	invariato<br><br>Suggerimento non a glossario
+canvas	invariato<br><br>Suggerimento non a glossario
 caret	(accento) circonflesso<br><br>[fonte: http://tp.linux.it/glossario.html]
-carriage return	invariato<br><br>Lo stesso vale per tutti gli altri nomi dei caratteri di controllo.<br><br>[fonte: http://tp.linux.it/glossario.html]
-carving	Suggerimento: invariato<br><br>Non a glossario
-case-sensitive	Suggerimento: sensibile a maiuscole e minuscole<br><br>Non a glossario
+carriage return	  invariato<br><br>Lo stesso vale per tutti gli altri nomi dei caratteri di controllo.<br><br>[fonte: http://tp.linux.it/glossario.html]
+carving	invariato<br><br>Suggerimento non a glossario
+case-insensitive  Non sensibile a maiuscole e minuscole<br><br>Suggerimento non a glossario
+case-sensitive	sensibile a maiuscole e minuscole<br><br>Suggerimento non a glossario
 character set	set di caratteri<br><br>[fonte: http://tp.linux.it/glossario.html]
 checkbox	casella<br><br>[fonte: http://tp.linux.it/glossario.html]
 checksum	codice di controllo<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -59,26 +61,26 @@ click	clic, fare clic su<br><br>[fonte: http://tp.linux.it/glossario.html]
 client	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 collation	collazione<br><br>[fonte: http://tp.linux.it/glossario.html]
 collection	collana, raccolta, collezione<br><br>Se riferito a strutture dati come liste o dizionari va tradotto con "collezione".<br><br>[fonte: http://tp.linux.it/glossario.html]
-collector	Suggerimento: collettore, invariato, collezionatore<br><br>Non a glossario
-color palette	Suggerimento: tavolozza di colori<br><br>Non a glossario
+collector	collettore, invariato, collezionatore<br><br>Suggerimento non a glossario
+color palette	tavolozza di colori<br><br>Suggerimento non a glossario
 command line	riga di comando<br><br>[fonte: http://tp.linux.it/glossario.html]
 command-line	riga di comando<br><br>[fonte: http://tp.linux.it/glossario.html]
 commandline	riga di comando<br><br>[fonte: http://tp.linux.it/glossario.html]
 compound document	documento composito<br><br>[fonte: http://tp.linux.it/glossario.html]
-conduit	Suggerimento: invariato<br><br>Non a glossario
+conduit	invariato<br><br>Suggerimento non a glossario
 consistent	coerente<br><br>[fonte: http://tp.linux.it/glossario.html]
 contributor	contributore<br><br>[fonte /News/2010/20101019 04/05/2011]
-core	Suggerimento: centrale; fondamentale; principale<br><br>Non a glossario
+core	centrale; fondamentale; principale<br><br>Suggerimento non a glossario
 core dump	invariato<br><br>Nell'uso come verbo ("to dump core") va sostantivizzato ("fare un core dump").<br><br>[fonte: http://tp.linux.it/glossario.html]
 corrupt	danneggiato<br><br>[fonte: http://tp.linux.it/glossario.html]
-crash	Suggerimento: invariato (riferito a un programma che si interrompe in modo irreversibile)<br><br>Non a glossario
-cryptographic	Suggerimento: crittografico<br><br>Non a glossario
-crossbuilding	Suggerimento: cross-compilazione<br><br>Non a glossario
-cross-compiler	Suggerimento: cross-compilatore<br><br>Non a glossario
-cross-platform	Suggerimento: multipiattaforma, multi-piattaforma, inter-piattaforma, interpiattaforma<br><br>Non a glossario
-crosscutting	Suggerimento: trasversali<br><br>Non a glossario
+crash	invariato (riferito a un programma che si interrompe in modo irreversibile)<br><br>Suggerimento non a glossario
+cryptographic	crittografico<br><br>Suggerimento non a glossario
+crossbuilding	cross-compilazione<br><br>Suggerimento non a glossario
+cross-compiler	cross-compilatore<br><br>Suggerimento non a glossario
+cross-platform	multipiattaforma, multi-piattaforma, inter-piattaforma, interpiattaforma<br><br>Suggerimento non a glossario
+crosscutting	trasversali<br><br>Suggerimento non a glossario
 cryptography	crittografia<br><br>[fonte: http://tp.linux.it/glossario.html]
-current	Suggerimento: attuale.<br><br>Considerare l'uso di attuale al posto di corrente.<br><br>Non a glossario
+current	attuale.<br><br>Considerare l'uso di attuale al posto di corrente.<br><br>Suggerimento non a glossario
 daemon	demone<br><br>[fonte: http://tp.linux.it/glossario.html]
 database	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 day-light saving time	ora legale<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -91,8 +93,9 @@ desktop	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 detached	omettere quando riferito ai simboli di debug<br><br>Non a glossario, ma con votazione DDTP
 device	invariato, dispositivo<br><br>Se ci si riferisce a un oggetto tra quelli contenuti nella directory /dev nei sistemi UNIX va mantenuto invariato, assumendo genere maschile, mentre se ci si riferisce a un oggetto fisico (ad es. una scheda di rete) va tradotto con "dispositivo".<br><br>[fonte: http://tp.linux.it/glossario.html]
 device driver	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-dialog	Suggerimento: dialogo, riquadro di dialogo<br><br>Non a glossario
+dialog	dialogo, riquadro di dialogo<br><br>Suggerimento non a glossario
 digest	invariato<br><br>Genere maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
+directories     (plurale di directory) invariante "directory" <br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 directory	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 disclaimer	liberatoria<br><br>[fonte: http://tp.linux.it/glossario.html]
 display	visualizzare<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -101,39 +104,43 @@ diversity statement	dichiarazione sulle diversità<br><br>[fonte: https://lists.
 download	scaricare<br><br>[fonte: http://tp.linux.it/glossario.html]
 drag	trascinare<br><br>Riferito all'azione compiuta con il mouse<br><br>[fonte: http://tp.linux.it/glossario.html]
 drag & drop	invariato (N.D.R. riferito al protocollo)<br><br>[fonte: http://tp.linux.it/glossario.html]
-drag and drop	Suggerimento: trascina-e-rilascia<br><br>Non a glossario
+drag and drop	trascina-e-rilascia<br><br>Suggerimento non a glossario
 drive	unità, invariato<br><br>La forma invariata va considerata maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 drop	rilasciare<br><br>Riferito all'azione compiuta con il mouse<br><br>[fonte: http://tp.linux.it/glossario.html]
-dual-boot	Suggerimento: invariato<br><br>Non a glossario
+dual-boot	invariato<br><br>Suggerimento non a glossario
 dummy	fittizio (riferito molto spesso ai pacchetti di transizione)<br><br>Non a glossario ma convenzione DDTP
 dump	invariato<br><br>
 echo	emettere<br><br>Riferito a un carattere. [?]<br><br>[fonte: http://tp.linux.it/glossario.html]
 edit	modificare<br><br>[fonte: http://tp.linux.it/glossario.html]
 editor	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 effective userid/groupid	identificativo efficace dell'utente/di gruppo<br><br>Il termine "identificativo" può venire abbreviato in "id".<br><br>[fonte: http://tp.linux.it/glossario.html]
-Emacsen	Suggerimento: emacs (inteso come una versione qualsiasi di emacs.<br><br>Non a glossario
+Emacsen	emacs (inteso come una versione qualsiasi di emacs.<br><br>Suggerimento non a glossario
 embed	integrare, incorporare<br><br>[fonte: http://tp.linux.it/glossario.html]
 embedded	integrato<br><br>Ad esempio "embedded system" diventa "sistema integrato"<br><br>[fonte: http://tp.linux.it/glossario.html]
 encrypt	cifrare<br><br>[fonte: http://tp.linux.it/glossario.html]
-endpoint	estremità<br><br>Usato nel contesto di connessioni e collegamenti.<br><br>[fonte: http://tp.linux.it/glossario.html]<br><br>Suggerimento: punto terminale, invariato<br><br>
+endpoint	estremità<br><br>Usato nel contesto di connessioni e collegamenti.<br><br>[fonte: http://tp.linux.it/glossario.html]<br><br>punto terminale, invariato<br><br>
+entries   (plurale di entry) voci<br><br>[fonte: http://tp.linux.it/glossario.html]
 entry	voce<br><br>[fonte: http://tp.linux.it/glossario.html]
 escape sequence	sequenza di escape<br><br>[fonte: http://tp.linux.it/glossario.html]
 e-mail	email, messaggio di posta elettronica, messaggio (se chiaro dal contesto)<br><br>Non a glossario
 email	invariato, messaggio di posta elettronica, messaggio (se è chiaro dal contesto)<br><br>Non a glossario
 exception	eccezione<br><br>[fonte: http://tp.linux.it/glossario.html]
-facilities	Suggerimento: funzionalità<br><br>Non a glossario
-factoid	Suggerimento: fattoide<br><br>Non a glossario
-factory	fabbrica<br><br>Oggetto nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
+facility        funzionalità<br><br>Suggerimento non a glossario
+facilities	funzionalità<br><br>Suggerimento non a glossario
+factoid	fattoide<br><br>Suggerimento non a glossario
+factories   fabbriche<br><br>Oggetti nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
+factory	    fabbrica<br><br>Oggetto nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
 fallback	ripiego<br><br>[fonte: http://tp.linux.it/glossario.html]
 field	campo<br><br>[fonte: http://tp.linux.it/glossario.html]
 FIFO	invariato<br><br>Normalmente usato come aggettivo e va quindi coniugato, ma in caso venga usato come sostantivo è femminile (es. "la (coda) FIFO", "la (pipe) FIFO").<br><br>[fonte: http://tp.linux.it/glossario.html]
 filesystem	file system<br><br>Usare sempre la grafia con 2 parole staccateccome da decisione DDTP
 file system	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-fingerprint	Suggerimento: invariato, impronta<br><br>Non a glossario
+file-system     file system<br><br>Usare sempre la grafia con 2 parole staccateccome da decisione DDTP
+fingerprint	invariato, impronta<br><br>Suggerimento non a glossario
 firewall	invariato<br><br>Genere maschile<br><br>[fonte: http://tp.linux.it/glossario.html]
 firmware	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-fit	Suggerimento: invariato (quando si parla di funzioni e modelli statistici)<br><br>Non a glossario
-flat-file	Suggerimento: file semplice<br><br>Non a glossario
+fit	invariato (quando si parla di funzioni e modelli statistici)<br><br>Suggerimento non a glossario
+flat-file	file semplice<br><br>Suggerimento non a glossario
 flaw	difetto<br><br>[fonte: http://tp.linux.it/glossario.html]
 floating point	virgola mobile<br><br>[fonte: http://tp.linux.it/glossario.html]
 floating point exception	eccezione di virgola mobile<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -143,126 +150,129 @@ focus	invariato<br><br>Va lasciato invariato quando si tratta di finestre in un'
 folder	cartella<br><br>[fonte: http://tp.linux.it/glossario.html]
 font	tipo di carattere<br>A volte può essere opportuno utilizzare solo "carattere", specialmente se il termine è ripetuto molte volte all'interno di una frase.<br>[fonte: http://tp.linux.it/glossario.html]
 foreground	primo piano<br><br>Valido sia per processi che per finestre.<br><br>[fonte: http://tp.linux.it/glossario.html]
-form	Suggerimento: invariato, form<br><br>Non a glossario
+form	invariato, form<br><br>Suggerimento non a glossario
 forward	inoltrare<br><br>(se relativo alla posta elettronica.<br><br>[fonte: http://tp.linux.it/glossario.html]
 frame	trama, cornice, fotogramma, invariato<br><br>In ambito di telecomunicazioni va usato "trama", "cornice" in ambiti  grafici e "fotogramma" in ambito di codifica video.<br><br>[fonte: http://tp.linux.it/glossario.html]
-framerate	Suggerimento: frequenza dei fotogrammi<br><br>Non a glossario
-framework	Suggerimento: infrastruttura<br><br>Non a glossario
+framerate	frequenza dei fotogrammi<br><br>Suggerimento non a glossario
+framework	infrastruttura<br><br>Suggerimento non a glossario
 free software	software libero<br><br>[fonte: http://tp.linux.it/glossario.html]
-front end	Suggerimento: frontend, interfaccia<br><br>
-front-end	Suggerimento: frontend, interfaccia<br><br>Non a glossario
-frontend	Suggerimento: invariato, interfaccia<br><br>Non a glossario
+front end	frontend, interfaccia<br><br>
+front-end	frontend, interfaccia<br><br>Suggerimento non a glossario
+frontend	invariato, interfaccia<br><br>Suggerimento non a glossario
 gamut	gamma cromatica<br><br>[fonte: http://tp.linux.it/glossario.html]
-garbage collector	Suggerimento: invariato<br><br>Non a glossario
-greeter	Suggerimento: programma/interfaccia di login<br><br>Non a glossario
+garbage collector	invariato<br><br>Suggerimento non a glossario
+greeter	programma/interfaccia di login<br><br>Suggerimento non a glossario
 group id	identificativo di gruppo<br><br>Il termine "identificativo" può venire abbreviato in "id".<br><br>[fonte: http://tp.linux.it/glossario.html]
-groupware	Suggerimento: invariato<br><br>Non a glossario
+groupware	invariato<br><br>Suggerimento non a glossario
 handle	gestire<br><br>[fonte: http://tp.linux.it/glossario.html]
-handler	Suggerimento: gestore<br><br>Non a glossario
+handler	gestore<br><br>Suggerimento non a glossario
 handshake	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-hardcopy	Suggerimento: copia fisica<br><br>Non a glossario
-hash	Suggerimento: invariato<br><br>Non a glossario
+hardcopies      copie fisiche<br><br>Suggerimento non a glossario
+hardcopy	copia fisica<br><br>Suggerimento non a glossario
+hash	invariato<br><br>Suggerimento non a glossario
 hash table	tabella hash<br><br>[fonte: http://tp.linux.it/glossario.html]
 header	intestazione, invariato)<br><br>Va lasciato invariato quando ci si riferisce a un protocollo di comunicazione.<br><br>[fonte: http://tp.linux.it/glossario.html]<br><br>Invariato anche per gli header di sviluppo nella convenzione DDTP
 headless	(riferito a macchine sprovviste di monitor e scheda video) invariato, senza display<br><br>Non a glossario
-heap	Suggerimento: invariato<br><br>Non a glossario
+heap	invariato<br><br>Suggerimento non a glossario
 helper	di aiuto, ausiliario<br><br>Non a glossario
 highlight	evidenziare<br><br>[fonte: http://tp.linux.it/glossario.html]
-history	cronologia<br><br>[fonte: http://tp.linux.it/glossario.html]
+histories   cronologie<br><br>[fonte: http://tp.linux.it/glossario.html]
+history	    cronologia<br><br>[fonte: http://tp.linux.it/glossario.html]
+home directories   directory home (invariante)<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 home directory	directory home<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-homepage	Suggerimento: sito web, pagina web, invariato<br><br>Non a glossario
-host	Suggerimento: invariato, macchina<br><br>Non a glossario
+homepage	sito web, pagina web, invariato<br><br>Suggerimento non a glossario
+host	invariato, macchina<br><br>Suggerimento non a glossario
 human readable	leggibile<br><br>Inteso come umanamente comprensibile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-hyphenation	Suggerimento: sillabazione (riferito ai pacchetti linguistici)<br><br>Non a glossario
-hyphenation patterns	modelli, schemi di sillabazione (riferito ai pacchetti linguistici)<br><br>Non a glossario
+hyphenation	sillabazione (riferito ai pacchetti linguistici)<br><br>Suggerimento non a glossario
+hyphenation patterns	modelli, schemi di sillabazione (riferito ai pacchetti linguistici)<br><br>Suggerimento non a glossario
 idle	inattivo<br><br>[fonte: http://tp.linux.it/glossario.html]
-indentation	Suggerimento: rientro<br><br>Non a glossario
-internals	Suggerimento: funzionalità/funzionamento interne/o<br><br>Non a glossario
+indentation	rientro<br><br>Suggerimento non a glossario
+internals	funzionalità/funzionamento interne/o<br><br>Suggerimento non a glossario
 illegal	illecito<br><br>[fonte: http://tp.linux.it/glossario.html]
 inline	invariato<br><br>Va lasciato invariato quando ci si riferisce alla compilazione di una funzione, essendo il nome di una parola chiave.<br><br>[fonte: http://tp.linux.it/glossario.html]
-inode	Suggerimento: invariato<br><br>Non a glossario
+inode	invariato<br><br>Suggerimento non a glossario
 input method	metodo di input<br><br>[fonte: http://tp.linux.it/glossario.html]
 interrupt	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-jail	Suggerimento: invariato (virtualizzazione)<br><br>Non a glossario
-just-in-time	Suggerimento: invariato<br><br>Non a glossario
-keep alive	Suggerimento: pacchetti keep alive<br><br>Non a glossario
+jail	invariato (virtualizzazione)<br><br>Suggerimento non a glossario
+just-in-time	invariato<br><br>Suggerimento non a glossario
+keep alive	pacchetti keep alive<br><br>Suggerimento non a glossario
 kernel	invariato (se riferito al kernel Linux)<br><br>[fonte: http://tp.linux.it/glossario.html] o nucleo (centrale) 
 kerning	crenatura<br><br>[fonte: http://tp.linux.it/glossario.html]
 key binding	associazione di tasti<br><br>[fonte: http://tp.linux.it/glossario.html]<br><br> scorciatoia da tastiera<br><br>Non a glossario
-keyring	Suggerimento: portachiavi<br><br>Non a glossario
+keyring	portachiavi<br><br>Suggerimento non a glossario
 kill	uccidere<br><br>Valido in particolare per i processi, in quanto la nomenclatura UNIX è volutamente antropomorfa.<br><br>[fonte: http://tp.linux.it/glossario.html]
-knowledge base	Suggerimento: base di conoscenza<br><br>Non a glossario
-lazy	Suggerimento: pigro, lasco<br><br>per Haskell usati entrambi nel corso degli anni<br><br>Non a glossario
+knowledge base	base di conoscenza<br><br>Non a glossario
+lazy	pigro, lasco<br><br>per Haskell usati entrambi nel corso degli anni<br><br>Suggerimento non a glossario
 leap second	secondo intercalare<br><br>[fonte: http://tp.linux.it/glossario.html]
-lease	Suggerimento: invariato (riferito all'assegnazione degli indirizzi IP)<br><br>Non a glossario
-legacy	Suggerimento: superato, vecchio, datato, obsoleto; invariato<br><br>Non a glossario
+lease	invariato (riferito all'assegnazione degli indirizzi IP)<br><br>Suggerimento non a glossario
+legacy	superato, vecchio, datato, obsoleto; invariato<br><br>Suggerimento non a glossario
 line	riga, linea<br><br>Se ci si riferisce all'elemento grafico va usato "linea", mentre va usato "riga" per le successioni di elementi (es. "riga di testo").<br><br>[fonte: http://tp.linux.it/glossario.html]
 link	collegamento, invariato<br>invariato se ci si riferisce ai collegamenti tra file in un file system o a elementi ipertestuali, mentre se ci si riferisce all'associazione tra simboli di librerie e programmi va lasciato invariato ("fare il link dell'eseguibile")<br><br>[fonte: http://tp.linux.it/glossario.html]
-linker	Invariato<br><br>Inteso come il programma ld(1).<br><br>[fonte: http://tp.linux.it/glossario.html]
-lint	Suggerimento: fuffa<br><br>Non a glossario
+linker	invariato<br><br>Inteso come il programma ld(1).<br><br>[fonte: http://tp.linux.it/glossario.html]
+lint	fuffa<br><br>Suggerimento non a glossario
 locale	localizzazione<br><br>[fonte: http://tp.linux.it/glossario.html]
 location	posizione, località, ubicazione, collocazione<br><br>Se riferito a un URI, URL o percorso di file/cartella va tradotto con "posizione", se riferito a città, regioni, laghi, fiumi e simili va usato "località" mentre se si indica la posizione fisica di un oggetto "ubicazione", "collocazione".<br><br>[fonte: http://tp.linux.it/glossario.html]
 lock	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 lock a file	fare il lock di un file<br><br>[fonte: http://tp.linux.it/glossario.html]
 lock file	file di lock<br><br>[fonte: http://tp.linux.it/glossario.html]
-lockbox	Suggerimento: invariato<br><br>Non a glossario
+lockbox	invariato<br><br>Suggerimento non a glossario
 log	registrare, registro<br><br>Inteso come registrazione di eventi. Per "log in" e "log out" si vedano le relative voci<br><br>Termini specifici come "weblog" o "blog" vanno lasciati invariati.<br><br>[fonte: http://tp.linux.it/glossario.html]
 log in	invariato, accedere<br><br>vale per la forma verbale: vedere "login" per il sostantivo. Nella forma invariata è meglio usare il sostantivo "login" come in "fare il login".<br><br>[fonte: http://tp.linux.it/glossario.html]
-log out	Invariato, uscire<br><br>vale per la forma verbale: vedere "logout" per il sostantivo. Nella forma invariata è meglio usare il sostantivo "logout" in "fare il logout".<br><br>[fonte: http://tp.linux.it/glossario.html]
+log out	invariato, uscire<br><br>vale per la forma verbale: vedere "logout" per il sostantivo. Nella forma invariata è meglio usare il sostantivo "logout" in "fare il logout".<br><br>[fonte: http://tp.linux.it/glossario.html]
 logger	registratore<br><br>[fonte: http://tp.linux.it/glossario.html]
-login	Invariato, accesso<br><br>vale per la forma sostantiva: vedere "log in" per il verbo.<br><br>[fonte: http://tp.linux.it/glossario.html]
-logout	Invariato, uscita<br><br>vale per la forma sostantiva: vedere "log out" per il verbo.<br><br>[fonte: http://tp.linux.it/glossario.html]
+login	invariato, accesso<br><br>vale per la forma sostantiva: vedere "log in" per il verbo.<br><br>[fonte: http://tp.linux.it/glossario.html]
+logout	invariato, uscita<br><br>vale per la forma sostantiva: vedere "log out" per il verbo.<br><br>[fonte: http://tp.linux.it/glossario.html]
 loopback	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 lossless	senza perdita<br><br>Relativo alla compressione di dati.<br><br>[fonte: http://tp.linux.it/glossario.html]
 lossy	con perdita<br><br>Relativo alla compressione di dati.<br><br>[fonte: http://tp.linux.it/glossario.html]
 lvalue	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-mail	Suggerimento: posta, a differenza di email<br><br>Non a glossario
-main loop	Suggerimento: ciclo principale<br><br>Non a glossario
-mainloop	Suggerimento: ciclo principale<br><br>Non a glossario
-maintainer	Suggerimento: manutentore<br><br>Non a glossario
+mail	posta, a differenza di email<br><br>Suggerimento non a glossario
+main loop	ciclo principale<br><br>Suggerimento non a glossario
+mainloop	ciclo principale<br><br>Suggerimento non a glossario
+maintainer	manutentore<br><br>Suggerimento non a glossario
 major/minor number	numero primario/secondario<br><br>Usato nei device.<br><br>[fonte: http://tp.linux.it/glossario.html]
 man page	pagina di manuale<br><br>[fonte: http://tp.linux.it/glossario.html]
 manpage	pagina di manuale<br><br>[fonte: http://tp.linux.it/glossario.html]
-marshaling	Suggerimento: serializzazione<br><br>Non a glossario
+marshaling	serializzazione<br><br>Suggerimento non a glossario
 mask	mascherare, mashera<br><br>[fonte: http://tp.linux.it/glossario.html]
 masquerading	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 match	corrispondenza<br><br>[fonte: http://tp.linux.it/glossario.html]
 maximize	massimizzare<br><br>Valido anche per gli ambienti a finestre.<br><br>[fonte: http://tp.linux.it/glossario.html]
 media	supporto<br>inteso come supporto di memorizzazione quali dischi magnetici, CD, DVD, nastri, ecc.<br><br>[fonte: http://tp.linux.it/glossario.html] in altri casi suggerito "materiale multimediale" (Non a glossario)
-media center	Suggerimento: invariato<br><br>Non a glossario
-media player	Suggerimento: riproduttore multimediale<br><br>Non a glossario
-mesh	Suggerimento: invariato, maglia, griglia<br><br>Non a glosssario
+media center	invariato<br><br>Suggerimento non a glossario
+media player	riproduttore multimediale<br><br>Suggerimento non a glossario
+mesh	invariato, maglia, griglia<br><br>Non a glosssario
 message digest	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-metadata	Suggerimento: metadati<br><br>Non a glossario
+metadata	metadati<br><br>Suggerimento non a glossario
 metapackage	metapacchetto<br><br>Come da convenzione DDTP
-milter	Suggerimento: invariato<br><br>Non a glossario
+milter	invariato<br><br>Suggerimento non a glossario
 minimize	minimizzare<br><br>Valido anche per gli ambienti a finestre.<br><br>[fonte: http://tp.linux.it/glossario.html]
-mirror	Suggerimento: invariato (se copia di file su un altro server)<br><br>Non a glossario
-mixing	Suggerimento: missaggio<br><br>Non a glossario
-mode	modo<br><br>Riferito ai permessi di un file.<br><br>[fonte: http://tp.linux.it/glossario.html]; Suggerimento: modalità<br><br>Non a glossario
+mirror	invariato (se copia di file su un altro server)<br><br>Suggerimento non a glossario
+mixing	missaggio<br><br>Suggerimento non a glossario
+mode	modo<br><br>Riferito ai permessi di un file.<br><br>[fonte: http://tp.linux.it/glossario.html]; modalità<br><br>Suggerimento non a glossario
 mode-less	senza modi<br><br>Riferito a un file.<br><br>[fonte: http://tp.linux.it/glossario.html]
 modifier	modificatore<br><br>Relativamente ai tasti.<br><br>[fonte: http://tp.linux.it/glossario.html]
-monitor	Suggerimento: invariato.<br><br>Es: battery - => monitor della batteria.<br><br>Non a glossario
+monitor	        invariato.<br><br>Es: battery - => monitor della batteria.<br><br>Suggerimento non a glossario
 mount	montare<br><br>[fonte: http://tp.linux.it/glossario.html]
 mount point	punto di mount<br><br>[fonte: http://tp.linux.it/glossario.html]
-multi purpose	Suggerimento: multifunzione<br><br>Non a glossario
-multicast	Invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-multi-player	Suggerimento: multigiocatore<br><br>Non a glossario
-multiplexer	Suggerimento: invariato<br><br>Non a glossario
-multithread	Suggerimento: invariato<br><br>Non a glossario
-multitouch	Suggerimento: multitocco, invariato<br><br>Non a glossario
-namespace	Suggerimento: invariato, spazio dei nomi<br><br>Non a glossario
+multi purpose	multifunzione<br><br>Suggerimento non a glossario
+multicast	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
+multi-player	multigiocatore<br><br>Suggerimento non a glossario
+multiplexer	invariato<br><br>Suggerimento non a glossario
+multithread	invariato<br><br>Suggerimento non a glossario
+multitouch	multitocco, invariato<br><br>Suggerimento non a glossario
+namespace	invariato, spazio dei nomi<br><br>Suggerimento non a glossario
 name server	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 named pipe	pipe con nome<br><br>[fonte: http://tp.linux.it/glossario.html]
 netmask	maschera di rete, invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 newsgroup	gruppo di discussione<br><br>[fonte: http://tp.linux.it/glossario.html]
 nick	invariato<br><br>Usato nei sistemi di messaggistica istantanea (IRC, ecc.).<br><br>[fonte: http://tp.linux.it/glossario.html]
 non-blocking I/O	I/O non bloccante<br><br>[fonte: http://tp.linux.it/glossario.html]
-off-line	Suggerimento: non in linea<br><br>Non a glossario
+off-line	non in linea<br><br>Suggerimento non a glossario
 offset	invariato, spostamento<br><br>[fonte: http://tp.linux.it/glossario.html]
-out of the box	Suggerimento: già pronta<br><br>Non a glossario
-override	Suggerimento: invariato<br><br>Non a glossario
-overrun	Invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
+out of the box	già pronta<br><br>Suggerimento non a glossario
+override	invariato<br><br>Suggerimento non a glossario
+overrun	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 package	impacchettare, pacchetto<br><br>[fonte: http://tp.linux.it/glossario.html]
 pager	paginatore<br><br>[fonte: http://tp.linux.it/glossario.html]
 paging	paginazione<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -273,37 +283,38 @@ patch	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/gloss
 path	percorso<br><br>[fonte: http://tp.linux.it/glossario.html]
 pattern	modello, trama<br><br>In particolare, "modello" va usato quando ci si riferisce alle espressioni regolari, mentre "trama" è corretto in un contesto di grafica.<br><br>[fonte: http://tp.linux.it/glossario.html]
 permission	permessi<br><br>[fonte: http://tp.linux.it/glossario.html]
-pinning	Suggerimento: invariato, uso del/dei pin<br><br>Non a glossario
+pinning	invariato, uso del/dei pin<br><br>Suggerimento non a glossario
 pipe	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 pipeline	pipe (vedere definizione); catena di elaborazione dati, catena di pipe<br><br>Genere femminile.<br><br>Non a glossario
-pitch shifting	Suggerimento: spostamento di tonalità<br><br>Non a glossario
-placeholder	Suggerimento: pagina temporanea<br><br>Non a glossario
-playlist	Suggerimento: scaletta (musicale)<br><br>Non a glossario
-plug-in	Invariato, plugin (TODO).<br><br>[fonte: DDTP 18/04/2011]
-plugin	Suggerimento: invariato.<br><br>Non a glossario
+pitch shifting	spostamento di tonalità<br><br>Suggerimento non a glossario
+placeholder	pagina temporanea<br><br>Suggerimento non a glossario
+playlist	scaletta (musicale)<br><br>Suggerimento non a glossario
+plug-in	invariato, plugin (TODO).<br><br>[fonte: DDTP 18/04/2011]
+plugin	invariato.<br><br>Suggerimento non a glossario
 port	porta, o invariato "port", "fare il port" se ci si riferisce alla conversione verso una piattaforma differente<br><br>[fonte: http://tp.linux.it/glossario.html]
-power user	Suggerimento: utente esperto<br><br>Non a glossario
+power user	utente esperto<br><br>Suggerimento non a glossario
 poweroff	spegnimento<br><br>[fonte: http://tp.linux.it/glossario.html]
 print	stampare<br><br>[fonte: http://tp.linux.it/glossario.html]
-probe	Suggerimento. scansione<br><br>Riferito, ad esempio, a scansione delle porte.<br><br>Non a glossario
+probe	Suggerimento. scansione<br><br>Riferito, ad esempio, a scansione delle porte.<br><br>Suggerimento non a glossario
 profile	come verbo, invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-progress bar	Suggerimento: barra di avanzamento<br><br>Non a glossario
+progress bar	barra di avanzamento<br><br>Suggerimento non a glossario
 prompt	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-proxy	Suggerimento: invariato<br><br>Non a glossario
+proxy	invariato<br><br>Suggerimento non a glossario
+queries  interrogazioni<br><br>[fonte: http://tp.linux.it/glossario.html]
 query	interrogazione<br><br>[fonte: http://tp.linux.it/glossario.html]
 quit	abbandonare, lasciare<br><br>Riferito a un'applicazione.<br><br>[fonte: http://tp.linux.it/glossario.html]
 quota	disk - => quota d'uso del disco<br><br>[fonte: http://tp.linux.it/glossario.html]
 quote	citare, proteggere<br><br>"Proteggere" va usato in ambito di programmazione shell.<br><br>[fonte: http://tp.linux.it/glossario.html]
 race (condition)	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-ramdisk	Invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
+ramdisk	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 range	intervallo<br><br>[fonte: http://tp.linux.it/glossario.html]
-raw	Suggerimento: grezzo<br><br>Non a glossario
+raw	grezzo<br><br>Suggerimento non a glossario
 real userid/groupid	identificativo reale dell'utente/di gruppo<br><br>Il termine "identificativo" può venire abbreviato in "id".<br><br>[fonte: http://tp.linux.it/glossario.html]
-rebranded	Suggerimento: rimarchiato<br><br>Non a glossario
+rebranded	rimarchiato<br><br>Suggerimento non a glossario
 record	invariato<br><br>(genere maschile) se in ambito di archivi o database.<br><br>[fonte: http://tp.linux.it/glossario.html]
 redirect	redirigere<br><br>[fonte: http://tp.linux.it/glossario.html]
 redo	ripetere<br><br>[fonte: http://tp.linux.it/glossario.html]
-refactoring	Suggerimento. invariato (riferito al codice o al programma)<br><br>Non a glossario
+refactoring	Suggerimento. invariato (riferito al codice o al programma)<br><br>Suggerimento non a glossario
 referenced	referenziati<br><br>[fonte: http://tp.linux.it/glossario.html]
 regular expression	espressione regolare<br><br>[fonte: http://tp.linux.it/glossario.html]
 regular file	file regolare<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -311,8 +322,9 @@ relay	to relay => fare (il) relay<br><br>[fonte: http://tp.linux.it/glossario.ht
 release	rilascio<br><br>In particolare riferito alla pubblicazione di una specifica versione di un programma.<br><br>[fonte: http://tp.linux.it/glossario.html]
 reload	ricaricare<br><br>[fonte: http://tp.linux.it/glossario.html]
 relocate	rilocare<br><br>Riferito a simboli.<br><br>[fonte: http://tp.linux.it/glossario.html]
-render	Invariato<br><br>[fonte: DDTP mayavi2 17/07/2011]
-repository	Invariato<br><br>[fonte: DDTP libgit-ruby1.8 17/09/2011]
+render	invariato<br><br>[fonte: DDTP mayavi2 17/07/2011]
+repositories    invariato repository (invariante)<br><br>[fonte: DDTP libgit-ruby1.8 17/09/2011]
+repository	invariato<br><br>[fonte: DDTP libgit-ruby1.8 17/09/2011]
 reset	reimpostare, inizializzare<br><br>[fonte: http://tp.linux.it/glossario.html]
 resolv	risolvere<br><br>Relativo al DNS.<br><br>[fonte: http://tp.linux.it/glossario.html]
 return	restituire<br><br>Usato nel senso di restituire un valore.<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -320,129 +332,132 @@ reverse engineering	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 revert	ripristinare<br><br>[fonte: http://tp.linux.it/glossario.html]
 rip	estrarre<br><br>Riferito a tracce audio e video.<br><br>[fonte: http://tp.linux.it/glossario.html]
 rogue	malevolo, malintenzionato<br><br>Riferito a programmi o nodi di una rete<br><br>[fonte: http://tp.linux.it/glossario.html]
-root	Suggeimento: invariato (utente), radice (es. directory radice)<br><br>Non a glossario
+root	invariato (utente), radice (es. directory radice)<br><br>Suggerimento non a glossario
 root file system	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-roster	Suggerimento: invariato (terminologia chat)<br><br>Non a glossario
-round-trip	Suggerimento: round trip<br><br>Non a glossario
-round trip	Suggerimento: invariato<br><br>Non a glossario
+roster	invariato (terminologia chat)<br><br>Suggerimento non a glossario
+round-trip	round trip<br><br>Suggerimento non a glossario
+round trip	invariato<br><br>Suggerimento non a glossario
 route	instradare, instradamento<br><br>[fonte: http://tp.linux.it/glossario.html]
 router	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-routine	Suggerimento: invariato, procedura<br><br>Non a glossario
-runner	Suggerimento: esecutore (riferito ai programmi)Non a glossario
-running average	Suggerimento: media mobile<br><br>Non a glossario
-runtime	Suggerimento: invariato (specialmente se aggettivo), o parafrasi del tipo "al momento/durante l'esecuzione"<br><br>Non a glossario
-runtime library	libreria runtime<br><br>Secondo votazione DDTP
+routine	invariato, procedura<br><br>Suggerimento non a glossario
+runner	esecutore (riferito ai programmi)Suggerimento non a glossario
+running   average	media mobile<br><br>Suggerimento non a glossario
+runtime	  invariato (specialmente se aggettivo), o parafrasi del tipo "al momento/durante l'esecuzione"<br><br>Suggerimento non a glossario
+runtime libraries   librerie runtime<br><br>Secondo votazione DDTP
+runtime library	  libreria runtime<br><br>Secondo votazione DDTP
 rvalue	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 salt	sale<br><br>Riferito a un generatore di numeri pseudo-casuali.<br><br>[fonte: http://tp.linux.it/glossario.html]
 save as	salva come<br><br>[fonte: http://tp.linux.it/glossario.html]
 scan	scandire<br><br> [fonte: http://tp.linux.it/glossario.html]<br><br>In DDTP è stato scelto scansionare/scansione
 scheduler	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-screenshot	Suggerimento: schermata, istantanea dello schermo, immagine di schermata (TODO)<br><br>Non a glossario
+screenshot	schermata, istantanea dello schermo, immagine di schermata (TODO)<br><br>Suggerimento non a glossario
 screen saver	salvaschermo<br><br>Al plurale rimane invariato.<br><br>[fonte: http://tp.linux.it/glossario.html]
 script	invariato<br><br>Genere maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 scripting language	linguaggio di script<br><br>[fonte: http://tp.linux.it/glossario.html]
 scrolling pane	pannello di scorrimento<br><br>[fonte: http://tp.linux.it/glossario.html]
 seek	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-segfault	Invariato<br><br>[fonte: DDTP python3-lxml 02/07/2011]
+segfault	invariato<br><br>[fonte: DDTP python3-lxml 02/07/2011]
 serif	grazie (termine tipografico n.d.r.)<br><br>È plurale<br><br>[fonte: http://tp.linux.it/glossario.html]
 server	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 set	impostare<br><br>[fonte: http://tp.linux.it/glossario.html]
 sheet	pagina<br><br>Riferito alle interfacce grafiche.<br><br>[fonte: http://tp.linux.it/glossario.html]
 shell	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-shelve	Suggerimento: invariato (terminologia Python)<br><br>Non a glossario
+shelve	invariato (terminologia Python)<br><br>Suggerimento non a glossario
 show	mostrare<br><br>[fonte: http://tp.linux.it/glossario.html]
 shutdown	arresto<br><br>[fonte: http://tp.linux.it/glossario.html]
 signal	segnale<br><br>[fonte: http://tp.linux.it/glossario.html]
-skin	Suggerimento: tema, invariato (riferito alle interfacce).<br><br>Non a glossario
-slider	Suggerimento: scorritore<br><br>Non a glossario
-slideshow	Suggerimento: presentazione di diapositive<br><br>Non a glossario
-smartcard	Suggerimento: invariato<br><br>Non a glossario
+skin	tema, invariato (riferito alle interfacce).<br><br>Suggerimento non a glossario
+slider	scorritore<br><br>Suggerimento non a glossario
+slideshow	presentazione di diapositive<br><br>Suggerimento non a glossario
+smartcard	invariato<br><br>Suggerimento non a glossario
 socket	invariato<br><br>Genere maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-spelling	Suggerimento: ortografia<br><br>Non a glossario
+spelling	ortografia<br><br>Suggerimento non a glossario
 source code	codice sorgente, sorgenti<br><br>Il termine "sorgenti" va usato con genere maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 special block/char file	file speciale a blocchi/caratteri<br><br>[fonte: http://tp.linux.it/glossario.html]
-spline	Suggerimento: invariato<br><br>Non a glossario
-spool	Suggerimento: invariato<br><br>Non a glossario
+spline	invariato<br><br>Suggerimento non a glossario
+spool	invariato<br><br>Suggerimento non a glossario
 spooler	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-stack	invariato<br><br>Invariato e maschile se si parla di una zona di memoria dei programmi.<br><br>[fonte: http://tp.linux.it/glossario.html]
-stacktrace	Suggerimento: invariato, backtrace<br><br>Non a glossario
-stand-alone	Suggerimento: autonomo<br><br>Non a glossario
-standalone	Suggerimento: autonomo<br><br>Non a glossario
+stack	invariato<br><br>invariato e maschile se si parla di una zona di memoria dei programmi.<br><br>[fonte: http://tp.linux.it/glossario.html]
+stacktrace	invariato, backtrace<br><br>Suggerimento non a glossario
+stand-alone	autonomo<br><br>Suggerimento non a glossario
+standalone	autonomo<br><br>Suggerimento non a glossario
 standard error	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 standard input	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 standard output	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 statement	istruzione<br><br>Riferito alle entità presenti nei linguaggi di programmazione.<br><br>[fonte: http://tp.linux.it/glossario.html]
 sticky bit	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 stopped by signal	fermato dal segnale<br><br>[fonte: http://tp.linux.it/glossario.html]
-stream 	invariato, flusso<br><br>Invariato e maschile se ci si riferisce a un socket, mentre negli altri casi va usato "flusso".<br><br>[fonte: http://tp.linux.it/glossario.html]
-streaming	Suggerimento: invariato (multimediale)<br><br>Non a glossario
+stream 	invariato, flusso<br><br>invariato e maschile se ci si riferisce a un socket, mentre negli altri casi va usato "flusso".<br><br>[fonte: http://tp.linux.it/glossario.html]
+streaming	invariato (multimediale)<br><br>Suggerimento non a glossario
 strict	rigoroso<br><br>[fonte: http://tp.linux.it/glossario.html]
 string	stringa<br><br>[fonte: http://tp.linux.it/glossario.html]
-stub	Suggerimento: invariato<br><br>Non a glossario
+stub	invariato<br><br>Suggerimento non a glossario
+subdirectories   sottodirectory (invariante)<br><br>[fonte: http://tp.linux.it/glossario.html]
 subdirectory	sottodirectory<br><br>[fonte: http://tp.linux.it/glossario.html]
 submenu	sottomenù, sottomenu<br><br>[fonte: http://tp.linux.it/glossario.html]
 subshell	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-suggest	Suggerimento: suggerire<br>Riferito ai pacchetti.<br><br>Come da convenzione Debian
-suite	Suggerimento: invariato<br><br>Non a glossario
-supermin	Suggerimento: invariato (TODO)<br>Praticolare tipo di macchine virtuali<br><br>Non a glossario
-superuser	Suggerimento: superutente<br><br>Non a glossario
+suggest	  suggerire<br>Riferito ai pacchetti.<br><br>Come da convenzione Debian
+suite	invariato<br><br>Suggerimento non a glossario
+supermin	invariato (TODO)<br>Praticolare tipo di macchine virtuali<br><br>Suggerimento non a glossario
+superuser	superutente<br><br>Suggerimento non a glossario
 swallowed application	applicazione inglobata<br><br>[fonte: http://tp.linux.it/glossario.html]
 symbol	simbolo<br><br>Relativo al link.<br><br>[fonte: http://tp.linux.it/glossario.html]
-syndicated	Suggerimento: pubblicati, distribuiti (riferito ai "feed")<br><br>Non a glossario
+syndicated	pubblicati, distribuiti (riferito ai "feed")<br><br>Suggerimento non a glossario
 synopsis	sintassi (quando in pagine di manuale)<br><br>[fonte: http://tp.linux.it/glossario.html]
-systray	Suggerimento: vassoio di sistema (system tray)<br><br>Non a glossariio
+systray	vassoio di sistema (system tray)<br><br>Non a glossariio
 tab	scheda, linguetta<br><br>Nelle interfacce grafiche va usato "linguetta" se ci si riferisce in particolare alla parte sempre visibile di una scheda.<br><br>[fonte: http://tp.linux.it/glossario.html]
 tail	coda<br><br>[fonte: http://tp.linux.it/glossario.html]
 task	invariato<br><br>[fonte: http://tp.linux.it/glossario.html] o attività se in ambito meno specifico (non i task Debian)<br><br>Non a glossario
 terminated by signal	terminato dal segnale<br><br>[fonte: http://tp.linux.it/glossario.html]
-thesaurus	Suggerimento: dizionario dei sinonimi<br><br>Non a glossario
+thesaurus	dizionario dei sinonimi<br><br>Suggerimento non a glossario
 testing framework	ambiente di test<br><br>[fonte: http://tp.linux.it/glossario.html]
 text segment	segmento text<br><br>[fonte: http://tp.linux.it/glossario.html]
-thread	Suggerimento: invariato<br><br>Non a glossario
+thread	invariato<br><br>Suggerimento non a glossario
 thumbnail	miniatura, provino<br><br>"provino" va usato in ambito fotografico<br><br>[fonte: http://tp.linux.it/glossario.html]
 time	orario<br><br>Non è vincolante in quanto dipende troppo dal contesto.<br><br>[fonte: http://tp.linux.it/glossario.html]
 time zone	fuso orario<br><br>[fonte: http://tp.linux.it/glossario.html]
 timestamp	orario<br><br>Non è vincolante in quanto dipende troppo dal contesto.<br><br>[fonte: http://tp.linux.it/glossario.html] o "marcatura oraria/temporale"<br><br>Non a glossario
-typesetting	Suggerimento: impaginazione<br><br>Non a glossario
-token	Suggerimento: invariato<br><br>Non a glossario
+typesetting	impaginazione<br><br>Suggerimento non a glossario
+token	invariato<br><br>Suggerimento non a glossario
 tool	strumento<br><br>[fonte: http://tp.linux.it/glossario.html]
 toolbar	barra degli strumenti<br><br>[fonte: http://tp.linux.it/glossario.html]
-toolbox	Suggerimento: cassetta degli attrezzi, strumenti<br><br>Non a glossario
+toolbox	cassetta degli attrezzi, strumenti<br><br>Suggerimento non a glossario
 toolkit	invariato<br><br>Va lasciato invariato in particolare se il contesto è quello del sistema X11.<br><br>[fonte: http://tp.linux.it/glossario.html]
-tooltip	Suggerimento: suggerimento, suggerimento a comparsa<br><br>Non a glossario
-tracker	Suggerimento: invariato<br><br>Non a glossario
+tooltip	suggerimento, suggerimento a comparsa<br><br>Suggerimento non a glossario
+tracker	invariato<br><br>Suggerimento non a glossario
 tray	carrello<br><br>Relativo al lettore CD.<br><br>[fonte: http://tp.linux.it/glossario.html]
 trigraph	trigrammi<br><br>[fonte: http://tp.linux.it/glossario.html]
-triple-boot	Suggerimento: invariato<br><br>Non a glossario
-triple store	Suggerimento: invariato, triplestore (RDF)<br><br>Non a glossario
-triplestore	Suggerimento: invariato, triplestore (RDF)<br><br>Non a glossario
+triple-boot	invariato<br><br>Suggerimento non a glossario
+triple store	invariato, triplestore (RDF)<br><br>Suggerimento non a glossario
+triplestore	invariato, triplestore (RDF)<br><br>Suggerimento non a glossario
 underrun	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 undo	annullare<br><br>[fonte: http://tp.linux.it/glossario.html]
 unencrypted	in chiaro<br><br>[fonte: http://tp.linux.it/glossario.html]
 unmatched	non accoppiate<br><br>Riferito a vigolette e parentesi.<br><br>[fonte: http://tp.linux.it/glossario.html]
-Unix-like	Suggerimento: simil-Unix<br><br>Non a glossario
+Unix-like	simil-Unix<br><br>Suggerimento non a glossario
 unmount	smontare<br><br>[fonte: http://tp.linux.it/glossario.html]
 unpack	estrarre<br><br>Relativamente all'operazione compiuta sugli archivi.<br><br>[fonte: http://tp.linux.it/glossario.html]
-unstripped	Suggerimento: con i simboli di debug<br><br>[fonte: DDTP libfso-glib-dbg 24/08/2011]
+unstripped	con i simboli di debug<br><br>[fonte: DDTP libfso-glib-dbg 24/08/2011]
 upload	caricare<br><br>[fonte: http://tp.linux.it/glossario.html]
 upstream	(version) versione a monte, originale<br><br>Riferito allo sviluppo parallelo o all'impacchettamento di software.<br><br>[fonte: http://tp.linux.it/glossario.html]
 user id	identificativo dell'utente<br><br>Il termine "identificativo" può venire abbreviato in "id".<br><br>[fonte: http://tp.linux.it/glossario.html]
-user-friendly	Suggerimento: facile da usare<br><br>Non a glossario
-userspace	Suggerimento: spazio utente<br><br>Non a glossario
-vanilla	Suggerimento: invariato, base, puro, originale, standard.<br>Riferito alla versione di un pacchetto, algoritmo, ecc.<br><br>Non a glossario
+user-friendly	facile da usare<br><br>Suggerimento non a glossario
+userspace	spazio utente<br><br>Suggerimento non a glossario
+vanilla	invariato, base, puro, originale, standard.<br>Riferito alla versione di un pacchetto, algoritmo, ecc.<br><br>Suggerimento non a glossario
 verbose	prolisso<br><br>[fonte: http://tp.linux.it/glossario.html]
 warning	attenzione<br><br>Valido se preposto al messaggio di avvertimento.<br><br>[fonte: http://tp.linux.it/glossario.html]
 wide character	carattere largo<br><br>In particolare se non è riferito alla larghezza ma a una codifica con dimensione maggiore di 1 byte per carattere, quali, ad esempio, UCS2 e UTF8. Con "carattere esteso" si intende, invece, un carattere facente parte di una codifica a 8bit come Latin-1, differenziandolo dall'ASCII 7bit.<br><br>[fonte: http://tp.linux.it/glossario.html]
-widget	Suggerimento: invariato<br><br>Non a glossario
+widget	invariato<br><br>Suggerimento non a glossario
 wildcard character	metacarattere<br><br>[fonte: http://tp.linux.it/glossario.html]
 window	finestra<br><br>Relativamente alle interfacce grafiche.<br><br>[fonte: http://tp.linux.it/glossario.html]
 window manager	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-wired	Suggerimento: cablate<br><br>Non a glossario
-wireless	Suggerimento: invariato, senza fili<br><br>Non a glossario
-wizard	Suggerimento: procedura guidata, assistente di configurazione<br><br>Non a glossario
-word processor	Suggerimento: programma di videoscrittura<br><br>Non a glossario
+wired	cablate<br><br>Suggerimento non a glossario
+wireless	invariato, senza fili<br><br>Suggerimento non a glossario
+wizard	procedura guidata, assistente di configurazione<br><br>Suggerimento non a glossario
+word processor	programma di videoscrittura<br><br>Suggerimento non a glossario
 wordwrap	a capo automatico<br><br>[fonte: http://tp.linux.it/glossario.html]
-working copy	Suggerimento: copia di lavoro (sistemi di controllo di versione)<br><br>Non a glossario
-workspace	Suggerimento: spazio di lavoro<br><br>Non a glossario
-wrapper	Suggerimento: invariato<br><br>Non a glossario
-zero-copy	Suggerimento: invariato<br><br>[fonte: DDTP 17/04/2011]
+working copies    copie di lavoro (sistemi di controllo di versione)<br><br>Suggerimento non a glossario
+working copy	copia di lavoro (sistemi di controllo di versione)<br><br>Suggerimento non a glossario
+workspace	spazio di lavoro<br><br>Suggerimento non a glossario
+wrapper	  invariato<br><br>Suggerimento non a glossario
+zero-copy	invariato<br><br>Non a glossario [fonte: DDTP 17/04/2011]
