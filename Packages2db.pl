@@ -355,6 +355,7 @@ sub scan_packages_file {
 			$prioritize -= 2 if $package =~ /^(linux|kernel)-patch/i;
 			$prioritize -= 3 if $package =~ /^(linux|kernel)-header/i;
 			$prioritize += 3 if $package =~ /^(linux|kernel)-image/i;
+			$prioritize -= 5 if $package =~ /^python-/ && $package !~ /-doc$/;
 			$prioritize -= 3 if $package =~ /lib/i;
 			$prioritize -= 1 if $package =~ /-doc$/i;
 			$prioritize -= 6 if $package =~ /-dev$/i;
