@@ -15,8 +15,8 @@ audit	invariato<br><br>Suggerimento non a glossario
 authentication	autenticazione<br><br>[fonte: http://tp.linux.it/glossario.html]
 autoprobe	autorilevamento<br><br>[fonte: http://tp.linux.it/glossario.html]
 aware	compatibile<br><br>Es:UPnP - => compatibile con UPnP<br><br>Suggerimento non a glossario
-back-end	backend<br><br>Suggerimento non a glossario
-backend	invariato<br><br>Suggerimento non a glossario
+back-end	invariato, nella forma "backend"<br><br>Suggerimento non a glossario
+backend		invariato, nella forma "backend"<br><br>Suggerimento non a glossario
 background	sfondo<br><br>Valido sia per processi che per finestre.<br><br>[fonte: http://tp.linux.it/glossario.html]
 backport	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 backtick	apice inverso<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -133,9 +133,9 @@ factory	    fabbrica<br><br>Oggetto nella programmazione a componenti (CORBA, et
 fallback	ripiego<br><br>[fonte: http://tp.linux.it/glossario.html]
 field	campo<br><br>[fonte: http://tp.linux.it/glossario.html]
 FIFO	invariato<br><br>Normalmente usato come aggettivo e va quindi coniugato, ma in caso venga usato come sostantivo è femminile (es. "la (coda) FIFO", "la (pipe) FIFO").<br><br>[fonte: http://tp.linux.it/glossario.html]
-filesystem	file system<br><br>Usare sempre la grafia con 2 parole staccateccome da decisione DDTP
-file system	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-file-system     file system<br><br>Usare sempre la grafia con 2 parole staccateccome da decisione DDTP
+filesystem	invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
+file system	invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
+file-system     invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
 fingerprint	invariato, impronta<br><br>Suggerimento non a glossario
 firewall	invariato<br><br>Genere maschile<br><br>[fonte: http://tp.linux.it/glossario.html]
 firmware	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
