@@ -134,6 +134,8 @@ sanitize_params(
     'alltranslatedpackages' => $LANGUAGE_NAME, 
     'alltranslatedpackages' => $LANGUAGE_NAME, 
     'alluntranslatedpackages' => $LANGUAGE_NAME, 
+    'allpreviouslytranslatedpackages' => $LANGUAGE_NAME,
+    'allpartiallytranslatedpackages' => $LANGUAGE_NAME,
     'package' => $PACKAGE_NAME, 
     'diff1' => qr/^\d+$/, 
     'diff2' => qr/^\d+$/, 
@@ -832,7 +834,42 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	}
 
 	print "<br>\n";
-	print "</BODY>\n";	
+	print "</BODY>\n";
+} elsif (param('allpreviouslytranslatedpackages')) {
+
+	my $language=param('allpreviouslytranslatedpackages');
+
+	my $package;
+	my $description_id;
+
+	print "Content-type: text/html; charset=UTF-8\n";
+	print "\n";
+	print "<HTML>\n";
+	print "<HEAD>\n";
+	print "<meta http-equiv=\"content-type\" content=\"text/html;charset=UTF-8\">";
+	print "<TITLE>Debian Description Tracking  -- allpreviouslytranslatedpackages -- </TITLE>\n";
+	print "</HEAD>\n";
+	print "<BODY>\n";
+	print "<h3>This is a list of packages that were previously translated into language $language but no longer.\n";
+	print "Please follow the link with the diffs between descriptions.</h3>\n";
+
+	my $sth = $dbh->prepare("SELECT description_id,package FROM description_tb WHERE description_id in (SELECT description_id FROM active_tb) and description_id not in (SELECT description_id FROM translation_tb WHERE description_id in (SELECT description_id FROM active_tb) and language=?) and package in (SELECT package FROM description_tb WHERE description_id in (SELECT description_id FROM translation_tb WHERE language=?) GROUP BY package) ORDER BY package");
+	$sth->execute($language,$language);
+
+	print "<pre>";
+	while(($description_id,$package) = $sth->fetchrow_array) {
+		print "<a href=\"ddt.cgi?desc_id=$description_id&getuntrans=$language\">$package</a>";
+		print "\n";
+	}
+	print "</pre>";
+} elsif (param('allpartiallytranslatedpackages')) {
+
+	my $language=param('allpartiallytranslatedpackages');
+
+	print "Content-type: text/html; charset=UTF-8\n";
+	print "Location: https://ddtp2.debian.net/ddt.cgi?allpreviouslytranslatedpackages=$language\n";
+	print "\n";
+
 } else {
 	print "Content-type: text/html; charset=UTF-8\n";	
 	print "\n";	

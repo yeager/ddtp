@@ -432,6 +432,11 @@ sub DDTSS_CreateDiff
     @str1 = grep { defined and length } split /\b|(\s)|(?=[\xC0-\xF7])/, $str1;
     @str2 = grep { defined and length } split /\b|(\s)|(?=[\xC0-\xF7])/, $str2;
   }
+  if(scalar(@str1) > 10_000 or scalar(@str2) > 10_000) {
+    # Line-diff if too many words
+    @str1 = grep { defined and length } split /(?=\n)/, $str1;
+    @str2 = grep { defined and length } split /(?=\n)/, $str2;
+  }
 #  if (-t) { print Dumper([\@str1, \@str2, scalar(@str1), scalar(@str2)]) }
   my $diff = compact_diff( \@str1, \@str2 );
 #  if (-t) { print Dumper([$diff]) }
