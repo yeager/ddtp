@@ -12,7 +12,7 @@ use ddts_lib;
 
 my $COUNT = 0;
 
-chdir '/org/ddtp.debian.net/ddtss' or die;
+chdir '/srv/ddtp.debian.org/ddtss' or die;
 my $db_hash = "ddtss2.db";
 
 my %hash;

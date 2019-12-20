@@ -1,4 +1,4 @@
-use lib '/org/ddtp.debian.net/ddts/bin/';
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 #use diagnostics;
 #use strict;
 use ddts_config;
@@ -56,7 +56,7 @@ sub get_parttrans ($) {
 	return (@packages);
 }
 
-# This is _copied_ from /org/ddtp.debian.net/ddts.cgi
+# This is _copied_ from /srv/ddtp.debian.org/ddts.cgi
 sub get_versions ($) {
 	my $desc_id = shift;
 
@@ -73,7 +73,7 @@ sub get_versions ($) {
 	return (@versions);
 }
 
-# This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
+# This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
 sub desc_to_parts ($) {
         my $desc = shift;
 
@@ -101,7 +101,7 @@ sub desc_to_parts ($) {
 
 }
 
-# This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
+# This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
 sub own_a_description ($$$) {
 	my $desc_id = shift;
 	my $lang = shift;
@@ -124,7 +124,7 @@ sub own_a_description ($$$) {
 	return 0;
 }
 
-# This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
+# This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
 sub add_description_to_db
 {
 	my $from_address= shift(@_);

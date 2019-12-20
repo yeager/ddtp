@@ -42,14 +42,14 @@ my %longnames = (
     zh_TW => 'Traditional Chinese',
     km_KH => 'Cambodian (Khmer)',
 );
-my $data = "/srv/ddtp.debian.net/Packages/";
+my $data = "/srv/ddtp.debian.org/Packages/";
 
 my $DIST = shift || "etch";
 my $ARCH = "amd64";
 my $SECTION = "main";
 
 my $POPCON = "http://popcon.debian.org/by_vote";
-my $OUTPUT = "/srv/ddtp.debian.net/www/stats/stats-${DIST}.html";
+my $OUTPUT = "/srv/ddtp.debian.org/www/stats/stats-${DIST}.html";
 
 my $POPCON_COUNT = 500;
 
@@ -89,7 +89,7 @@ sub fetch_data
 sub load_packages
 {
   print "Loading package file\n";
-  my $fh = open_bz2_file( "/org/ddtp.debian.net/Packages/Packages_${DIST}_main_${ARCH}.gz" );
+  my $fh = open_bz2_file( "/srv/ddtp.debian.org/Packages/Packages_${DIST}_main_${ARCH}.gz" );
   parse_header_format( $fh, \&process_package );
   close $fh;
 }

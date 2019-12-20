@@ -461,11 +461,11 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	print "msgid \"\"\n";
 	print "msgstr \"\"\n";
 	print "\"Project-Id-Version: ddtp-$description_id\\n\"\n";
-	print "\"Report-Msgid-Bugs-To: submit\@bugs.ddtp.debian.net\\n\"\n";
+	print "\"Report-Msgid-Bugs-To: submit\@bugs.ddtp.debian.org\\n\"\n";
 	print "\"POT-Creation-Date: 2005-12-07 20:59-0800\\n\"\n";
 	print "\"PO-Revision-Date: 2005-06-21 11:38GMT\\n\"\n";
 	print "\"Last-Translator: name <email\@host.tld>\\n\"\n";
-	print "\"Language-Team: name <email\@ddtp.debian.net>\\n\"\n";
+	print "\"Language-Team: name <email\@ddtp.debian.org>\\n\"\n";
 	print "\"MIME-Version: 1.0\\n\"\n";
 	print "\"Content-Type: text/plain; charset=UTF-8\\n\"\n";
 	print "\"Content-Transfer-Encoding: 8bit\\n\"\n";

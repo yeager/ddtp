@@ -171,8 +171,8 @@ sub get_one_untran_files_from_db
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			print SAVE "# Description-id: $description_id2 http://ddtp.debian.net/ddt.cgi?desc_id=$description_id2\n";	
-			print SAVE "# patch http://ddtp.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
+			print SAVE "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
+			print SAVE "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
 	
 			if ($active) {
 				print SAVE "# This Description is active\n";
@@ -610,7 +610,7 @@ sub add_description_to_db
 			$dbh->rollback; # undo the incomplete changes
 		} else {
 			status	"add the translation in the db";
-			status	"see http://ddtp.debian.net/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
+			status	"see https://ddtp.debian.org/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
 			status	"";
 			own_a_description($description_id,$lang_postfix,$from_address);
 		}
@@ -748,7 +748,8 @@ sub scan_attachment ($$) {
 	push @lines, "";
 
 	foreach (@lines) {
-		s///;
+		s/
+//;
 		chomp;
 
 		next if (/^#(?!# )/);				# comment
@@ -1237,7 +1238,7 @@ sub mailparser () {
 	#
 	# Create mail answer
 	#
-	my $server_from_address = 'pdesc@ddtp.debian.net';
+	my $server_from_address = 'pdesc@ddtp.debian.org';
 	my $mail_out = build MIME::Entity::				# build mail header
 			Type		=> "multipart/mixed",
 			From		=> $server_from_address,

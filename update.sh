@@ -2,7 +2,7 @@
 
 cd ~ddtp
 
-LOGDIR=/srv/ddtp.debian.net/cronlog
+LOGDIR=/srv/ddtp.debian.org/cronlog
 LOGPREFIX=$LOGDIR/update.cron.$(date "+%Y%m%d-%H%M")
 
 [ ! -d "$LOGDIR" ] && mkdir "$LOGDIR"
@@ -25,8 +25,8 @@ date                                      >> $LOGPREFIX.log
 
 #cp -a /home/grisu/public_html/ddtp/* /var/www/ddtp/
 
-echo -n "Rotating (/srv/ddtp.debian.net/logrotate.config)" ... >> $LOGPREFIX.log
-/usr/sbin/logrotate --state /srv/ddtp.debian.net/lib/logrotate.state /srv/ddtp.debian.net/logrotate.config
+echo -n "Rotating (/srv/ddtp.debian.org/logrotate.config)" ... >> $LOGPREFIX.log
+/usr/sbin/logrotate --state /srv/ddtp.debian.org/lib/logrotate.state /srv/ddtp.debian.org/logrotate.config
 echo "OK"                                 >> $LOGPREFIX.log
 
 date                                      >> $LOGPREFIX.log

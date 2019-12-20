@@ -275,7 +275,7 @@ sub DDTSS_Load_Wordlist
 {
   my $lang = shift;
   my $fh;
-  open $fh, "/org/ddtp.debian.net/ddtss/words-$lang.txt" or return undef;
+  open $fh, "/srv/ddtp.debian.org/ddtss/words-$lang.txt" or return undef;
   
   my $wordlist = {};
   

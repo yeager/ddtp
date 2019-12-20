@@ -11,7 +11,7 @@ my $dbh = DBI->connect(@DSN,
 
 die $DBI::errstr unless $dbh;
 
-my $data = "/org/ddtp.debian.net/Packages/";
+my $data = "/srv/ddtp.debian.org/Packages/";
 
 load_packages();      # Read packages file
 exit;

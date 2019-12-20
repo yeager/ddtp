@@ -3,7 +3,7 @@
 use strict;
 
 # This is the installation directory
-use lib '/org/ddtp.debian.net/ddtss';
+use lib '/srv/ddtp.debian.org/ddtss';
 use DDTSS_Pg;
 use LWP::Simple;
 #use Text::Iconv;
