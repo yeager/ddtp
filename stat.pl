@@ -26,7 +26,7 @@ my $time="$mday/$mon/$year-$hour:$min";
 
 my $logdir="/srv/ddtp.debian.org/log/";
 
-my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
+my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,

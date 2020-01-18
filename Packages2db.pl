@@ -13,7 +13,7 @@ my $description_tag_id;
 use DBI;
 use Digest::MD5 qw(md5_hex);
 
-my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
+my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
