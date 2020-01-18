@@ -11,7 +11,8 @@ LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct langua
 #DISTS="lenny sid"
 #DISTS="squeeze sid"
 #DISTS="wheezy sid"
-DISTS="sid buster"
+DISTS="sid bullseye"
+
 date
 echo "Downloading package lists from http://ftp-master.debian.org/i18n/ ..."
 mkdir -p packagelist
