@@ -1,8 +1,10 @@
 #!/bin/bash -e
 
+. "${DDTP_CONFIG_FILE}"
+
 INPORT2DB="../Packages2db.pl"
 
-cd ~ddtp/Packages
+cd "${DDTP_BASE_DIR}/Packages"
 
 load_distribution ()
 {
@@ -41,15 +43,15 @@ load_distribution stretch $PARTS
 load_distribution buster $PARTS
 
 # Clear active before loading sid (which is what counts as active)
-psql ddtp -c "TRUNCATE active_tb"
-psql ddtp -c "TRUNCATE part_description_tb"
+psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE active_tb"
+psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE part_description_tb"
 
 load_distribution sid $PARTS
 
 # Regular vacuum to cut disk usage
-psql ddtp -c "VACUUM"
+psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
 
-cd ~ddtp
+cd "${DDTP_BASE_DIR}"
 pg_dump ddtp | gzip > pg_dump/pg_ddts.dump.gz
 cp -a pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz
 

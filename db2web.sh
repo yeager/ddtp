@@ -1,6 +1,8 @@
 #!/bin/bash -e
 
-cd ~ddtp
+. "${DDTP_CONFIG_FILE}"
+
+cd "${DDTP_BASE_DIR}"
 
 mkdir -p www/source
 
@@ -42,7 +44,7 @@ echo "set xdata time" >> lib/sid-stat.gnuplot
 #echo "set logscale y" >> lib/sid-stat.gnuplot
 echo "set format x \"%d.%m\\n%Y\"" >> lib/sid-stat.gnuplot
 
-LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
+LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 for lang in $LANGS
 do
   echo "<h3>$lang in sid</h3>" >> www/index.html.new

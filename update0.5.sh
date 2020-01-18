@@ -1,6 +1,8 @@
 #!/bin/bash
 
-cd ~ddtp
+. "${DDTP_CONFIG_FILE}"
+
+cd "${DDTP_BASE_DIR}"
 
 LOGDIR=/srv/ddtp.debian.net/cronlog
 LOGPREFIX=$LOGDIR/update.cron.$(date "+%Y%m%d-%H%M")

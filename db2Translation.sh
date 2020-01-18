@@ -1,9 +1,11 @@
 #!/bin/bash -e
 
-cd ~ddtp
+. "${DDTP_CONFIG_FILE}"
+
+cd "${DDTP_BASE_DIR}"
 
 # Fetch active langs from database
-LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
+LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
 for distribution in etch lenny sid
 do
@@ -30,6 +32,6 @@ done
 cd new_trans/dists/
 tar -zkcf ../Translations.tar.gz .
 
-cd ~ddtp
-rm -rf /var/www/ddtp/debian/
-mv new_trans /var/www/ddtp/debian
+cd "${DDTP_BASE_DIR}"
+rm -rf "${DDTP_WWW_DIR}/debian/"
+mv new_trans "${DDTP_WWW_DIR}/debian/"
