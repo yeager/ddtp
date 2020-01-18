@@ -19,9 +19,12 @@ date                                      >> $LOGPREFIX.log
 ./db2po.sh zh_CN sid                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 # Regenerate the stats files
-./ddts-stats sid                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats wheezy                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats squeeze                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+# Regenerate the stats files
+DISTS="${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_SUPPORTED}"
+for distribution in $DISTS
+do
+    ./ddts-stats $distribution            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+done
 
 #cp -a /home/grisu/public_html/ddtp/* /var/www/ddtp/
 

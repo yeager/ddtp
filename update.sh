@@ -17,10 +17,11 @@ date                                      >> $LOGPREFIX.log
 ./file2Translation.sh                     >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 # Regenerate the stats files
-./ddts-stats sid                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats jessie                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats stretch                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats buster                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+DISTS="${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_SUPPORTED}"
+for distribution in $DISTS
+do
+    ./ddts-stats $distribution            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+done
 
 ./popcon2db.pl                            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./fill_statistic.pl                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err

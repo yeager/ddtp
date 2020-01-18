@@ -36,18 +36,16 @@ load_distribution ()
 #load_distribution lliurex gaia
 
 PARTS="main contrib"
-#load_distribution squeeze $PARTS
-#load_distribution wheezy $PARTS
-load_distribution jessie $PARTS
-load_distribution stretch $PARTS
-load_distribution buster $PARTS
-load_distribution bullseye $PARTS
+DISTS="$DDTP_DISTS_SUPPORTED $DDTP_DISTS_TESTING"
+for DIST in $DISTS; do
+    load_distribution $DIST $PARTS
+done
 
 # Clear active before loading sid (which is what counts as active)
 psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE active_tb"
 psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE part_description_tb"
 
-load_distribution sid $PARTS
+load_distribution $DDTP_DISTS_UNSTABLE $PARTS
 
 # Regular vacuum to cut disk usage
 psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
