@@ -8,7 +8,7 @@ cd "${DDTP_BASE_DIR}"
 LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
 #DISTS="lenny squeeze wheezy sid"
-DISTS="wheezy jessie stretch sid"
+DISTS="jessie stretch buster sid"
 
 rm -rf Translation_udd
 

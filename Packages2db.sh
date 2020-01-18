@@ -41,6 +41,7 @@ PARTS="main contrib"
 load_distribution jessie $PARTS
 load_distribution stretch $PARTS
 load_distribution buster $PARTS
+load_distribution bullseye $PARTS
 
 # Clear active before loading sid (which is what counts as active)
 psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE active_tb"

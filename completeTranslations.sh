@@ -12,5 +12,4 @@ do
         DATE=`date`
 	echo -n "$DATE $lang: "
 	./completeTranslations.pl $lang 
-        M:
 done
