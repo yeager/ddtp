@@ -956,7 +956,7 @@ sub translate_display
     ($short, $long) = ($data =~ /^Description-[^:]+: (.*)\n((?: .*\n)+)/m);
     if( not defined $short )
     { 
-      print STDERR "Error retreiving template for $package($lang)\n";
+      print STDERR "Error retrieving template for $package($lang)\n";
       display_error("Internal error: Couldn't retreive translation template [\n$data\n]") 
     }
   }
@@ -1051,7 +1051,7 @@ sub forexternalreview_display
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package");
+    display_error("Encoding error retrieving data for package $package");
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
 
@@ -1514,7 +1514,7 @@ sub submit_externalreview
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package");
+    display_error("Encoding error retrieving data for package $package");
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
 
@@ -1774,7 +1774,7 @@ sub fetch_translation
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package");
+    display_error("Encoding error retrieving data for package $package");
   }
 
   $db = DDTSS_Open_Write();
