@@ -214,7 +214,7 @@ sub wordlist_display
   if( not defined $wordlist )
   {
     print $q->p("No wordlist defined for $lang\n"),$q->p("Contact me is you wish to have a wordlist setup for your language"),
-          $q->p("To do this create a file with two column, separated by a tab. The first column should contain the english word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
+          $q->p("To do this create a file with two column, separated by a tab. The first column should contain the English word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
     exit;
   }
   print $q->start_table( {-class => 'wordlist'} ),
@@ -235,7 +235,7 @@ sub delmessage_display
 
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
@@ -260,13 +260,13 @@ sub delteammessage_display
 
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
   if( not $is_admin )
   {
-    display_error("You must be a admin for this action!");
+    display_error("You must be an admin for this action!");
     exit;
   }
 
@@ -290,13 +290,13 @@ sub delprojectmessage_display
   
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
   if( not $is_admin )
   {
-    display_error("You must be a admin for this action!");
+    display_error("You must be an admin for this action!");
     exit;
   }
 
@@ -1087,7 +1087,7 @@ sub forexternalreview_display
        $short, $long, $diffshort, $difflong );
 }
 
-# Display the screen for the rosettaimort
+# Display the screen for the rosettaimport
 sub rosettaimport
 {
   $q->charset("UTF-8");
@@ -1376,7 +1376,7 @@ sub display_translate_screen
           $q->textarea(-name => "comment", -default => $comment, -columns => 75, -rows => 4)
         ),
         $trailer,
-        # Magic that causes browser to tel us the encoding
+        # Magic that causes browser to tell us the encoding
         # From: http://ppewww.ph.gla.ac.uk/~flavell/charset/form-i18n.html
         $q->hidden(-name => '_charset_', value => ''),
         $q->end_form(),
@@ -1986,13 +1986,13 @@ sub display_userlist
 
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
   if( not $is_admin )
   {
-    display_error("You must be a admin for this action!");
+    display_error("You must be an admin for this action!");
     exit;
   }
 
