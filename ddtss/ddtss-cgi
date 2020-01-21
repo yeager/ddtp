@@ -214,7 +214,7 @@ sub wordlist_display
   if( not defined $wordlist )
   {
     print $q->p("No wordlist defined for $lang\n"),$q->p("Contact me is you wish to have a wordlist setup for your language"),
-          $q->p("To do this create a file with two column, seperated by a tab. The first column should contain the english word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
+          $q->p("To do this create a file with two column, separated by a tab. The first column should contain the english word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
     exit;
   }
   print $q->start_table( {-class => 'wordlist'} ),
@@ -632,7 +632,7 @@ sub display_langlist
                        $q->td( { -align => 'right' }, [ @{$stats->{$_}}{'untranslated','forreview','done'} ] ) ) } @langs),
         $q->TR( $q->th( { -colspan => 3 }, "Total" ), $q->th( { -align => 'right' }, $total ) ),
         $q->end_table(),
-        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be actived. If you would like to use the DDTSS to translate for these languages, contact me at the above address to enable the language. They are ofcourse still available via the email system (the DDTS)."),
+        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be activated. If you would like to use the DDTSS to translate for these languages, contact me at the above address to enable the language. They are ofcourse still available via the email system (the DDTS)."),
         $q->ul( map { $q->li( $_ ) } @disabled_langs ),
         $q->end_html();
 }
@@ -957,7 +957,7 @@ sub translate_display
     if( not defined $short )
     { 
       print STDERR "Error retrieving template for $package($lang)\n";
-      display_error("Internal error: Couldn't retreive translation template [\n$data\n]") 
+      display_error("Internal error: Couldn't retrieve translation template [\n$data\n]") 
     }
   }
   
@@ -1024,7 +1024,7 @@ sub forexternalreview_display
     $data = get_untrans( $lang, "", $package, "1" );
   };
   
-  # Any error/warning procuded, display it
+  # Any error/warning produced, display it
   if( $@ )
   {
     display_error($@);
@@ -1296,7 +1296,7 @@ sub forreview_display
     if( $db->get("$lang/packages/$package/reviewers", $reviewers) == 0 )
     {
       if( scalar( grep { $_ eq $user } split /,/, $reviewers ) )
-      { $trailer .= $q->br.$q->b("Note: You have already reviewed this decription") }
+      { $trailer .= $q->br.$q->b("Note: You have already reviewed this description") }
     }
   } 
 
@@ -1487,7 +1487,7 @@ sub submit_externalreview
     $data = get_untrans( $lang, "", $package, "1" );
   };
   
-  # Any error/warning procuded, display it
+  # Any error/warning produced, display it
   if( $@ )
   {
     return ($@);
@@ -1745,7 +1745,7 @@ sub fetch_translation
     $data = get_untrans( $lang, $email, $package, $force );
   };
   
-  # Any error/warning procuded, display it
+  # Any error/warning produced, display it
   if( $@ )
   {
     display_error($@);
@@ -1914,13 +1914,13 @@ sub display_createlogin
                                      Data => "To confirm you account ($alias) on the DDTSS, please follow this link\n".
                                              "http://$http_host$self/verifylogin?a=$alias&k=$key\n\n".
                                              "If you did not create an account, please ignore this email.\n".
-                                             "DDTSS (Debian Distributed Translation Server Satelite)\n" );
+                                             "DDTSS (Debian Distributed Translation Server Satellite)\n" );
 
     $email->send();
 
     DDTSS_Close($db);
 
-    goto_main_display("Logon creation succesful, email sent.");
+    goto_main_display("Logon creation successful, email sent.");
     return;
   }
         

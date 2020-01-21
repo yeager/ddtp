@@ -193,7 +193,7 @@ sub report_translations
         next;
       }
      
-      # Check if relevent to us
+      # Check if relevant to us
 #      next if not defined $descrlist{$package}{$md5};
       
       # Eventually this will assign the desc_id to each package
@@ -247,7 +247,7 @@ sub report_translations
     }
     $total_counts{popconN} = $POPCON_COUNT;
     
-    # PopconRank scores, we go throug the entire list of packages and if it's translated, add the vote count
+    # PopconRank scores, we go through the entire list of packages and if it's translated, add the vote count
     for my $package (keys %popconrank)
     {
       # We don't worry about warnings here, too many packages to worry about
@@ -303,7 +303,7 @@ sub report_translations
   }
 }
 
-# Called after load_package, to retrive update info from website
+# Called after load_package, to retrieve update info from website
 sub parse_ddtp_index
 {
   $important_packages{'kuvert'} = 1;
