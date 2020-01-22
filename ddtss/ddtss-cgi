@@ -957,7 +957,7 @@ sub translate_display
     if( not defined $short )
     { 
       print STDERR "Error retrieving template for $package($lang)\n";
-      display_error("Internal error: Couldn't retreive translation template [\n$data\n]") 
+      display_error("Internal error: Couldn't retrieve translation template [\n$data\n]") 
     }
   }
   
