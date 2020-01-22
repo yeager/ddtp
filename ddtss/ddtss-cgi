@@ -1044,7 +1044,7 @@ sub forexternalreview_display
   
   eval {
     my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode_utf8($data, Encode::FB_CROAK);
+    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
     $data = $temp;
   };
   if($@)
@@ -1462,8 +1462,8 @@ sub submit_externalreview
   eval {
     my $tempshort = $short;
     my $templong = $long;
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode_utf8($short, Encode::FB_CROAK);
-    my $longx = Encode::is_utf8($long) ? $long: Encode::decode_utf8($long, Encode::FB_CROAK);
+    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
+    my $longx = Encode::is_utf8($long) ? $long: Encode::decode("UTF-8", $long, Encode::FB_CROAK);
     $short = $tempshort;
     $long = $templong;
     
@@ -1507,7 +1507,7 @@ sub submit_externalreview
   
   eval {
     my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode_utf8($data, Encode::FB_CROAK);
+    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
     $data = $temp;
   };
   if($@)
@@ -1580,8 +1580,8 @@ sub submit_translation
   eval {
     my $tempshort = $short;
     my $templong = $long;
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode_utf8($short, Encode::FB_CROAK);
-    my $longx = Encode::is_utf8($long) ? $long : Encode::decode_utf8($long, Encode::FB_CROAK);
+    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
+    my $longx = Encode::is_utf8($long) ? $long : Encode::decode("UTF-8", $long, Encode::FB_CROAK);
     $short = $tempshort;
     $long = $templong;
     
@@ -1767,7 +1767,7 @@ sub fetch_translation
   
   eval {
     my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data: Encode::decode_utf8($data, Encode::FB_CROAK);
+    my $str = Encode::is_utf8($data) ? $data: Encode::decode("UTF-8", $data, Encode::FB_CROAK);
     $data = $temp;
   };
   if($@)
