@@ -146,7 +146,7 @@ sub search($&;$)
     my $self = shift;
     my $prefix = shift;
     my $callback = shift;
-    my $regex = shift;   # Regex is optional, for performence on the db side really
+    my $regex = shift;   # Regex is optional, for performance on the db side really
 
     my $sth;
     my $dbh = $self->{dbh};

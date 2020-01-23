@@ -466,7 +466,7 @@ sub parse_header_format
   }
 }
 
-# Loads the english translation file, indexed by md5
+# Loads the English translation file, indexed by md5
 sub load_english_translations
 {
         my $filename = shift;

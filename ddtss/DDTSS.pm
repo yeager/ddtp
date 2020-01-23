@@ -517,7 +517,7 @@ sub DDTSS_Reparent_Owners
     {
       my($key,$value) = @_;
       return unless $key =~ m,^\w+/packages/[\w.+-]+/(owner|reviewers)$,;
-# Disable reparenting locks, because the algorithm doesn't preverse order
+# Disable reparenting locks, because the algorithm doesn't preserve order
 #                  or $key =~ m,^lock/\w+/packages/[\w.+-]+$,);
       return unless $value =~ /$oldid/;
       

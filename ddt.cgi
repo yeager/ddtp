@@ -108,7 +108,7 @@ sub get_versions ($) {
 	return (@versions);
 }
 
-# Sanitize all paramaters to this script, anything we don't recognise is thrown out.
+# Sanitize all parameters to this script, anything we don't recognise is thrown out.
 sub sanitize_params
 {
   my %params = @_;

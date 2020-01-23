@@ -702,8 +702,8 @@ sub add_description_to_db
 #			}
 #		}
 #	} else {
-#		status "ERROR: can't find the orignal description in the db!",
-#			      "Never change orignal description!";
+#		status "ERROR: can't find the original description in the db!",
+#			      "Never change original description!";
 #	}
 }
 
@@ -834,7 +834,7 @@ sub scan_attachment ($$) {
 					"line beginning with space, full stop and another character",
 					"This is not allowed! Please, change your description",
 					"and resend it to the server!",
-					"If the error is in the orignal description,",
+					"If the error is in the original description,",
 					"please write a bug report!)",
 					"The line is: $_";
 		}
@@ -957,7 +957,7 @@ sub scan_attachment ($$) {
 
 # mailparser
 #
-# parse incomming mail
+# parse incoming mail
 #
 sub mailparser () {
 	chdir $basedir;
@@ -1120,7 +1120,7 @@ sub mailparser () {
 #		}
 		if ($file =~ m/\Wwinmail\.dat$/) { 
 			status	"ERROR: winmail.dat",
-					"tnef attachement not allowed, use normal MIME attachement!",
+					"tnef attachment not allowed, use normal MIME attachment!",
 					"file NOT parsed";
 			next;
 		};
