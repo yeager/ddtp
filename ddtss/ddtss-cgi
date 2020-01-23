@@ -957,7 +957,7 @@ sub translate_display
     if( not defined $short )
     { 
       print STDERR "Error retrieving template for $package($lang)\n";
-      display_error("Internal error: Couldn't retreive translation template [\n$data\n]") 
+      display_error("Internal error: Couldn't retrieve translation template [\n$data\n]") 
     }
   }
   
@@ -1044,7 +1044,7 @@ sub forexternalreview_display
   
   eval {
     my $temp = $data;
-    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
+    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
     $data = $temp;
   };
   if($@)
@@ -1462,8 +1462,8 @@ sub submit_externalreview
   eval {
     my $tempshort = $short;
     my $templong = $long;
-    my $shortx = Encode::decode_utf8($short, Encode::FB_CROAK);
-    my $longx = Encode::decode_utf8($long, Encode::FB_CROAK);
+    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
+    my $longx = Encode::is_utf8($long) ? $long: Encode::decode("UTF-8", $long, Encode::FB_CROAK);
     $short = $tempshort;
     $long = $templong;
     
@@ -1507,14 +1507,14 @@ sub submit_externalreview
   
   eval {
     my $temp = $data;
-    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
+    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
     $data = $temp;
   };
   if($@)
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retrieving data for package $package");
+    display_error("Encoding error retreiving data for package $package");
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
 
@@ -1580,8 +1580,8 @@ sub submit_translation
   eval {
     my $tempshort = $short;
     my $templong = $long;
-    my $shortx = Encode::decode_utf8($short, Encode::FB_CROAK);
-    my $longx = Encode::decode_utf8($long, Encode::FB_CROAK);
+    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
+    my $longx = Encode::is_utf8($long) ? $long : Encode::decode("UTF-8", $long, Encode::FB_CROAK);
     $short = $tempshort;
     $long = $templong;
     
@@ -1767,7 +1767,7 @@ sub fetch_translation
   
   eval {
     my $temp = $data;
-    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
+    my $str = Encode::is_utf8($data) ? $data: Encode::decode("UTF-8", $data, Encode::FB_CROAK);
     $data = $temp;
   };
   if($@)

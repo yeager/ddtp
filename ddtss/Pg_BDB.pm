@@ -4,6 +4,7 @@ package Pg_BDB;
 
 use DBI;
 use DBD::Pg qw(:pg_types);
+use Encode;
 #DBI->trace(1);
 my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
@@ -98,6 +99,7 @@ sub put($$)
     my $key = shift;
     my $value = shift;
     
+    $value = utf8::is_utf8($value) ? Encode::encode("UTF-8", $value) : $value;
     my $dbh = $self->{dbh};
     
     if( $self->{mode} eq "r" )
