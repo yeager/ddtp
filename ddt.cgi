@@ -7,6 +7,7 @@ use DBI;
 use CGI qw/:standard escape escapeHTML charset/;
 use Digest::MD5 qw(md5_hex);
 use Text::Diff;
+binmode STDOUT, ":encoding(utf8)";
 
 my $cgi = new CGI;
 $cgi->charset("UTF-8");
