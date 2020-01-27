@@ -1638,9 +1638,10 @@ sub submit_translation
 
 sub display_error
 {
+  my $error_message = shift;
   print $q->header('text/html'),
         $q->start_html( -title => "DDTSS", @html_headers ),
-        $q->h1(shift);
+        $q->h1($error_message);
   if( not $logged_in )
   {
        print $q->p($q->b("Please login... Only with a login, you can use all features! Go to " . 
