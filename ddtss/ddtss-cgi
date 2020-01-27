@@ -594,7 +594,7 @@ sub display_langlist
   my ($langs,$disabled_langs);
   $db->get("langs", $langs);
   $db->get("langs/disabled", $disabled_langs);
-  my $stats = DDTSS_GetStats($db);
+  my $stats = DDTSS_GetStats_Langs($db, $langs);
   
   DDTSS_Close($db);
   
