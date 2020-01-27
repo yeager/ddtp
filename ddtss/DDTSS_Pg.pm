@@ -474,6 +474,18 @@ sub DDTSS_CreateDiff
   return \@res3;
 }
 
+sub DDTSS_GetStats_Langs
+{
+  my $db = shift;
+  my $langs = shift;
+  my %score;
+  my @langs = split /,/,$langs;
+  for my $lang (@langs) {
+    $score{$lang} = $db->get_stats($lang);
+  }
+  return \%score;
+}
+
 sub DDTSS_GetStats
 {
   my $db = shift;

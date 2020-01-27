@@ -169,4 +169,44 @@ sub search($&;$)
     }
     return;
 }
-1;
+
+# Get statistics for a language
+sub get_stats($$)
+{
+    my $self = shift;
+    my $lang = shift;
+    my $dbh = $self->{dbh};
+
+    my $pending = 0;
+    my $review = 0;
+    my $sent = 0;
+
+    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? ", {});
+    $sth->execute($lang."/done/%") or die $dbh->errstr;
+    if ($sth->rows)
+    {
+        $sent= $sth->fetchrow_array;
+    }
+
+
+    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND value LIKE 'untranslated%'", {});
+    $sth->execute($lang."/packages/%") or die $dbh->errstr;
+    if ($sth->rows)
+    {
+        $pending = $sth->fetchrow_array;
+    }
+
+    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND key NOT LIKE ? AND value NOT LIKE'untranslated%'", {});
+    $sth->execute($lang."/packages/%", $lang."/packages/%/%") or die $dbh->errstr;
+    if ($sth->rows)
+    {
+        $review= $sth->fetchrow_array;
+    }
+
+    my %res;
+    $res{untranslated} = $pending;
+    $res{done} = $sent;
+    $res{forreview} = $review;
+    return \%res;
+}
+-1;
