@@ -7,8 +7,7 @@ cd "${DDTP_BASE_DIR}"
 # Fetch active langs from database
 LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
-#DISTS="lenny squeeze wheezy sid"
-DISTS="jessie stretch buster sid"
+DISTS="${DDTP_DISTS_SUPPORTED} ${DDTP_DISTS_UNSTABLE}"
 
 rm -rf Translation_udd
 

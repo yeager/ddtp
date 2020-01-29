@@ -9,7 +9,7 @@ cd "${DDTP_BASE_DIR}"
 
 DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc armhf arm64 ppc64el s390x"
 PART="main contrib"
-DISTRIBUTION="jessie stretch buster sid bullseye"
+DISTRIBUTION="${DDTP_DISTS_SUPPORTED} ${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_TESTING}"
 
 for distribution  in $DISTRIBUTION
 do

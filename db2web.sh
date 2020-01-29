@@ -23,7 +23,20 @@ done
 
 echo "<hr>" >> www/index.html.new
 echo "<a href=\"/ddtss/index.cgi/\">to the ddtss (a web interface for the ddtp)<a/><br>" >> www/index.html.new
-echo "Daily description translation stats for <a href='stats/stats-jessie.html'>Jessie</a>, <a href='stats/stats-stretch.html'>Stretch</a>, <a href='stats/stats-buster.html'>Buster</a> and <a href='stats/stats-sid.html'>Sid</a>" >> www/index.html.new
+echo "Daily description translation stats for " >> www/index.html.new
+
+COMMA=
+DISTS="${DDTP_DISTS_SUPPORTED}"
+for distribution in $DISTS
+do
+    if [ $COMMA ]; then
+	echo ", " >> www/index.html.new
+    fi
+    echo "<a href='stats/stats-${distribution}.html'>${distribution^}</a>" >> www/index.html.new
+    COMMA=1
+done
+echo "and <a href='stats/stats-${DDTP_DISTS_UNSTABLE}.html'>${DDTP_DISTS_UNSTABLE^}</a>" >> www/index.html.new
+
 echo "<hr>" >> www/index.html.new
 echo "<a href=\"http://www.debian.org/international/l10n/ddtp\">Documentation about DDTP and DDTSS<a/>" >> www/index.html.new
 echo "<hr>" >> www/index.html.new
