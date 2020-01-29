@@ -412,8 +412,8 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			print "# Description-id: $description_id2 http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id2\n";	
-			print "# patch http://ddtp2.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
+			print "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
+			print "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
 	
 			if ($active) {
 				print "# This Description is active\n";
@@ -492,8 +492,8 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			print "# Description-id: $description_id2 http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id2\n";	
-			print "# patch http://ddtp2.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
+			print "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
+			print "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
 	
 			if ($active) {
 				print "# This Description is active\n";
@@ -867,7 +867,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	my $language=param('allpartiallytranslatedpackages');
 
 	print "Content-type: text/html; charset=UTF-8\n";
-	print "Location: https://ddtp2.debian.net/ddt.cgi?allpreviouslytranslatedpackages=$language\n";
+	print "Location: https://ddtp.debian.org/ddt.cgi?allpreviouslytranslatedpackages=$language\n";
 	print "\n";
 
 } else {

@@ -256,7 +256,7 @@ sub add_description_to_db
 			$dbh->rollback; # undo the incomplete changes
 		} else {
 			status	"add the translation in the db";
-			status	"see http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
+			status	"see https://ddtp.debian.org/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
 			status	"";
 			own_a_description($description_id,$lang_postfix,$from_address);
 		}
@@ -459,8 +459,8 @@ sub get_untrans_file_from_db
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			$body .= "# Description-id: $description_id2 http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id2\n";	
-			$body .= "# patch http://ddtp2.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
+			$body .= "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
+			$body .= "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
 	
 			if ($active) {
 				$body .= "# This Description is active\n";
