@@ -3,6 +3,7 @@
 use diagnostics;
 use strict;
 use Encode qw(decode);
+binmode STDOUT, ":utf8";
 
 # If --with-version is provided as first argument, add a Version field in
 # the Translation file.
@@ -56,7 +57,7 @@ sub get_packageinfos {
 
 sub check_utf8 {
 	my $str = shift;
-	return eval { decode('UTF-8', $str, Encode::FB_CROAK); 1 };
+	return Encode::is_utf8($str) ? 1 : eval { decode('UTF-8', $str, Encode::FB_CROAK); 1 };
 }
 
 sub make_translation_file {
@@ -80,12 +81,13 @@ sub make_translation_file {
 			#print "  -> $description_id\n";
 			unless ($seen_package_and_description_ids{"$package $description_id"}) {
 				$translation=get_translation($description_id,$lang);
+				($description_md5)= $translation ? get_packageinfos($description_id) : ("");
 				if (!check_utf8($translation)) {
 					print STDERR "Translation $lang:$package:$description_id:$description_md5 is not valid UTF-8, skipped\n";
 					next;
 				}
 				if ($translation) {
-					($description_md5)=get_packageinfos($description_id);
+					$translation = Encode::is_utf8($translation) ? $translation : Encode::decode('UTF-8', $translation, Encode::FB_CROAK);
 					print "Package: $package\n";
 					print "Version: $version\n" if $WITH_VERSION;
 					print "Description-md5: $description_md5\n";
