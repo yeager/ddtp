@@ -4,7 +4,7 @@ use POSIX qw(strftime);
 use Pg_BDB;
 use Data::Dumper;
 use Text::Iconv;
-use Algorithm::Diff::XS qw(compact_diff);
+use Algorithm::Diff qw(compact_diff);
 
 use ddts_lib;
 
