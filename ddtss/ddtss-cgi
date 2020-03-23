@@ -1518,7 +1518,8 @@ sub submit_externalreview
   ($engshort, $englong) = ($data =~ /^Description: (.*)\n((?: .*\n)+)/m);
   (my $packagename) = ($data =~ /# Package[^:]*: ([\w.+-]+)/m);
   (my $version) = ($data =~ /# Version[^:]*: (.+)/m);
-  my $md5sum=md5_hex("$engshort\n$englong");
+  my $engfull = "$engshort\n$englong";
+  my $md5sum=md5_hex(Encode::is_utf8($engfull) ? Encode::encode("UTF-8", $engfull, Encode::FB_CROAK) : $engfull);
  
   my $str1 = $oldshort . "\n" . $oldlong;
   my $str2 = $short . "\n" . $long;
