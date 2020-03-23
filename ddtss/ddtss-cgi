@@ -12,6 +12,7 @@ use CGI qw/escapeHTML/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
 
+binmode(STDOUT, ":utf8");
 $ENV{TZ} = "Europe/Amsterdam";
 my $stylesheet = "/ddtss/ddtss.css";
 my $JSCRIPT=<<END;
@@ -948,8 +949,6 @@ sub translate_display
   # If we don't have untranslated data, fetch it from the raw version
   if( not defined $short )
   {
-    $data = DDTSS_Recode($data);
-    
     ($short, $long) = ($data =~ /^Description-[^:]+: (.*)\n((?: .*\n)+)/m);
     if( not defined $short )
     { 
@@ -1383,7 +1382,7 @@ sub display_translate_screen
           : ''),
         $q->hr,
         $q->h3("Raw form:"),
-        $q->pre($q->escapeHTML( DDTSS_Recode $data)),
+        $q->pre($q->escapeHTML($data)),
         $q->end_html;
 }
 
@@ -1434,7 +1433,7 @@ sub translated_display
         $q->pre($q->escapeHTML($log)),
         $q->a({-href => $self}, 'Back'),
         $q->h1("Data sent to server"),
-        $q->pre($q->escapeHTML(DDTSS_Recode $data)),
+        $q->pre($q->escapeHTML($data)),
         $q->start_form( {-method => 'post'} ),
         $q->submit( { -name =>'requeue', -label => 'Requeue translation' } ),
         $q->end_form(),

@@ -87,6 +87,9 @@ sub get($$)
     {
         $res = 1;
     }
+
+    Encode::_utf8_off($value);
+    $value = Encode::decode("UTF-8", $value);
     $_[0] = $value;
 #    print STDERR "get($key) => [".(defined($value)?$value:'(undef)')."]\n";
     
@@ -98,8 +101,11 @@ sub put($$)
     my $self = shift;
     my $key = shift;
     my $value = shift;
-    
-    $value = utf8::is_utf8($value) ? Encode::encode("UTF-8", $value) : $value;
+
+    if (Encode::is_utf8($value)) {
+        warn "put($key) non-utf8 value: $value|";
+    }
+    Encode::_utf8_off($value);
     my $dbh = $self->{dbh};
     
     if( $self->{mode} eq "r" )
