@@ -1039,9 +1039,7 @@ sub forexternalreview_display
   { display_error( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK | Encode::LEAVE_SRC);
   };
   if($@)
   {
@@ -1456,12 +1454,8 @@ sub submit_externalreview
   $long =~ s/^/ /mg; # Insert leading space
 
   eval {
-    my $tempshort = $short;
-    my $templong = $long;
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
-    my $longx = Encode::is_utf8($long) ? $long: Encode::decode("UTF-8", $long, Encode::FB_CROAK);
-    $short = $tempshort;
-    $long = $templong;
+    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $longx = Encode::is_utf8($long) ? $long: Encode::decode("UTF-8", $long, Encode::FB_CROAK | Encode::LEAVE_SRC);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1502,9 +1496,7 @@ sub submit_externalreview
   { return( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK | Encode::LEAVE_SRC);
   };
   if($@)
   {
@@ -1519,7 +1511,7 @@ sub submit_externalreview
   (my $packagename) = ($data =~ /# Package[^:]*: ([\w.+-]+)/m);
   (my $version) = ($data =~ /# Version[^:]*: (.+)/m);
   my $engfull = "$engshort\n$englong";
-  my $md5sum=md5_hex(Encode::is_utf8($engfull) ? Encode::encode("UTF-8", $engfull, Encode::FB_CROAK) : $engfull);
+  my $md5sum=md5_hex(Encode::is_utf8($engfull) ? Encode::encode("UTF-8", $engfull, Encode::FB_CROAK | Encode::LEAVE_SRC) : $engfull);
  
   my $str1 = $oldshort . "\n" . $oldlong;
   my $str2 = $short . "\n" . $long;
@@ -1575,12 +1567,8 @@ sub submit_translation
   }
   
   eval {
-    my $tempshort = $short;
-    my $templong = $long;
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
-    my $longx = Encode::is_utf8($long) ? $long : Encode::decode("UTF-8", $long, Encode::FB_CROAK);
-    $short = $tempshort;
-    $long = $templong;
+    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $longx = Encode::is_utf8($long) ? $long : Encode::decode("UTF-8", $long, Encode::FB_CROAK | Encode::LEAVE_SRC);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1764,9 +1752,7 @@ sub fetch_translation
   $package = $fetch_package;
   
   eval {
-    my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data: Encode::decode("UTF-8", $data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = Encode::is_utf8($data) ? $data: Encode::decode("UTF-8", $data, Encode::FB_CROAK | Encode::LEAVE_SRC);
   };
   if($@)
   {
