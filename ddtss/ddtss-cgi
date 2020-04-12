@@ -4,7 +4,9 @@ use strict;
 
 # This is the installation directory
 use lib '/srv/ddtp.debian.org/ddtss';
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use DDTSS_Pg;
+use ddts_common;
 use LWP::Simple;
 #use Text::Iconv;
 use MIME::Entity;
@@ -1039,7 +1041,7 @@ sub forexternalreview_display
   { display_error( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1454,8 +1456,8 @@ sub submit_externalreview
   $long =~ s/^/ /mg; # Insert leading space
 
   eval {
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK | Encode::LEAVE_SRC);
-    my $longx = Encode::is_utf8($long) ? $long: Encode::decode("UTF-8", $long, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $shortx = get_utf8($short);
+    my $longx = get_utf8($long);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1496,7 +1498,7 @@ sub submit_externalreview
   { return( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1511,7 +1513,7 @@ sub submit_externalreview
   (my $packagename) = ($data =~ /# Package[^:]*: ([\w.+-]+)/m);
   (my $version) = ($data =~ /# Version[^:]*: (.+)/m);
   my $engfull = "$engshort\n$englong";
-  my $md5sum=md5_hex(Encode::is_utf8($engfull) ? Encode::encode("UTF-8", $engfull, Encode::FB_CROAK | Encode::LEAVE_SRC) : $engfull);
+  my $md5sum=get_md5_hex($engfull);
  
   my $str1 = $oldshort . "\n" . $oldlong;
   my $str2 = $short . "\n" . $long;
@@ -1567,8 +1569,8 @@ sub submit_translation
   }
   
   eval {
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK | Encode::LEAVE_SRC);
-    my $longx = Encode::is_utf8($long) ? $long : Encode::decode("UTF-8", $long, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $shortx = get_utf8($short);
+    my $longx = get_utf8($long);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1752,7 +1754,7 @@ sub fetch_translation
   $package = $fetch_package;
   
   eval {
-    my $str = Encode::is_utf8($data) ? $data: Encode::decode("UTF-8", $data, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1874,7 +1876,7 @@ sub display_createlogin
     my $key = generate_random_string(16);
     $db->put( "users/$email", $alias );
     $db->put( "aliases/$alias", $email );
-    $db->put( "aliases/$alias/md5password", md5_hex($key.$password) );
+    $db->put( "aliases/$alias/md5password", get_md5_hex($key.$password) );
     #$db->put( "aliases/$alias/password", $password );
     $db->put( "aliases/$alias/timestamp", time() );
     $db->put( "aliases/$alias/lastlanguage", $lang );
@@ -2097,7 +2099,7 @@ sub display_login
     { display_error( "Invalid username/password" ) }
 
     # Use key as salt for md5 hash    
-    if( md5_hex($key.$password) ne $md5pwd )
+    if( get_md5_hex($key.$password) ne $md5pwd )
     { display_error( "Invalid username/password" ) }
     
     my $active;

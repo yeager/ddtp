@@ -134,7 +134,7 @@ sub get_one_untran_files_from_db
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=md5_hex($_);
+		my $part_md5=get_md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$lang_postfix);
 
@@ -241,7 +241,7 @@ sub get_one_untran_files_from_db
 #		print SAVE $_;
 #		if (/^Description.*: /) { # new item
 #			($headline) =($_ =~ /^Description.*: (.*)/);
-#			$md5sum=md5_hex($headline);
+#			$md5sum=get_md5_hex($headline);
 #			push @md5sums, $md5sum;
 #			push @parts,   $headline;
 #			$description="";
@@ -256,7 +256,7 @@ sub get_one_untran_files_from_db
 #			#	del_value_from_db("$db_base/desc_table.db","$key");
 #			#	return;
 #			#}else {
-#				$md5sum=md5_hex($description);
+#				$md5sum=get_md5_hex($description);
 #				push @md5sums, $md5sum;
 #				push @parts,   $description;
 #				$description="";
@@ -278,7 +278,7 @@ sub get_one_untran_files_from_db
 #		# status "  sorry error in the db: description is empty.!";
 #		#        "    please get more descriptions to get real descriptions.!";
 #	}else {
-#		$md5sum=md5_hex($description);
+#		$md5sum=get_md5_hex($description);
 #		push @md5sums, $md5sum;
 #		push @parts,   $description;
 #		$description="";
@@ -511,8 +511,8 @@ sub add_description_to_db
 #	      "description_trans=$description_trans";
 	      "lang_postfix=$lang_postfix";
 
-	$md5sum_description=md5_hex($description);
-	$md5sum_description_trans=md5_hex($description_trans);
+	$md5sum_description=get_md5_hex($description);
+	$md5sum_description_trans=get_md5_hex($description_trans);
 
 	debug "md5sum_description=$md5sum_description";
 
@@ -625,7 +625,7 @@ sub add_description_to_db
 
 		my @e_parts_md5;
 		foreach (@e_parts) {
-			push @e_parts_md5,md5_hex($_);					
+			push @e_parts_md5,get_md5_hex($_);
 		}
 
 		if ($#e_parts_md5 = $#t_parts) {

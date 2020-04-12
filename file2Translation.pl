@@ -1,7 +1,8 @@
 #!/usr/bin/perl
-
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use diagnostics;
 use strict;
+use ddts_common;
 use Encode qw(decode);
 binmode STDOUT, ":utf8";
 
@@ -87,7 +88,7 @@ sub make_translation_file {
 					next;
 				}
 				if ($translation) {
-					$translation = Encode::is_utf8($translation) ? $translation : Encode::decode('UTF-8', $translation, Encode::FB_CROAK | Encode::LEAVE_SRC);
+					$translation = get_utf8($translation);
 					print "Package: $package\n";
 					print "Version: $version\n" if $WITH_VERSION;
 					print "Description-md5: $description_md5\n";

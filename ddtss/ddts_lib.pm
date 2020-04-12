@@ -158,8 +158,8 @@ sub add_description_to_db
 	      "description_trans=$description_trans",
 	      "lang_postfix=$lang_postfix";
 
-	$md5sum_description=md5_hex(Encode::is_utf8($description) ? Encode::encode("UTF-8", $description, Encode::FB_CROAK | Encode::LEAVE_SRC) : $description);
-	$md5sum_description_trans=md5_hex(Encode::is_utf8($description_trans) ? Encode::encode("UTF-8", $description_trans, Encode::FB_CROAK | Encode::LEAVE_SRC) : $description_trans);
+	$md5sum_description=get_md5_hex($description);
+	$md5sum_description_trans=get_md5_hex($description_trans);
 
 	debug "md5sum_description=$md5sum_description";
 
@@ -272,7 +272,7 @@ sub add_description_to_db
 
 		my @e_parts_md5;
 		foreach (@e_parts) {
-			push @e_parts_md5,md5_hex(Encode::is_utf8($_) ? Encode::encode("UTF-8", $_, Encode::FB_CROAK | Encode::LEAVE_SRC) : $_);
+			push @e_parts_md5,get_md5_hex($_);
 		}
 
 		if ($#e_parts_md5 = $#t_parts) {
@@ -423,7 +423,7 @@ sub get_untrans_file_from_db
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=md5_hex(Encode::is_utf8($_) ? Encode::encode("UTF-8", $_, Encode::FB_CROAK | Encode::LEAVE_SRC) : $_);
+		my $part_md5=get_md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$lang_postfix);
 
@@ -660,14 +660,14 @@ sub get_commonpackages_by_text
 		return $description_id;
 	}
 
-	my $md5sum_description=md5_hex(Encode::is_utf8($description) ? Encode::encode("UTF-8", $description, Encode::FB_CROAK | Encode::LEAVE_SRC) : $description);
+	my $md5sum_description=get_md5_hex($description);
 	my $description_id=get_description_id($md5sum_description);
 
 	my @parts = desc_to_parts($description);
 	my $count=0;
 	foreach (@parts) {
 		my $sth = $dbh->prepare("SELECT description_id FROM part_description_tb WHERE part_md5=?");
-		$sth->execute(md5_hex(Encode::is_utf8($_) ? Encode::encode("UTF-8", $_, Encode::FB_CROAK | Encode::LEAVE_SRC) : $_));
+		$sth->execute(get_md5_hex($_));
 
 		my $desc_id;
 		my $count_common=0;

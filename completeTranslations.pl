@@ -2,6 +2,8 @@
 
 use diagnostics;
 use strict;
+use lib '/srv/ddtp.debian.org/ddts/bin/';
+use ddts_common;
 use Encode;
 
 my $count=0;
@@ -76,7 +78,7 @@ sub get_descrition_ids {
 
 		#print "parts-md5sum: \n";
 		foreach (@parts) {
-			my $part_md5=md5_hex( Encode::is_utf8($_) ? Encode::encode("UTF-8", $_, Encode::FB_CROAK | Encode::LEAVE_SRC) : $_);
+			my $part_md5=get_md5_hex($_);
 			#print $part_md5 . " ";
 			my $sth2 = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 			$sth2->execute($part_md5,$lang);
