@@ -103,7 +103,8 @@ sub put($$)
     my $value = shift;
 
     if (Encode::is_utf8($value)) {
-        warn "put($key) non-utf8 value: $value|";
+        warn "put($key) non-utf8 value|";
+	#warn "put($key) non-utf8 value: $value|";
     }
     Encode::_utf8_off($value);
     my $dbh = $self->{dbh};
