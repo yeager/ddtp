@@ -4,7 +4,9 @@ use strict;
 
 # This is the installation directory
 use lib '/srv/ddtp.debian.org/ddtss';
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use DDTSS_Pg;
+use ddts_common;
 use LWP::Simple;
 #use Text::Iconv;
 use MIME::Entity;
@@ -12,6 +14,7 @@ use CGI qw/escapeHTML/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
 
+binmode(STDOUT, ":utf8");
 $ENV{TZ} = "Europe/Amsterdam";
 my $stylesheet = "/ddtss/ddtss.css";
 my $JSCRIPT=<<END;
@@ -456,7 +459,8 @@ sub messageto_display
     $db->get("aliases/$to_user/messages", $s_messages );
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
-    $s_messages.="($user,".time()."):".$q->param("message");
+    my $new_message = get_utf8($q->param("message"));
+    $s_messages.="($user,".time()."):".$new_message;
     $db->put("aliases/$to_user/messages", $s_messages );
  
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -508,7 +512,8 @@ sub messagetoteam_display
     $db->get("$to_team/messages", $s_messages );
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
-    $s_messages.="($user,".time()."):".$q->param("message");
+    my $new_message = get_utf8($q->param("message"));
+    $s_messages.="($user,".time()."):".$new_message;
     $db->put("$to_team/messages", $s_messages );
  
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -558,7 +563,8 @@ sub messagetoproject_display
     $db->get("messages", $s_messages );
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
-    $s_messages.="($user,".time()."):".$q->param("message");
+    my $new_message = get_utf8($q->param("message"));
+    $s_messages.="($user,".time()."):".$new_message;
     $db->put("messages", $s_messages );
  
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -948,8 +954,6 @@ sub translate_display
   # If we don't have untranslated data, fetch it from the raw version
   if( not defined $short )
   {
-    $data = DDTSS_Recode($data);
-    
     ($short, $long) = ($data =~ /^Description-[^:]+: (.*)\n((?: .*\n)+)/m);
     if( not defined $short )
     { 
@@ -1040,9 +1044,7 @@ sub forexternalreview_display
   { display_error( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1383,7 +1385,7 @@ sub display_translate_screen
           : ''),
         $q->hr,
         $q->h3("Raw form:"),
-        $q->pre($q->escapeHTML( DDTSS_Recode $data)),
+        $q->pre($q->escapeHTML($data)),
         $q->end_html;
 }
 
@@ -1434,7 +1436,7 @@ sub translated_display
         $q->pre($q->escapeHTML($log)),
         $q->a({-href => $self}, 'Back'),
         $q->h1("Data sent to server"),
-        $q->pre($q->escapeHTML(DDTSS_Recode $data)),
+        $q->pre($q->escapeHTML($data)),
         $q->start_form( {-method => 'post'} ),
         $q->submit( { -name =>'requeue', -label => 'Requeue translation' } ),
         $q->end_form(),
@@ -1457,12 +1459,8 @@ sub submit_externalreview
   $long =~ s/^/ /mg; # Insert leading space
 
   eval {
-    my $tempshort = $short;
-    my $templong = $long;
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
-    my $longx = Encode::is_utf8($long) ? $long: Encode::decode("UTF-8", $long, Encode::FB_CROAK);
-    $short = $tempshort;
-    $long = $templong;
+    my $shortx = get_utf8($short);
+    my $longx = get_utf8($long);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1503,9 +1501,7 @@ sub submit_externalreview
   { return( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data : Encode::decode("UTF-8", $data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1519,7 +1515,8 @@ sub submit_externalreview
   ($engshort, $englong) = ($data =~ /^Description: (.*)\n((?: .*\n)+)/m);
   (my $packagename) = ($data =~ /# Package[^:]*: ([\w.+-]+)/m);
   (my $version) = ($data =~ /# Version[^:]*: (.+)/m);
-  my $md5sum=md5_hex("$engshort\n$englong");
+  my $engfull = "$engshort\n$englong";
+  my $md5sum=get_md5_hex($engfull);
  
   my $str1 = $oldshort . "\n" . $oldlong;
   my $str2 = $short . "\n" . $long;
@@ -1575,12 +1572,8 @@ sub submit_translation
   }
   
   eval {
-    my $tempshort = $short;
-    my $templong = $long;
-    my $shortx = Encode::is_utf8($short) ? $short : Encode::decode("UTF-8", $short, Encode::FB_CROAK);
-    my $longx = Encode::is_utf8($long) ? $long : Encode::decode("UTF-8", $long, Encode::FB_CROAK);
-    $short = $tempshort;
-    $long = $templong;
+    my $shortx = get_utf8($short);
+    my $longx = get_utf8($long);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1764,9 +1757,7 @@ sub fetch_translation
   $package = $fetch_package;
   
   eval {
-    my $temp = $data;
-    my $str = Encode::is_utf8($data) ? $data: Encode::decode("UTF-8", $data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1888,7 +1879,7 @@ sub display_createlogin
     my $key = generate_random_string(16);
     $db->put( "users/$email", $alias );
     $db->put( "aliases/$alias", $email );
-    $db->put( "aliases/$alias/md5password", md5_hex($key.$password) );
+    $db->put( "aliases/$alias/md5password", get_md5_hex($key.$password) );
     #$db->put( "aliases/$alias/password", $password );
     $db->put( "aliases/$alias/timestamp", time() );
     $db->put( "aliases/$alias/lastlanguage", $lang );
@@ -2111,7 +2102,7 @@ sub display_login
     { display_error( "Invalid username/password" ) }
 
     # Use key as salt for md5 hash    
-    if( md5_hex($key.$password) ne $md5pwd )
+    if( get_md5_hex($key.$password) ne $md5pwd )
     { display_error( "Invalid username/password" ) }
     
     my $active;
