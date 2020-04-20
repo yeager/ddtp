@@ -2,6 +2,7 @@
 use POSIX qw(strftime);
 #use DB_File::Lock;
 use Pg_BDB;
+use open ':encoding(UTF-8)';
 use Data::Dumper;
 use Text::Iconv;
 use Algorithm::Diff qw(compact_diff);
