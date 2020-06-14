@@ -1,8 +1,9 @@
 #!/usr/bin/perl
-
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use diagnostics;
 use strict;
 
+use ddts_common;
 use DBI;
 use CGI qw/:standard escape escapeHTML charset/;
 use Digest::MD5 qw(md5_hex);
@@ -211,17 +212,17 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	print "parts-md5sum: <br><pre>\n";
 	foreach (@parts) {
-		print md5_hex($_) . " ";
+		print get_md5_hex($_) . " ";
 		$sth = $dbh->prepare("SELECT language FROM part_tb WHERE part_md5=?");
-		$sth->execute(md5_hex($_));
+		$sth->execute(get_md5_hex($_));
 
 		my $language;
 		while(($language) = $sth->fetchrow_array) {
-			print "<a href=\"ddt.cgi?part_md5=" . md5_hex($_) . "&language=$language\">$language</a> ";
+			print "<a href=\"ddt.cgi?part_md5=" . get_md5_hex($_) . "&language=$language\">$language</a> ";
 		}
 
 		$sth = $dbh->prepare("SELECT description_id FROM part_description_tb WHERE part_md5=?");
-		$sth->execute(md5_hex($_));
+		$sth->execute(get_md5_hex($_));
 
 		print "    ";
 		my $desc_id;
@@ -322,7 +323,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	print "parts-md5sum: <br><pre>\n";
 	foreach (@parts) {
-		my $part_md5=md5_hex($_);
+		my $part_md5=get_md5_hex($_);
 		print $part_md5 . " ";
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$language);
@@ -376,7 +377,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=md5_hex($_);
+		my $part_md5=get_md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$language);
 
@@ -523,7 +524,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=md5_hex($_);
+		my $part_md5=get_md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$language);
 

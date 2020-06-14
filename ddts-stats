@@ -1,5 +1,7 @@
 #!/usr/bin/perl -w
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use strict;
+use ddts_common;
 use LWP::Simple;
 use POSIX qw(strftime);
 use Digest::MD5 qw(md5_hex);
@@ -102,7 +104,7 @@ sub process_package
   if( defined $hash->{"Description-md5"} ) {
     $md5 = $hash->{"Description-md5"};
   } else {
-    $md5 = md5_hex( $hash->{Description}."\n" );
+    $md5 = get_md5_hex( $hash->{Description}."\n" );
   }
 #  print "$hash->{Package} : $md5\n";
   my $package = $hash->{Package};

@@ -2,9 +2,10 @@
 use POSIX qw(strftime);
 #use DB_File::Lock;
 use Pg_BDB;
+use open ':encoding(UTF-8)';
 use Data::Dumper;
 use Text::Iconv;
-use Algorithm::Diff::XS qw(compact_diff);
+use Algorithm::Diff qw(compact_diff);
 
 use ddts_lib;
 
@@ -691,8 +692,8 @@ sub submit_one_package
   $reviewers ||= '';
 
   # Replace any middle dots with non-breaking spaces. Workaround for buggy browsers
-  $long =~ s/\xC2\xB7/\xC2\xA0/g; 
-  $short =~ s/\xC2\xB7/\xC2\xA0/g;
+  $long =~ s/\x{00B7}/\x{00A0}/g;
+  $short =~ s/\x{00B7}/\x{00A0}/g;
     
   # Substitute translated description in, for logs
   unless( $data =~ s/^Description-[\w.-]+:(( .*)?\n)+#/Description-$lang.UTF-8: $short\n$long\n#/m )

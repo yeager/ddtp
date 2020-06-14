@@ -1,7 +1,8 @@
 #!/usr/bin/perl
-
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use diagnostics;
 use strict;
+use ddts_common;
 
 my $packagefile= shift(@ARGV);
 my $distribution= shift(@ARGV);
@@ -269,7 +270,7 @@ sub scan_packages_file {
 			undef $description_id;
 			eval {
 				if (!defined($descr_md5)) {
-					$descr_md5 = md5_hex($description_orig);
+					$descr_md5 = get_md5_hex($description_orig);
 				}
 				$description_id=get_description_id_from_md5($descr_md5);
 				if ($description_id) {
@@ -299,7 +300,7 @@ sub scan_packages_file {
 						}
 					}
 					# Can only happen if Packages file refer to md5 not in Translation-en file and we don't already know it.
-					if( $descr_md5 ne md5_hex($description_orig) ) {
+					if( $descr_md5 ne get_md5_hex($description_orig) ) {
 						die "  skipped package $package ($source), description doesn't match md5 ($descr_md5)";
 					}
 					$dbh->do("INSERT INTO description_tb (description_md5, description, package, source, prioritize) VALUES (?,?,?,?,?);", undef, $descr_md5,$description,$package,$source,$prioritize);
@@ -331,7 +332,7 @@ sub scan_packages_file {
 
 					my @parts_md5;
 					foreach (@parts) {
-						push @parts_md5,md5_hex($_);
+						push @parts_md5,get_md5_hex($_);
 					}
 
 					my $a=0;
