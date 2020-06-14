@@ -1,7 +1,9 @@
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use strict;
 
 package Pg_BDB;
 
+use ddts_common;
 use DBI;
 use DBD::Pg qw(:pg_types);
 use Encode;
@@ -88,8 +90,6 @@ sub get($$)
         $res = 1;
     }
 
-    Encode::_utf8_off($value);
-    $value = Encode::decode("UTF-8", $value);
     $_[0] = $value;
 #    print STDERR "get($key) => [".(defined($value)?$value:'(undef)')."]\n";
     
@@ -106,7 +106,7 @@ sub put($$)
         warn "put($key) non-utf8 value|";
 	#warn "put($key) non-utf8 value: $value|";
     }
-    Encode::_utf8_off($value);
+    $value=get_utf8($value);
     my $dbh = $self->{dbh};
     
     if( $self->{mode} eq "r" )
@@ -116,13 +116,11 @@ sub put($$)
     }
     
     my $sth = $dbh->prepare("UPDATE ddtss SET value = ? WHERE key = ?", {});
-    $sth->bind_param(1, undef, { pg_type => DBD::Pg::PG_BYTEA });
     $sth->execute($value, $key) or die $dbh->errstr;
     
     if ($sth->rows == 0 )  # No rows updated, needs insert
     {
         $sth = $dbh->prepare("INSERT INTO ddtss (key, value) VALUES (?,?)", {});
-        $sth->bind_param(2, undef, { pg_type => DBD::Pg::PG_BYTEA });
         $sth->execute($key, $value) or die $dbh->errstr;
     }
     return undef;
