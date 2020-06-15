@@ -3,7 +3,7 @@ use strict;
 use LWP::Simple;
 use POSIX qw(strftime);
 use DBI;
-my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
+my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
@@ -13,7 +13,7 @@ my $dbh = DBI->connect(@DSN,
 
 die $DBI::errstr unless $dbh;
 
-my $data = "/srv/ddtp.debian.net/Packages/";
+my $data = "/srv/ddtp.debian.org/Packages/";
 
 my $POPCON = "http://popcon.debian.org/by_vote";
 

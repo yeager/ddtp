@@ -1,12 +1,13 @@
 #!/bin/bash -e
 
-cd ~ddtp
+. "${DDTP_CONFIG_FILE}"
+
+cd "${DDTP_BASE_DIR}"
 
 # Fetch active langs from database
-LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
+LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
-#DISTS="lenny squeeze wheezy sid"
-DISTS="wheezy jessie stretch sid"
+DISTS="${DDTP_DISTS_SUPPORTED} ${DDTP_DISTS_UNSTABLE}"
 
 rm -rf Translation_udd
 
@@ -22,7 +23,7 @@ do
 	cp packagelist/timestamp packagelist/timestamp.gpg Translation_udd/
 	cd Translation_udd
 	sha256sum dists/$distribution/main/i18n/Translation-* >> SHA256SUMS
-	cd ~ddtp
+	cd "${DDTP_BASE_DIR}"
 done
 
 rm -rf ./www/Translation_udd

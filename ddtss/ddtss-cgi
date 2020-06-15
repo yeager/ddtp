@@ -3,15 +3,19 @@
 use strict;
 
 # This is the installation directory
-use lib '/org/ddtp.debian.net/ddtss';
+use lib '/srv/ddtp.debian.org/ddtss';
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use DDTSS_Pg;
+use ddts_common;
 use LWP::Simple;
+use utf8;
 #use Text::Iconv;
 use MIME::Entity;
 use CGI qw/escapeHTML/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
 
+binmode(STDOUT, ":utf8");
 $ENV{TZ} = "Europe/Amsterdam";
 my $stylesheet = "/ddtss/ddtss.css";
 my $JSCRIPT=<<END;
@@ -214,7 +218,7 @@ sub wordlist_display
   if( not defined $wordlist )
   {
     print $q->p("No wordlist defined for $lang\n"),$q->p("Contact me is you wish to have a wordlist setup for your language"),
-          $q->p("To do this create a file with two column, seperated by a tab. The first column should contain the english word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
+          $q->p("To do this create a file with two column, separated by a tab. The first column should contain the English word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
     exit;
   }
   print $q->start_table( {-class => 'wordlist'} ),
@@ -235,7 +239,7 @@ sub delmessage_display
 
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
@@ -260,13 +264,13 @@ sub delteammessage_display
 
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
   if( not $is_admin )
   {
-    display_error("You must be a admin for this action!");
+    display_error("You must be an admin for this action!");
     exit;
   }
 
@@ -290,13 +294,13 @@ sub delprojectmessage_display
   
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
   if( not $is_admin )
   {
-    display_error("You must be a admin for this action!");
+    display_error("You must be an admin for this action!");
     exit;
   }
 
@@ -456,7 +460,8 @@ sub messageto_display
     $db->get("aliases/$to_user/messages", $s_messages );
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
-    $s_messages.="($user,".time()."):".$q->param("message");
+    my $new_message = get_utf8($q->param("message"));
+    $s_messages.="($user,".time()."):".$new_message;
     $db->put("aliases/$to_user/messages", $s_messages );
  
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -508,7 +513,8 @@ sub messagetoteam_display
     $db->get("$to_team/messages", $s_messages );
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
-    $s_messages.="($user,".time()."):".$q->param("message");
+    my $new_message = get_utf8($q->param("message"));
+    $s_messages.="($user,".time()."):".$new_message;
     $db->put("$to_team/messages", $s_messages );
  
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -558,7 +564,8 @@ sub messagetoproject_display
     $db->get("messages", $s_messages );
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
-    $s_messages.="($user,".time()."):".$q->param("message");
+    my $new_message = get_utf8($q->param("message"));
+    $s_messages.="($user,".time()."):".$new_message;
     $db->put("messages", $s_messages );
  
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -594,7 +601,7 @@ sub display_langlist
   my ($langs,$disabled_langs);
   $db->get("langs", $langs);
   $db->get("langs/disabled", $disabled_langs);
-  my $stats = DDTSS_GetStats($db);
+  my $stats = DDTSS_GetStats_Langs($db, $langs);
   
   DDTSS_Close($db);
   
@@ -620,10 +627,7 @@ sub display_langlist
         $q->p("More information about the DDTP and the DDTSS can be found ", $q->a({-href => 'http://www.debian.org/international/l10n/ddtp'},"here")."." );
   print $q->h1("Select a language:"),
         $q->p("Note: These stats only count what is done via the DDTSS. Anything sent directly to the email server is not counted.",
-              "For other stats, see the ", $q->a( { -href => "/" }, "DDTP website" )." or translated description stats for ". 
-                                           $q->a({-href => '/stats/stats-etch.html'},  "etch").", ".
-                                           $q->a({-href => '/stats/stats-lenny.html'}, "lenny")." and ".
-                                           $q->a({-href => '/stats/stats-sid.html'},   "sid")."."),
+              "For other stats, see the ", $q->a( { -href => "/" }, "DDTP website" )."."),
         $q->start_table( {-class => 'langlist'} ),
         $q->col( { -width => '150px' } ) x 4,
         $q->TR( $q->th(["Language", "Pending translation", "Pending review", "Sent"]) ),
@@ -632,7 +636,7 @@ sub display_langlist
                        $q->td( { -align => 'right' }, [ @{$stats->{$_}}{'untranslated','forreview','done'} ] ) ) } @langs),
         $q->TR( $q->th( { -colspan => 3 }, "Total" ), $q->th( { -align => 'right' }, $total ) ),
         $q->end_table(),
-        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be actived. If you would like to use the DDTSS to translate for these languages, contact me at the above address to enable the language. They are ofcourse still available via the email system (the DDTS)."),
+        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be activated. If you would like to use the DDTSS to translate for these languages, contact me at the above address to enable the language. They are of course still available via the email system (the DDTS)."),
         $q->ul( map { $q->li( $_ ) } @disabled_langs ),
         $q->end_html();
 }
@@ -951,13 +955,11 @@ sub translate_display
   # If we don't have untranslated data, fetch it from the raw version
   if( not defined $short )
   {
-    $data = DDTSS_Recode($data);
-    
     ($short, $long) = ($data =~ /^Description-[^:]+: (.*)\n((?: .*\n)+)/m);
     if( not defined $short )
     { 
-      print STDERR "Error retreiving template for $package($lang)\n";
-      display_error("Internal error: Couldn't retreive translation template [\n$data\n]") 
+      print STDERR "Error retrieving template for $package($lang)\n";
+      display_error("Internal error: Couldn't retrieve translation template [\n$data\n]") 
     }
   }
   
@@ -1024,7 +1026,7 @@ sub forexternalreview_display
     $data = get_untrans( $lang, "", $package, "1" );
   };
   
-  # Any error/warning procuded, display it
+  # Any error/warning produced, display it
   if( $@ )
   {
     display_error($@);
@@ -1043,15 +1045,13 @@ sub forexternalreview_display
   { display_error( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $temp = $data;
-    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = get_utf8($data);
   };
   if($@)
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package");
+    display_error("Encoding error retrieving data for package $package");
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
 
@@ -1087,7 +1087,7 @@ sub forexternalreview_display
        $short, $long, $diffshort, $difflong );
 }
 
-# Display the screen for the rosettaimort
+# Display the screen for the rosettaimport
 sub rosettaimport
 {
   $q->charset("UTF-8");
@@ -1296,7 +1296,7 @@ sub forreview_display
     if( $db->get("$lang/packages/$package/reviewers", $reviewers) == 0 )
     {
       if( scalar( grep { $_ eq $user } split /,/, $reviewers ) )
-      { $trailer .= $q->br.$q->b("Note: You have already reviewed this decription") }
+      { $trailer .= $q->br.$q->b("Note: You have already reviewed this description") }
     }
   } 
 
@@ -1342,12 +1342,12 @@ sub display_translate_screen
   $long_un =~ s/^ //mg;
   
   # Replace any non-breaking spaces with middle-dots, because browsers screw up and just send a space
-  $long_tr =~ s/\xC2\xA0/\xC2\xB7/g;
-  $short_tr =~ s/\xC2\xA0/\xC2\xB7/g;
+  $long_tr =~ s/\x{00A0}/\x{00B7}/g;
+  $short_tr =~ s/\x{00A0}/\x{00B7}/g;
   
 #  $long_tr =~ s/^\.\s*$//mg;
   
-  my ($patch) = ($data =~ m,^# patch http://[^/]+(/[^\s]+),m);
+  my ($patch) = ($data =~ m,^# patch http[s]?://[^/]+(/[^\s]+),m);
   
   print $q->header(-type =>'text/html', -charset => "UTF-8");
   print $q->start_html( -title => "DDTSS ($lang): $title", -onload => 'document.forms[0].submit.disabled=1', @html_headers ),
@@ -1369,14 +1369,14 @@ sub display_translate_screen
           $q->li("Untranslated: ", $q->pre(markup_untranslated($q->escapeHTML($long_un),$wordlist))),
           defined($long_diff)?$long_diff:"",
           $q->li("Translated ($lang):", 
-                 $q->span( {-class => 'tooltip', -title => "Due to bugs in some browsers, non-breaking spaces are displayed as '\xc2\xb7' (middot). You should also enter them that way to make sure they get sent to the server. You can generally get it by composing the caret (^) with the space." }, 'Non-breakspace note'), 
+                 $q->span( {-class => 'tooltip', -title => "Due to bugs in some browsers, non-breaking spaces are displayed as '·' (middot). You should also enter them that way to make sure they get sent to the server. You can generally get it by composing the caret (^) with the space." }, 'Non-breakspace note'),
                  $q->span( {-class => 'tooltip', -title => "Debian policy states that lines without leading spaces may be wrapped by user-agents. So for lists, make sure you include a leading space to avoid splattered text." }, 'Textwrapping note'), $q->br, 
                  $q->textarea(-name => "long", -default => $long_tr, -columns => 75, -rows => 10, -wrap => 'hard', -onchange => 'document.forms[0].submit.disabled=0')),
           "Comment field: (free form, for discussion about translation. Saved even if you abandon.)<br>\n",
           $q->textarea(-name => "comment", -default => $comment, -columns => 75, -rows => 4)
         ),
         $trailer,
-        # Magic that causes browser to tel us the encoding
+        # Magic that causes browser to tell us the encoding
         # From: http://ppewww.ph.gla.ac.uk/~flavell/charset/form-i18n.html
         $q->hidden(-name => '_charset_', value => ''),
         $q->end_form(),
@@ -1386,7 +1386,7 @@ sub display_translate_screen
           : ''),
         $q->hr,
         $q->h3("Raw form:"),
-        $q->pre($q->escapeHTML( DDTSS_Recode $data)),
+        $q->pre($q->escapeHTML($data)),
         $q->end_html;
 }
 
@@ -1437,7 +1437,7 @@ sub translated_display
         $q->pre($q->escapeHTML($log)),
         $q->a({-href => $self}, 'Back'),
         $q->h1("Data sent to server"),
-        $q->pre($q->escapeHTML(DDTSS_Recode $data)),
+        $q->pre($q->escapeHTML($data)),
         $q->start_form( {-method => 'post'} ),
         $q->submit( { -name =>'requeue', -label => 'Requeue translation' } ),
         $q->end_form(),
@@ -1460,12 +1460,8 @@ sub submit_externalreview
   $long =~ s/^/ /mg; # Insert leading space
 
   eval {
-    my $tempshort = $short;
-    my $templong = $long;
-    my $shortx = Encode::decode_utf8($short, Encode::FB_CROAK);
-    my $longx = Encode::decode_utf8($long, Encode::FB_CROAK);
-    $short = $tempshort;
-    $long = $templong;
+    my $shortx = get_utf8($short);
+    my $longx = get_utf8($long);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1487,7 +1483,7 @@ sub submit_externalreview
     $data = get_untrans( $lang, "", $package, "1" );
   };
   
-  # Any error/warning procuded, display it
+  # Any error/warning produced, display it
   if( $@ )
   {
     return ($@);
@@ -1506,9 +1502,7 @@ sub submit_externalreview
   { return( "Fetched description didn't contain package name" ) }
   
   eval {
-    my $temp = $data;
-    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = get_utf8($data);
   };
   if($@)
   {
@@ -1522,7 +1516,8 @@ sub submit_externalreview
   ($engshort, $englong) = ($data =~ /^Description: (.*)\n((?: .*\n)+)/m);
   (my $packagename) = ($data =~ /# Package[^:]*: ([\w.+-]+)/m);
   (my $version) = ($data =~ /# Version[^:]*: (.+)/m);
-  my $md5sum=md5_hex("$engshort\n$englong");
+  my $engfull = "$engshort\n$englong";
+  my $md5sum=get_md5_hex($engfull);
  
   my $str1 = $oldshort . "\n" . $oldlong;
   my $str2 = $short . "\n" . $long;
@@ -1578,12 +1573,8 @@ sub submit_translation
   }
   
   eval {
-    my $tempshort = $short;
-    my $templong = $long;
-    my $shortx = Encode::decode_utf8($short, Encode::FB_CROAK);
-    my $longx = Encode::decode_utf8($long, Encode::FB_CROAK);
-    $short = $tempshort;
-    $long = $templong;
+    my $shortx = get_utf8($short);
+    my $longx = get_utf8($long);
     
     if( length($shortx) > 80 or $longx =~ /^.{80}/m )
     {
@@ -1638,9 +1629,10 @@ sub submit_translation
 
 sub display_error
 {
+  my $error_message = shift;
   print $q->header('text/html'),
         $q->start_html( -title => "DDTSS", @html_headers ),
-        $q->h1(shift);
+        $q->h1($error_message);
   if( not $logged_in )
   {
        print $q->p($q->b("Please login... Only with a login, you can use all features! Go to " . 
@@ -1745,7 +1737,7 @@ sub fetch_translation
     $data = get_untrans( $lang, $email, $package, $force );
   };
   
-  # Any error/warning procuded, display it
+  # Any error/warning produced, display it
   if( $@ )
   {
     display_error($@);
@@ -1766,15 +1758,13 @@ sub fetch_translation
   $package = $fetch_package;
   
   eval {
-    my $temp = $data;
-    my $str = Encode::decode_utf8($data, Encode::FB_CROAK);
-    $data = $temp;
+    my $str = get_utf8($data);
   };
   if($@)
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package");
+    display_error("Encoding error retrieving data for package $package");
   }
 
   $db = DDTSS_Open_Write();
@@ -1890,7 +1880,7 @@ sub display_createlogin
     my $key = generate_random_string(16);
     $db->put( "users/$email", $alias );
     $db->put( "aliases/$alias", $email );
-    $db->put( "aliases/$alias/md5password", md5_hex($key.$password) );
+    $db->put( "aliases/$alias/md5password", get_md5_hex($key.$password) );
     #$db->put( "aliases/$alias/password", $password );
     $db->put( "aliases/$alias/timestamp", time() );
     $db->put( "aliases/$alias/lastlanguage", $lang );
@@ -1914,13 +1904,13 @@ sub display_createlogin
                                      Data => "To confirm you account ($alias) on the DDTSS, please follow this link\n".
                                              "http://$http_host$self/verifylogin?a=$alias&k=$key\n\n".
                                              "If you did not create an account, please ignore this email.\n".
-                                             "DDTSS (Debian Distributed Translation Server Satelite)\n" );
+                                             "DDTSS (Debian Distributed Translation Server Satellite)\n" );
 
     $email->send();
 
     DDTSS_Close($db);
 
-    goto_main_display("Logon creation succesful, email sent.");
+    goto_main_display("Logon creation successful, email sent.");
     return;
   }
         
@@ -1986,13 +1976,13 @@ sub display_userlist
 
   if( not $logged_in )
   {
-    display_error("You must logged in for this action!");
+    display_error("You must be logged in for this action!");
     exit;
   }
   
   if( not $is_admin )
   {
-    display_error("You must be a admin for this action!");
+    display_error("You must be an admin for this action!");
     exit;
   }
 
@@ -2113,7 +2103,7 @@ sub display_login
     { display_error( "Invalid username/password" ) }
 
     # Use key as salt for md5 hash    
-    if( md5_hex($key.$password) ne $md5pwd )
+    if( get_md5_hex($key.$password) ne $md5pwd )
     { display_error( "Invalid username/password" ) }
     
     my $active;

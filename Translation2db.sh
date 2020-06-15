@@ -1,6 +1,8 @@
 #!/bin/bash -e
 
-cd ~ddtp
+. "${DDTP_CONFIG_FILE}"
+
+cd "${DDTP_BASE_DIR}"
 
 ARCHIV=~www-data/ddtp/debian
 

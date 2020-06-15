@@ -29,7 +29,7 @@ foreach my $key (keys %hash)
 #  print "Key: $key: $hash{$key}\n";
   
   eval {
-    my $str = Encode::decode("utf8", $hash{$key}, Encode::FB_CROAK);
+    my $str = Encode::decode("utf8", $hash{$key}, Encode::FB_CROAK | Encode::LEAVE_SRC);
   };
   if($@)
   {
