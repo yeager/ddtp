@@ -15,7 +15,7 @@ use Text::Iconv;
 
 my $start= shift(@ARGV);
 
-my @DSN = ("DBI:Pg:service=ddtp", "", "");
+my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
@@ -134,7 +134,7 @@ sub get_one_untran_files_from_db
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=get_md5_hex($_);
+		my $part_md5=md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$lang_postfix);
 
@@ -171,8 +171,8 @@ sub get_one_untran_files_from_db
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			print SAVE "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
-			print SAVE "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
+			print SAVE "# Description-id: $description_id2 http://ddtp.debian.net/ddt.cgi?desc_id=$description_id2\n";	
+			print SAVE "# patch http://ddtp.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
 	
 			if ($active) {
 				print SAVE "# This Description is active\n";
@@ -241,7 +241,7 @@ sub get_one_untran_files_from_db
 #		print SAVE $_;
 #		if (/^Description.*: /) { # new item
 #			($headline) =($_ =~ /^Description.*: (.*)/);
-#			$md5sum=get_md5_hex($headline);
+#			$md5sum=md5_hex($headline);
 #			push @md5sums, $md5sum;
 #			push @parts,   $headline;
 #			$description="";
@@ -256,7 +256,7 @@ sub get_one_untran_files_from_db
 #			#	del_value_from_db("$db_base/desc_table.db","$key");
 #			#	return;
 #			#}else {
-#				$md5sum=get_md5_hex($description);
+#				$md5sum=md5_hex($description);
 #				push @md5sums, $md5sum;
 #				push @parts,   $description;
 #				$description="";
@@ -278,7 +278,7 @@ sub get_one_untran_files_from_db
 #		# status "  sorry error in the db: description is empty.!";
 #		#        "    please get more descriptions to get real descriptions.!";
 #	}else {
-#		$md5sum=get_md5_hex($description);
+#		$md5sum=md5_hex($description);
 #		push @md5sums, $md5sum;
 #		push @parts,   $description;
 #		$description="";
@@ -511,8 +511,8 @@ sub add_description_to_db
 #	      "description_trans=$description_trans";
 	      "lang_postfix=$lang_postfix";
 
-	$md5sum_description=get_md5_hex($description);
-	$md5sum_description_trans=get_md5_hex($description_trans);
+	$md5sum_description=md5_hex($description);
+	$md5sum_description_trans=md5_hex($description_trans);
 
 	debug "md5sum_description=$md5sum_description";
 
@@ -610,7 +610,7 @@ sub add_description_to_db
 			$dbh->rollback; # undo the incomplete changes
 		} else {
 			status	"add the translation in the db";
-			status	"see https://ddtp.debian.org/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
+			status	"see http://ddtp.debian.net/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
 			status	"";
 			own_a_description($description_id,$lang_postfix,$from_address);
 		}
@@ -625,7 +625,7 @@ sub add_description_to_db
 
 		my @e_parts_md5;
 		foreach (@e_parts) {
-			push @e_parts_md5,get_md5_hex($_);
+			push @e_parts_md5,md5_hex($_);					
 		}
 
 		if ($#e_parts_md5 = $#t_parts) {
@@ -702,8 +702,8 @@ sub add_description_to_db
 #			}
 #		}
 #	} else {
-#		status "ERROR: can't find the original description in the db!",
-#			      "Never change original description!";
+#		status "ERROR: can't find the orignal description in the db!",
+#			      "Never change orignal description!";
 #	}
 }
 
@@ -748,8 +748,7 @@ sub scan_attachment ($$) {
 	push @lines, "";
 
 	foreach (@lines) {
-		s/
-//;
+		s///;
 		chomp;
 
 		next if (/^#(?!# )/);				# comment
@@ -834,7 +833,7 @@ sub scan_attachment ($$) {
 					"line beginning with space, full stop and another character",
 					"This is not allowed! Please, change your description",
 					"and resend it to the server!",
-					"If the error is in the original description,",
+					"If the error is in the orignal description,",
 					"please write a bug report!)",
 					"The line is: $_";
 		}
@@ -957,7 +956,7 @@ sub scan_attachment ($$) {
 
 # mailparser
 #
-# parse incoming mail
+# parse incomming mail
 #
 sub mailparser () {
 	chdir $basedir;
@@ -1120,7 +1119,7 @@ sub mailparser () {
 #		}
 		if ($file =~ m/\Wwinmail\.dat$/) { 
 			status	"ERROR: winmail.dat",
-					"tnef attachment not allowed, use normal MIME attachment!",
+					"tnef attachement not allowed, use normal MIME attachement!",
 					"file NOT parsed";
 			next;
 		};
@@ -1238,7 +1237,7 @@ sub mailparser () {
 	#
 	# Create mail answer
 	#
-	my $server_from_address = 'pdesc@ddtp.debian.org';
+	my $server_from_address = 'pdesc@ddtp.debian.net';
 	my $mail_out = build MIME::Entity::				# build mail header
 			Type		=> "multipart/mixed",
 			From		=> $server_from_address,

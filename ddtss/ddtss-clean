@@ -20,7 +20,7 @@ if( system("cp $db_hash backup/$db_backup") )
 tie %hash,  'DB_File::Lock', $db_hash, O_RDONLY, 0666, $DB_BTREE, "read"
   or die "Cannot tie $db_hash ($!)\n";
 
-my @dependencies = (
+my @dependancies = (
    [ qr,^(\w+)/packages/([\w.+-]+)$, => '$1/packages/$2' ],
    [ qr,^(\w+)/, => 'root/$1' ],
    [ qr,^(\w+)/packages/([\w.+-]+)/\w+, => '$1/packages/$2' ],
@@ -40,7 +40,7 @@ my %base = map { ("root/$_" => 1) } (@langs, qw( lock descrmatch config aliases 
 my( @remove, @archive );
 foreach my $key (keys %hash)
 {
-  for my $r (@dependencies)
+  for my $r (@dependancies)
   {
     my($regex,$subst) = @$r;
     if( $key =~ /$regex/ )

@@ -1,10 +1,8 @@
 #!/bin/bash -e
 
-. "${DDTP_CONFIG_FILE}"
-
 INPORT2DB="../Packages2db.pl"
 
-cd "${DDTP_BASE_DIR}/Packages"
+cd ~ddtp/Packages
 
 load_distribution ()
 {
@@ -36,22 +34,23 @@ load_distribution ()
 #load_distribution lliurex gaia
 
 PARTS="main contrib"
-DISTS="$DDTP_DISTS_SUPPORTED $DDTP_DISTS_TESTING"
-for DIST in $DISTS; do
-    load_distribution $DIST $PARTS
-done
+#load_distribution squeeze $PARTS
+#load_distribution wheezy $PARTS
+load_distribution jessie $PARTS
+load_distribution stretch $PARTS
+load_distribution buster $PARTS
 
 # Clear active before loading sid (which is what counts as active)
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE active_tb"
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE part_description_tb"
+psql ddtp -c "TRUNCATE active_tb"
+psql ddtp -c "TRUNCATE part_description_tb"
 
-load_distribution $DDTP_DISTS_UNSTABLE $PARTS
+load_distribution sid $PARTS
 
 # Regular vacuum to cut disk usage
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
+psql ddtp -c "VACUUM"
 
-cd "${DDTP_BASE_DIR}"
-pg_dump "${DDTP_PSQL_CONNECTION_STRING}" | grep -v 'md5password' |  gzip > pg_dump/pg_ddts.dump.gz
+cd ~ddtp
+pg_dump ddtp | gzip > pg_dump/pg_ddts.dump.gz
 cp -a pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz
 
 chmod 644 pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz

@@ -61,7 +61,7 @@ $db->put('zh_TW/config/minuntranslated', 2);
 $db->put('zh_TW/config/numreviewers', 2);
 
 # Email address of DDTS
-$db->put('config/serveremail', '<pdesc@ddtp.debian.org>');
+$db->put('config/serveremail', '<pdesc@ddtp.debian.net>');
 # This email (if present) will be BCC'd for any outgoing email
 $db->put('config/debugemail', '<test@kleptog.org>');
 # Your email address. The DDTS will send its replies to this address so 

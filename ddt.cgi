@@ -1,14 +1,12 @@
 #!/usr/bin/perl
-use lib '/srv/ddtp.debian.org/ddts/bin/';
+
 use diagnostics;
 use strict;
 
-use ddts_common;
 use DBI;
 use CGI qw/:standard escape escapeHTML charset/;
 use Digest::MD5 qw(md5_hex);
 use Text::Diff;
-binmode STDOUT, ":encoding(utf8)";
 
 my $cgi = new CGI;
 $cgi->charset("UTF-8");
@@ -110,7 +108,7 @@ sub get_versions ($) {
 	return (@versions);
 }
 
-# Sanitize all parameters to this script, anything we don't recognise is thrown out.
+# Sanitize all paramaters to this script, anything we don't recognise is thrown out.
 sub sanitize_params
 {
   my %params = @_;
@@ -212,17 +210,17 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	print "parts-md5sum: <br><pre>\n";
 	foreach (@parts) {
-		print get_md5_hex($_) . " ";
+		print md5_hex($_) . " ";
 		$sth = $dbh->prepare("SELECT language FROM part_tb WHERE part_md5=?");
-		$sth->execute(get_md5_hex($_));
+		$sth->execute(md5_hex($_));
 
 		my $language;
 		while(($language) = $sth->fetchrow_array) {
-			print "<a href=\"ddt.cgi?part_md5=" . get_md5_hex($_) . "&language=$language\">$language</a> ";
+			print "<a href=\"ddt.cgi?part_md5=" . md5_hex($_) . "&language=$language\">$language</a> ";
 		}
 
 		$sth = $dbh->prepare("SELECT description_id FROM part_description_tb WHERE part_md5=?");
-		$sth->execute(get_md5_hex($_));
+		$sth->execute(md5_hex($_));
 
 		print "    ";
 		my $desc_id;
@@ -323,7 +321,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	print "parts-md5sum: <br><pre>\n";
 	foreach (@parts) {
-		my $part_md5=get_md5_hex($_);
+		my $part_md5=md5_hex($_);
 		print $part_md5 . " ";
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$language);
@@ -377,7 +375,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=get_md5_hex($_);
+		my $part_md5=md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$language);
 
@@ -414,8 +412,8 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			print "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
-			print "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
+			print "# Description-id: $description_id2 http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id2\n";	
+			print "# patch http://ddtp2.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
 	
 			if ($active) {
 				print "# This Description is active\n";
@@ -463,11 +461,11 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	print "msgid \"\"\n";
 	print "msgstr \"\"\n";
 	print "\"Project-Id-Version: ddtp-$description_id\\n\"\n";
-	print "\"Report-Msgid-Bugs-To: submit\@bugs.ddtp.debian.org\\n\"\n";
+	print "\"Report-Msgid-Bugs-To: submit\@bugs.ddtp.debian.net\\n\"\n";
 	print "\"POT-Creation-Date: 2005-12-07 20:59-0800\\n\"\n";
 	print "\"PO-Revision-Date: 2005-06-21 11:38GMT\\n\"\n";
 	print "\"Last-Translator: name <email\@host.tld>\\n\"\n";
-	print "\"Language-Team: name <email\@ddtp.debian.org>\\n\"\n";
+	print "\"Language-Team: name <email\@ddtp.debian.net>\\n\"\n";
 	print "\"MIME-Version: 1.0\\n\"\n";
 	print "\"Content-Type: text/plain; charset=UTF-8\\n\"\n";
 	print "\"Content-Transfer-Encoding: 8bit\\n\"\n";
@@ -494,8 +492,8 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			print "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
-			print "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
+			print "# Description-id: $description_id2 http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id2\n";	
+			print "# patch http://ddtp2.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$language\n";	
 	
 			if ($active) {
 				print "# This Description is active\n";
@@ -524,7 +522,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=get_md5_hex($_);
+		my $part_md5=md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$language);
 
@@ -869,7 +867,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	my $language=param('allpartiallytranslatedpackages');
 
 	print "Content-type: text/html; charset=UTF-8\n";
-	print "Location: https://ddtp.debian.org/ddt.cgi?allpreviouslytranslatedpackages=$language\n";
+	print "Location: https://ddtp2.debian.net/ddt.cgi?allpreviouslytranslatedpackages=$language\n";
 	print "\n";
 
 } else {

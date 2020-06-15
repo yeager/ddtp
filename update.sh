@@ -1,10 +1,8 @@
 #!/bin/bash
 
-. "${DDTP_CONFIG_FILE}"
+cd ~ddtp
 
-cd "${DDTP_BASE_DIR}"
-
-LOGDIR=/srv/ddtp.debian.org/cronlog
+LOGDIR=/srv/ddtp.debian.net/cronlog
 LOGPREFIX=$LOGDIR/update.cron.$(date "+%Y%m%d-%H%M")
 
 [ ! -d "$LOGDIR" ] && mkdir "$LOGDIR"
@@ -17,19 +15,18 @@ date                                      >> $LOGPREFIX.log
 ./file2Translation.sh                     >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 # Regenerate the stats files
-DISTS="${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_SUPPORTED}"
-for distribution in $DISTS
-do
-    ./ddts-stats $distribution            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-done
+./ddts-stats sid                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+./ddts-stats wheezy                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+./ddts-stats jessie                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+./ddts-stats stretch                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 ./popcon2db.pl                            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./fill_statistic.pl                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 #cp -a /home/grisu/public_html/ddtp/* /var/www/ddtp/
 
-echo -n "Rotating (/srv/ddtp.debian.org/logrotate.config)" ... >> $LOGPREFIX.log
-/usr/sbin/logrotate --state /srv/ddtp.debian.org/lib/logrotate.state /srv/ddtp.debian.org/logrotate.config
+echo -n "Rotating (/srv/ddtp.debian.net/logrotate.config)" ... >> $LOGPREFIX.log
+/usr/sbin/logrotate --state /srv/ddtp.debian.net/lib/logrotate.state /srv/ddtp.debian.net/logrotate.config
 echo "OK"                                 >> $LOGPREFIX.log
 
 date                                      >> $LOGPREFIX.log

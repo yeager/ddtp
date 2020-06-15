@@ -1,12 +1,9 @@
-use lib '/srv/ddtp.debian.org/ddts/bin/';
 use strict;
 
 package Pg_BDB;
 
-use ddts_common;
 use DBI;
 use DBD::Pg qw(:pg_types);
-use Encode;
 #DBI->trace(1);
 my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
@@ -89,7 +86,6 @@ sub get($$)
     {
         $res = 1;
     }
-
     $_[0] = $value;
 #    print STDERR "get($key) => [".(defined($value)?$value:'(undef)')."]\n";
     
@@ -101,12 +97,7 @@ sub put($$)
     my $self = shift;
     my $key = shift;
     my $value = shift;
-
-    if (Encode::is_utf8($value)) {
-        warn "put($key) non-utf8 value|";
-	#warn "put($key) non-utf8 value: $value|";
-    }
-    $value=get_utf8($value);
+    
     my $dbh = $self->{dbh};
     
     if( $self->{mode} eq "r" )
@@ -116,11 +107,13 @@ sub put($$)
     }
     
     my $sth = $dbh->prepare("UPDATE ddtss SET value = ? WHERE key = ?", {});
+    $sth->bind_param(1, undef, { pg_type => DBD::Pg::PG_BYTEA });
     $sth->execute($value, $key) or die $dbh->errstr;
     
     if ($sth->rows == 0 )  # No rows updated, needs insert
     {
         $sth = $dbh->prepare("INSERT INTO ddtss (key, value) VALUES (?,?)", {});
+        $sth->bind_param(2, undef, { pg_type => DBD::Pg::PG_BYTEA });
         $sth->execute($key, $value) or die $dbh->errstr;
     }
     return undef;
@@ -151,7 +144,7 @@ sub search($&;$)
     my $self = shift;
     my $prefix = shift;
     my $callback = shift;
-    my $regex = shift;   # Regex is optional, for performance on the db side really
+    my $regex = shift;   # Regex is optional, for performence on the db side really
 
     my $sth;
     my $dbh = $self->{dbh};
@@ -174,44 +167,4 @@ sub search($&;$)
     }
     return;
 }
-
-# Get statistics for a language
-sub get_stats($$)
-{
-    my $self = shift;
-    my $lang = shift;
-    my $dbh = $self->{dbh};
-
-    my $pending = 0;
-    my $review = 0;
-    my $sent = 0;
-
-    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? ", {});
-    $sth->execute($lang."/done/%") or die $dbh->errstr;
-    if ($sth->rows)
-    {
-        $sent= $sth->fetchrow_array;
-    }
-
-
-    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND value LIKE 'untranslated%'", {});
-    $sth->execute($lang."/packages/%") or die $dbh->errstr;
-    if ($sth->rows)
-    {
-        $pending = $sth->fetchrow_array;
-    }
-
-    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND key NOT LIKE ? AND value NOT LIKE'untranslated%'", {});
-    $sth->execute($lang."/packages/%", $lang."/packages/%/%") or die $dbh->errstr;
-    if ($sth->rows)
-    {
-        $review= $sth->fetchrow_array;
-    }
-
-    my %res;
-    $res{untranslated} = $pending;
-    $res{done} = $sent;
-    $res{forreview} = $review;
-    return \%res;
-}
--1;
+1;

@@ -5,7 +5,7 @@ use warnings;
 
 use DBI;
 use Encode;
-my @DSN = ("DBI:Pg:service=ddtp", "", "");
+my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
@@ -79,7 +79,7 @@ sub check_encoding
 
   eval {
     # This will exit the eval if the code isn't valid UTF-8
-    Encode::decode_utf8( $str, Encode::FB_CROAK | Encode::LEAVE_SRC);
+    Encode::decode_utf8( $str, Encode::FB_CROAK );
   };
   # Valid UTF-8, next
   return $str unless $@;

@@ -30,7 +30,7 @@ per cron:
         - make the gnuplot pics
     -> call file2Translation.sh
        # generate the Translation files
-        - download all files from http://ftp-master.debian.org/i18n/
+        - download alle files from http://ftp-master.debian.org/i18n/
         -> call file2Translation.pl for all dists and langs
             # generate one Translation file
         -> call ddtp-dinstall/ddtp_i18n_check.sh
@@ -48,7 +48,7 @@ per cron:
         -> call file2Translation.pl for all dists and langs
            # generate one udd Translation file
 
-unknown: ;-)
+unknow: ;-)
  - db2status_page.cgi
    # generate a translation status page
 
