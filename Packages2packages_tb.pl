@@ -1,6 +1,7 @@
 #!/usr/bin/perl -w
 use strict;
 use DBI;
+use open ':encoding(UTF-8)';
 my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,

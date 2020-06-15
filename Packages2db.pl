@@ -3,6 +3,7 @@ use lib '/srv/ddtp.debian.org/ddts/bin/';
 use diagnostics;
 use strict;
 use ddts_common;
+use open ':encoding(UTF-8)';
 
 my $packagefile= shift(@ARGV);
 my $distribution= shift(@ARGV);
