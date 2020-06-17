@@ -94,6 +94,16 @@ sub scan_packages_file {
 		return $description_id;
 	}
 
+	sub get_description_from_md5 {
+		my $description_md5= shift(@_);
+		my $description;
+
+		my $sth = $dbh->prepare("SELECT description FROM description_tb WHERE description_md5=?");
+		$sth->execute($description_md5);
+		($description) = $sth->fetchrow_array;
+		return $description;
+	}
+
 	sub get_description_tag_id {
 		my $description_id= shift(@_);
 		my $distribution= shift(@_);
@@ -281,6 +291,16 @@ sub scan_packages_file {
 					} else {
 						$dbh->do("INSERT INTO description_tag_tb (description_id, tag, date_begin, date_end) VALUES (?,?,CURRENT_DATE,CURRENT_DATE);", undef, $description_id, $distribution);
 					}
+
+					# Fix previosly broken descriptions by a bug in import code
+					my $description_in_db;
+					$description_in_db = get_description_from_md5($descr_md5);
+					if ($description_in_db ne $description) {
+						print "Update description for $package ($description_id, $descr_md5)\n";
+						$dbh->do("UPDATE description_tb SET description = ? WHERE description_id = ? AND package = ? AND description <> ?", undef,
+								$description, $description_id, $package, $description);
+					}
+
 					# Track changes in priority. Here we update the details of the description if one of:
 					# - A package with this description comes along with a higher priority (could still be same package)
 					# - The current package has a different (possibly lower) priority than before
