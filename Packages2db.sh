@@ -38,7 +38,7 @@ load_distribution ()
 PARTS="main contrib"
 DISTS="$DDTP_DISTS_SUPPORTED $DDTP_DISTS_TESTING"
 for DIST in $DISTS; do
-    load_distribution $DIST $PARTS
+    load_distribution $DIST "$PARTS"
 done
 
 # Clear active before loading sid (which is what counts as active)
