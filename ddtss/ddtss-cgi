@@ -766,7 +766,7 @@ sub main_display
 #        $q->col( { -width => '200px' } ) ;
   print "<tr><td valign='top' >\n";
   print "<div class='untranslated'>\n",
-        $q->h2("Pending translation", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
+        $q->h2("Pending translation (".scalar(@$untranslated).") ", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
         (scalar(@$forreview) > 15 ? $q->b("The number of translations pending review has gotten quite large.<br>Consider reviewing some translations first.") : ""),
         (scalar(@$untranslated) 
           ? $q->ol(map { $q->li( $q->a({href=>"translate/$_->[0]"}, $_->[0]), " (priority $_->[1]".($_->[2]?", busy":"").")") } @$untranslated)
@@ -822,7 +822,7 @@ sub main_display
           : "None"),
         "</div>\n";
   print "<div class='translated'>\n",
-        $q->h2("Recently translated", help("Logs from the DDTS of translation recently sent.\nIf it says (check) review the log and resend if necessary")),
+        $q->h2("Recently translated (".scalar(@$translated).") ", help("Logs from the DDTS of translation recently sent.\nIf it says (check) review the log and resend if necessary")),
         (scalar(@$translated)
           ? $q->ol(map { $q->li( $q->a({href=>"translated/$_->[3]"}, $_->[0]), "($_->[1]) $_->[2]") } @$translated)
           : "None"),
