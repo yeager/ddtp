@@ -715,13 +715,13 @@ sub main_display
   @projectmessages=reverse (@projectmessages);
   my $msg_count=scalar(@projectmessages);
   @projectmessages=(splice (@projectmessages,0,5));
-  print (scalar(@projectmessages)
+  print scalar(@projectmessages)
           ? $q->ul(map { 
               my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin) ? $q->a( {href=>"$realself/delprojectmessage/$msg_count"}, "DEL" ) : "" ),"<br>",$q->b($message));
             } (@projectmessages) )
-          : "None"),
+          : "None",
         "</div>\n";
 
 
@@ -741,14 +741,14 @@ sub main_display
   @teammessages=reverse (@teammessages);
   $msg_count=scalar(@teammessages);
   @teammessages=(splice (@teammessages,0,5));
-  print (scalar(@teammessages)
+  print scalar(@teammessages)
           ? $q->ul(map { 
               my ($userfrom,$timestamp,$message) = ($_ =~ /\((\w+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin)
 	      ? $q->a( {href=>"$realself/delteammessage/$msg_count"}, "DEL" ) : "" ),"<br>",$q->b($message));
             } (@teammessages) )
-          : "None"),
+          : "None",
         "</div>\n";
 
   if( $requirelogin )
@@ -807,13 +807,13 @@ sub main_display
   @messages=reverse (@messages);
   $msg_count=scalar(@messages);
   @messages=(splice (@messages,0,10));
-  print (scalar(@messages)
+  print scalar(@messages)
           ? $q->ul(map { 
 	      my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ".$q->a( {href=>"$realself/delmessage/$msg_count"}, "DEL" )."<br>",$q->b($message));
 	    } @messages )
-          : "None"),
+          : "None",
         "</div>\n";
   print "<div class='reviewed'>\n",
         $q->h2("Reviewed by you (".scalar(@$reviewed).") ", help("List of translations you have already reviewed.\nYou can still make changes though.")),
