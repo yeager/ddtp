@@ -792,8 +792,9 @@ sub main_display
 #        "</div>\n";
   print "</td><td valign='top' >\n";
   print "<div class='infobox'>\n",
-        $q->h2("Infos about $realname:", help("About your account, some stats,....")),
+        $q->h2("About you", help("About your account, some stats,....")),
 	"<ul>\n";
+  print	$q->li( "Real name: ".$realname);
   print	$q->li( "Account: ".$user);
   print	$q->li( "logged_in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
   print	$q->li( "not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
