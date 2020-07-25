@@ -796,8 +796,8 @@ sub main_display
 	"<ul>\n";
   print	$q->li( "Real name: ".$realname);
   print	$q->li( "Account: ".$user);
-  print	$q->li( "logged_in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
-  print	$q->li( "not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
+  print	$q->li( "Status: logged in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
+  print	$q->li( "Status: not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
   print	$q->li( $q->a({-href => "$realself/userlist/$lang"}, "Teamlist") ) if ($is_admin);
   print	$q->li( "Translations: $counttranslations");
   print	$q->li( "Reviews: $countreviews");
