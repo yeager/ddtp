@@ -846,7 +846,8 @@ sub main_display
   }
   else
   {
-    print "Logged in as $user";
+    print " ".
+           "Logged in as $user";
   }
   print $q->end_html;
 }
