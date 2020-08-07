@@ -335,8 +335,8 @@ rogue	malevolo, malintenzionato<br><br>Riferito a programmi o nodi di una rete<b
 root	invariato (utente), radice (es. directory radice)<br><br>Suggerimento non a glossario
 root file system	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 roster	invariato (terminologia chat)<br><br>Suggerimento non a glossario
-round-trip	round trip<br><br>Suggerimento non a glossario
-round trip	invariato<br><br>Suggerimento non a glossario
+round-trip	round trip<br><br>Riferito a reti<br><br>Suggerimento non a glossario
+round trip	invariato<br><br>Riferito a reti<br><br>Suggerimento non a glossario
 route	instradare, instradamento<br><br>[fonte: http://tp.linux.it/glossario.html]
 router	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 routine	invariato, procedura<br><br>Suggerimento non a glossario
