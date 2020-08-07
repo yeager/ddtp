@@ -336,7 +336,7 @@ root	invariato (utente), radice (es. directory radice)<br><br>Suggerimento non a
 root file system	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 roster	invariato (terminologia chat)<br><br>Suggerimento non a glossario
 round-trip	round trip<br><br>Riferito a reti<br><br>Suggerimento non a glossario
-round trip	invariato<br><br>Riferito a reti<br><br>Suggerimento non a glossario
+round trip	invariato, in forma "round trip"<br><br>Riferito a reti<br><br>Suggerimento non a glossario
 route	instradare, instradamento<br><br>[fonte: http://tp.linux.it/glossario.html]
 router	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 routine	invariato, procedura<br><br>Suggerimento non a glossario
