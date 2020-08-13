@@ -95,7 +95,7 @@ device	invariato, dispositivo<br><br>Se ci si riferisce a un oggetto tra quelli 
 device driver	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 dialog	dialogo, riquadro di dialogo<br><br>Suggerimento non a glossario
 digest	invariato<br><br>Genere maschile.<br><br>[fonte: http://tp.linux.it/glossario.html]
-directories     (plurale di directory) invariante "directory" <br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
+directories	(plurale di directory) invariante "directory" <br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 directory	invariato<br><br>Genere femminile.<br><br>[fonte: http://tp.linux.it/glossario.html]
 disclaimer	liberatoria<br><br>[fonte: http://tp.linux.it/glossario.html]
 display	visualizzare<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -119,7 +119,7 @@ embed	integrare, incorporare<br><br>[fonte: http://tp.linux.it/glossario.html]
 embedded	integrato<br><br>Ad esempio "embedded system" diventa "sistema integrato"<br><br>[fonte: http://tp.linux.it/glossario.html]
 encrypt	cifrare<br><br>[fonte: http://tp.linux.it/glossario.html]
 endpoint	estremità<br><br>Usato nel contesto di connessioni e collegamenti.<br><br>[fonte: http://tp.linux.it/glossario.html]<br><br>punto terminale, invariato<br><br>
-entries   (plurale di entry) voci<br><br>[fonte: http://tp.linux.it/glossario.html]
+entries		(plurale di entry) voci<br><br>[fonte: http://tp.linux.it/glossario.html]
 entry	voce<br><br>[fonte: http://tp.linux.it/glossario.html]
 escape sequence	sequenza di escape<br><br>[fonte: http://tp.linux.it/glossario.html]
 e-mail	email, messaggio di posta elettronica, messaggio (se chiaro dal contesto)<br><br>Non a glossario
@@ -128,14 +128,14 @@ exception	eccezione<br><br>[fonte: http://tp.linux.it/glossario.html]
 facility        funzionalità<br><br>Suggerimento non a glossario
 facilities	funzionalità<br><br>Suggerimento non a glossario
 factoid	fattoide<br><br>Suggerimento non a glossario
-factories   fabbriche<br><br>Oggetti nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
-factory	    fabbrica<br><br>Oggetto nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
+factories	fabbriche<br><br>Oggetti nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
+factory		fabbrica<br><br>Oggetto nella programmazione a componenti (CORBA, etc.)<br><br>[fonte: http://tp.linux.it/glossario.html]
 fallback	ripiego<br><br>[fonte: http://tp.linux.it/glossario.html]
 field	campo<br><br>[fonte: http://tp.linux.it/glossario.html]
 FIFO	invariato<br><br>Normalmente usato come aggettivo e va quindi coniugato, ma in caso venga usato come sostantivo è femminile (es. "la (coda) FIFO", "la (pipe) FIFO").<br><br>[fonte: http://tp.linux.it/glossario.html]
 filesystem	invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
 file system	invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
-file-system     invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
+file-system	invariato, nella forma "file system"<br><br>[fonte: http://tp.linux.it/glossario.html]; la grafia con 2 parole staccate come da decisione DDTP
 fingerprint	invariato, impronta<br><br>Suggerimento non a glossario
 firewall	invariato<br><br>Genere maschile<br><br>[fonte: http://tp.linux.it/glossario.html]
 firmware	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
@@ -167,7 +167,7 @@ groupware	invariato<br><br>Suggerimento non a glossario
 handle	gestire<br><br>[fonte: http://tp.linux.it/glossario.html]
 handler	gestore<br><br>Suggerimento non a glossario
 handshake	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
-hardcopies      copie fisiche<br><br>Suggerimento non a glossario
+hardcopies	copie fisiche<br><br>Suggerimento non a glossario
 hardcopy	copia fisica<br><br>Suggerimento non a glossario
 hash	invariato<br><br>Suggerimento non a glossario
 hash table	tabella hash<br><br>[fonte: http://tp.linux.it/glossario.html]
