@@ -11,7 +11,7 @@ use LWP::Simple;
 use utf8;
 #use Text::Iconv;
 use MIME::Entity;
-use CGI qw/escapeHTML/;
+use CGI qw/escapeHTML -utf8/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
 
