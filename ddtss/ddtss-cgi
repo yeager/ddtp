@@ -14,6 +14,7 @@ use MIME::Entity;
 use CGI qw/escapeHTML -utf8/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
+use Data::Validate::IP;
 
 binmode(STDOUT, ":utf8");
 $ENV{TZ} = "Europe/Amsterdam";
@@ -42,7 +43,8 @@ if( defined $user )
 {
   ($user,$lang) = split /,/, $user;
   
-  if( $user !~ /^\d+\.\d+\.\d+\.\d+$/ )
+  my $validator=Data::Validate::IP->new;
+  if(not $validator->is_ip($user))
   {
     if( not validate_user($user) )
     { undef $user }
