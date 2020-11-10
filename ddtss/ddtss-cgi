@@ -36,6 +36,7 @@ my $is_admin = 0;
 
 #$user = "kleptog:S7xgBKLo,xx";
 #$user = "80.61.178.170,xx";
+#$user = "2a03:6f00:1::5c35:6075,xx";
 
 if( defined $user )
 {
@@ -159,8 +160,11 @@ elsif( $path =~ m:^/(\w{2,5})(/.*)?$: )
 
   $self = $self."/".$lang;
   
-  # Remove key from user field
-  $user =~ s/:.*//;  
+  if( $logged_in )
+  {
+    # Remove key from user field
+    $user =~ s/:.*//;
+  }
   if( $path eq "/" )
   {
     main_display();
