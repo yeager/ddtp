@@ -50,8 +50,8 @@ load_distribution $DDTP_DISTS_UNSTABLE $PARTS
 # Regular vacuum to cut disk usage
 psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
 
-cd "${DDTP_BASE_DIR}"
-pg_dump "${DDTP_PSQL_CONNECTION_STRING}" | grep -v 'md5password' |  gzip > pg_dump/pg_ddts.dump.gz
-chmod 644 pg_dump/pg_ddts.dump.gz
+#cd "${DDTP_BASE_DIR}"
+#pg_dump "${DDTP_PSQL_CONNECTION_STRING}" | grep -v 'md5password' |  gzip > pg_dump/pg_ddts.dump.gz
+#chmod 644 pg_dump/pg_ddts.dump.gz
 
 # cp -a pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz
