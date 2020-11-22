@@ -2,10 +2,9 @@
 use POSIX qw(strftime);
 #use DB_File::Lock;
 use Pg_BDB;
-use open ':encoding(UTF-8)';
 use Data::Dumper;
 use Text::Iconv;
-use Algorithm::Diff qw(compact_diff);
+use Algorithm::Diff::XS qw(compact_diff);
 
 use ddts_lib;
 
@@ -276,7 +275,7 @@ sub DDTSS_Load_Wordlist
 {
   my $lang = shift;
   my $fh;
-  open $fh, "/srv/ddtp.debian.org/ddtss/words-$lang.txt" or return undef;
+  open $fh, "/org/ddtp.debian.net/ddtss/words-$lang.txt" or return undef;
   
   my $wordlist = {};
   
@@ -475,18 +474,6 @@ sub DDTSS_CreateDiff
   return \@res3;
 }
 
-sub DDTSS_GetStats_Langs
-{
-  my $db = shift;
-  my $langs = shift;
-  my %score;
-  my @langs = split /,/,$langs;
-  for my $lang (@langs) {
-    $score{$lang} = $db->get_stats($lang);
-  }
-  return \%score;
-}
-
 sub DDTSS_GetStats
 {
   my $db = shift;
@@ -540,7 +527,7 @@ sub DDTSS_Reparent_Owners
     {
       my($key,$value) = @_;
       return unless $key =~ m,^\w+/packages/[\w.+-]+/(owner|reviewers)$,;
-# Disable reparenting locks, because the algorithm doesn't preserve order
+# Disable reparenting locks, because the algorithm doesn't preverse order
 #                  or $key =~ m,^lock/\w+/packages/[\w.+-]+$,);
       return unless $value =~ /$oldid/;
       
@@ -692,8 +679,8 @@ sub submit_one_package
   $reviewers ||= '';
 
   # Replace any middle dots with non-breaking spaces. Workaround for buggy browsers
-  $long =~ s/\x{00B7}/\x{00A0}/g;
-  $short =~ s/\x{00B7}/\x{00A0}/g;
+  $long =~ s/\xC2\xB7/\xC2\xA0/g; 
+  $short =~ s/\xC2\xB7/\xC2\xA0/g;
     
   # Substitute translated description in, for logs
   unless( $data =~ s/^Description-[\w.-]+:(( .*)?\n)+#/Description-$lang.UTF-8: $short\n$long\n#/m )

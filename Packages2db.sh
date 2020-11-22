@@ -1,10 +1,8 @@
 #!/bin/bash -e
 
-. "${DDTP_CONFIG_FILE}"
-
 INPORT2DB="../Packages2db.pl"
 
-cd "${DDTP_BASE_DIR}/Packages"
+cd ~ddtp/Packages
 
 load_distribution ()
 {
@@ -42,13 +40,13 @@ for DIST in $DISTS; do
 done
 
 # Clear active before loading sid (which is what counts as active)
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE active_tb"
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE part_description_tb"
+psql ddtp -c "TRUNCATE active_tb"
+psql ddtp -c "TRUNCATE part_description_tb"
 
-load_distribution $DDTP_DISTS_UNSTABLE $PARTS
+load_distribution sid $PARTS
 
 # Regular vacuum to cut disk usage
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
+psql ddtp -c "VACUUM"
 
 #cd "${DDTP_BASE_DIR}"
 #pg_dump "${DDTP_PSQL_CONNECTION_STRING}" | grep -v 'md5password' |  gzip > pg_dump/pg_ddts.dump.gz

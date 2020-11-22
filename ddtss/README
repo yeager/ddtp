@@ -38,7 +38,7 @@ This is the script that processes incoming mail. The intention is that you
 run it from your procmailrc like so:
 
 :0c
-* From: pdesc@ddtp.debian.org
+* From: pdesc@ddtp.debian.net
 | ~/perl/wherever/ddtss-receive
 
 However, for testing purposes you can just pipe the emails from your mailer

@@ -1,11 +1,9 @@
 #!/bin/bash -e
 
-. "${DDTP_CONFIG_FILE}"
-
 INPORT2DB="./Packages2packages_tb.pl"
 DB2FILE="./packages_tb2Packages.pl"
 
-cd "${DDTP_BASE_DIR}"
+cd ~ddtp
 
 DIST="llx0809-backports llx0809-proposed llx0809-security llx0809-updates llx0809"
 PART=" main multiverse restricted universe"
@@ -27,7 +25,7 @@ done
 
 
 # Clear active before loading sid (which is what counts as active)
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE packages_tb"
+psql ddtp -c "TRUNCATE packages_tb"
 for part in $PART
 do
 	for dist in $DIST
@@ -43,5 +41,5 @@ $DB2FILE Packages/Packages-lliurex_${distribution}
 rm -f Packages/Packages-lliurex_${distribution}.bz2
 bzip2 Packages/Packages-lliurex_${distribution}
 # Regular vacuum to cut disk usage
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
+psql ddtp -c "VACUUM"
 

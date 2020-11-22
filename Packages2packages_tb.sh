@@ -1,13 +1,11 @@
 #!/bin/bash -e
 
-. "${DDTP_CONFIG_FILE}"
-
 INPORT2DB="./Packages2packages_tb.pl"
 DB2FILE="./packages_tb2Packages.pl"
 
-cd "${DDTP_BASE_DIR}"
+cd ~ddtp
 
-DISTS="amd64 armel i386 mips64el mips mipsel powerpc armhf arm64 ppc64el s390x"
+DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc armhf arm64 ppc64el s390x"
 PART="main contrib"
 DISTRIBUTION="${DDTP_DISTS_SUPPORTED} ${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_TESTING}"
 MIRROR=http://ftp.de.debian.org/debian/dists
@@ -52,7 +50,7 @@ do
 	do
 		# Clear active before loading sid (which is what counts as active)
 		echo -n "`date`: packages_tb "
-		psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE packages_tb"
+		psql ddtp -c "TRUNCATE packages_tb"
 
 		for arch in $DISTS
 		do
@@ -77,4 +75,4 @@ do
 done
 # Regular vacuum to cut disk usage
 echo -n "`date`: "
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
+psql ddtp -c "VACUUM"

@@ -1,15 +1,13 @@
 #!/bin/bash -e
 
-. "${DDTP_CONFIG_FILE}"
-
-cd "${DDTP_BASE_DIR}"
+cd ~
 
 rm -rf pos
 mkdir -p pos
 
 if [ "x$1" = "x" ]
 then
-	LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
+	LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 else
 	LANGS=$1
 fi

@@ -3,7 +3,7 @@ churro. It's an odd collection performing a number of tasks. Whether this is
 the right place for them in debatable, but I (kleptog) couldn't come up with
 something. Perhaps after the server reorganisation it will be clearer.
 
-db2file.pl - Exports the translations into a hierarchy of files on disk
+db2file.pl - Exports the translations into a hierachy of files on disk
 db2po.pl - Exports the translations into a hierarchy of po files on disk
 db2po.sh - Script to drive db2po.pl for each language
 db2status_page.cgi - Produces a big table of translations (is this used?)

@@ -1,4 +1,4 @@
-use lib '/srv/ddtp.debian.org/ddts/bin/';
+use lib '/org/ddtp.debian.net/ddts/bin/';
 #use diagnostics;
 #use strict;
 use ddts_config;
@@ -6,7 +6,6 @@ use ddts_common;
 
 use DBI;
 use Digest::MD5 qw(md5_hex);
-use Encode;
 
 use MIME::Parser;
 use MIME::Entity;
@@ -57,7 +56,7 @@ sub get_parttrans ($) {
 	return (@packages);
 }
 
-# This is _copied_ from /srv/ddtp.debian.org/ddts.cgi
+# This is _copied_ from /org/ddtp.debian.net/ddts.cgi
 sub get_versions ($) {
 	my $desc_id = shift;
 
@@ -74,7 +73,7 @@ sub get_versions ($) {
 	return (@versions);
 }
 
-# This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
+# This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
 sub desc_to_parts ($) {
         my $desc = shift;
 
@@ -102,7 +101,7 @@ sub desc_to_parts ($) {
 
 }
 
-# This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
+# This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
 sub own_a_description ($$$) {
 	my $desc_id = shift;
 	my $lang = shift;
@@ -125,7 +124,7 @@ sub own_a_description ($$$) {
 	return 0;
 }
 
-# This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
+# This is _copied_ from /org/ddtp.debian.net/ddts/bin/mailparser.pl
 sub add_description_to_db
 {
 	my $from_address= shift(@_);
@@ -158,8 +157,8 @@ sub add_description_to_db
 	      "description_trans=$description_trans",
 	      "lang_postfix=$lang_postfix";
 
-	$md5sum_description=get_md5_hex($description);
-	$md5sum_description_trans=get_md5_hex($description_trans);
+	$md5sum_description=md5_hex($description);
+	$md5sum_description_trans=md5_hex($description_trans);
 
 	debug "md5sum_description=$md5sum_description";
 
@@ -257,7 +256,7 @@ sub add_description_to_db
 			$dbh->rollback; # undo the incomplete changes
 		} else {
 			status	"add the translation in the db";
-			status	"see https://ddtp.debian.org/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
+			status	"see http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id&language=$lang_postfix";
 			status	"";
 			own_a_description($description_id,$lang_postfix,$from_address);
 		}
@@ -272,7 +271,7 @@ sub add_description_to_db
 
 		my @e_parts_md5;
 		foreach (@e_parts) {
-			push @e_parts_md5,get_md5_hex($_);
+			push @e_parts_md5,md5_hex($_);					
 		}
 
 		if ($#e_parts_md5 = $#t_parts) {
@@ -423,7 +422,7 @@ sub get_untrans_file_from_db
 
 	my $num=0;
 	foreach (@parts) {
-		my $part_md5=get_md5_hex($_);
+		my $part_md5=md5_hex($_);
 		$sth = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 		$sth->execute($part_md5,$lang_postfix);
 
@@ -460,8 +459,8 @@ sub get_untrans_file_from_db
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
-			$body .= "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
-			$body .= "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
+			$body .= "# Description-id: $description_id2 http://ddtp2.debian.net/ddt.cgi?desc_id=$description_id2\n";	
+			$body .= "# patch http://ddtp2.debian.net/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
 	
 			if ($active) {
 				$body .= "# This Description is active\n";
@@ -660,14 +659,14 @@ sub get_commonpackages_by_text
 		return $description_id;
 	}
 
-	my $md5sum_description=get_md5_hex($description);
+	my $md5sum_description=md5_hex($description);
 	my $description_id=get_description_id($md5sum_description);
 
 	my @parts = desc_to_parts($description);
 	my $count=0;
 	foreach (@parts) {
 		my $sth = $dbh->prepare("SELECT description_id FROM part_description_tb WHERE part_md5=?");
-		$sth->execute(get_md5_hex($_));
+		$sth->execute(md5_hex($_));
 
 		my $desc_id;
 		my $count_common=0;

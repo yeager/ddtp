@@ -12,7 +12,7 @@ my $dbh = DBI->connect(@DSN,
 
 die $DBI::errstr unless $dbh;
 
-my $data = "/srv/ddtp.debian.org/Packages/";
+my $data = "/org/ddtp.debian.net/Packages/";
 
 my $file = shift;
 die "Usage: $0 <Packages>\n" unless defined $file;

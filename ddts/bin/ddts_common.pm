@@ -17,14 +17,10 @@ $VERSION=1.00;
 	debug
 	warning
 	suicide
-	get_utf8
-        get_utf8_bin
-        get_md5_hex
 	);
 
 my $inCGI = defined $ENV{SCRIPT_NAME};
 
-use Encode;
 use Digest::MD5 qw(md5_hex);
 use File::stat;
 
@@ -159,39 +155,5 @@ sub warning (@) {
 		print "$_\n";
 	}
 }
-
-# get_utf8_bin
-#
-# return always binary represantation of utf8 string.
-#
-# input:
-#   utf8 string or octets
-sub get_utf8_bin($) {
-    my $str = shift;
-    return Encode::is_utf8($str) ? Encode::encode("UTF-8", $str, Encode::FB_CROAK | Encode::LEAVE_SRC) : $str;
-}
-
-# get_md5_hex
-#
-# return md5 hash of the input string
-#
-# input:
-#   utf8 string or octets
-sub get_md5_hex($) {
-    my $str = shift;
-    return md5_hex(get_utf8_bin($str));
-}
-
-# get_utf8
-#
-# return valid utf8 string
-#
-# input:
-#   utf8 string or octets
-sub get_utf8($) {
-    my $str = shift;
-    return Encode::is_utf8($str) ? $str : Encode::decode("UTF-8", $str, Encode::FB_CROAK | Encode::LEAVE_SRC);
-}
-
 
 1;

@@ -1,12 +1,10 @@
 #!/usr/bin/perl -w
-use lib '/srv/ddtp.debian.org/ddts/bin/';
 use strict;
-use ddts_common;
 use LWP::Simple;
 use POSIX qw(strftime);
 use Digest::MD5 qw(md5_hex);
 use DBI;
-my @DSN = ("DBI:Pg:service=ddtp", "", "");
+my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
@@ -44,14 +42,14 @@ my %longnames = (
     zh_TW => 'Traditional Chinese',
     km_KH => 'Cambodian (Khmer)',
 );
-my $data = "/srv/ddtp.debian.org/Packages/";
+my $data = "/srv/ddtp.debian.net/Packages/";
 
 my $DIST = shift || "etch";
 my $ARCH = "amd64";
 my $SECTION = "main";
 
 my $POPCON = "http://popcon.debian.org/by_vote";
-my $OUTPUT = "/srv/ddtp.debian.org/www/stats/stats-${DIST}.html";
+my $OUTPUT = "/srv/ddtp.debian.net/www/stats/stats-${DIST}.html";
 
 my $POPCON_COUNT = 500;
 
@@ -91,7 +89,7 @@ sub fetch_data
 sub load_packages
 {
   print "Loading package file\n";
-  my $fh = open_bz2_file( "/srv/ddtp.debian.org/Packages/Packages_${DIST}_main_${ARCH}.gz" );
+  my $fh = open_bz2_file( "/org/ddtp.debian.net/Packages/Packages_${DIST}_main_${ARCH}.gz" );
   parse_header_format( $fh, \&process_package );
   close $fh;
 }
@@ -104,7 +102,7 @@ sub process_package
   if( defined $hash->{"Description-md5"} ) {
     $md5 = $hash->{"Description-md5"};
   } else {
-    $md5 = get_md5_hex( $hash->{Description}."\n" );
+    $md5 = md5_hex( $hash->{Description}."\n" );
   }
 #  print "$hash->{Package} : $md5\n";
   my $package = $hash->{Package};
@@ -195,7 +193,7 @@ sub report_translations
         next;
       }
      
-      # Check if relevant to us
+      # Check if relevent to us
 #      next if not defined $descrlist{$package}{$md5};
       
       # Eventually this will assign the desc_id to each package
@@ -249,7 +247,7 @@ sub report_translations
     }
     $total_counts{popconN} = $POPCON_COUNT;
     
-    # PopconRank scores, we go through the entire list of packages and if it's translated, add the vote count
+    # PopconRank scores, we go throug the entire list of packages and if it's translated, add the vote count
     for my $package (keys %popconrank)
     {
       # We don't worry about warnings here, too many packages to worry about
@@ -305,7 +303,7 @@ sub report_translations
   }
 }
 
-# Called after load_package, to retrieve update info from website
+# Called after load_package, to retrive update info from website
 sub parse_ddtp_index
 {
   $important_packages{'kuvert'} = 1;

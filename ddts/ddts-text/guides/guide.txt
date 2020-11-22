@@ -6,9 +6,9 @@ Several translators can translate the package description and the server
 coordinate their works.
 
 
-The email address from server:     pdesc@ddtp.debian.org
+The email address from server:     pdesc@ddtp.debian.net
 The master of the server:          Michael Bramer <grisu@debian.org>
-Homepage:                          https://ddtp.debian.org/
+Homepage:                          http://ddtp.debian.net/
 
 
 Supported <langpostfix> are now:

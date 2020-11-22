@@ -1,15 +1,14 @@
 #!/bin/bash -e
 
-. "${DDTP_CONFIG_FILE}"
-
-cd "${DDTP_BASE_DIR}"
-
+cd ~ddtp
 
 # Fetch active langs from database
-LANGS=`psql "${DDTP_PSQL_CONNECTION_STRING}" -q -A -t -c "select distinct language from translation_tb where description_id>1"`
+LANGS=`psql ddtp -q -A -t -c "select distinct language from translation_tb where description_id>1"`
 
-DISTS="${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_TESTING}"
-
+#DISTS="lenny sid"
+#DISTS="squeeze sid"
+#DISTS="wheezy sid"
+DISTS="sid buster"
 date
 echo "Downloading package lists from http://ftp-master.debian.org/i18n/ ..."
 mkdir -p packagelist
@@ -46,8 +45,7 @@ done
 rm -rf ./Translation-files_to-check
 cp -a ./Translation-files_new/ ./Translation-files_to-check
 
-
-TESTING="${DDTP_DISTS_TESTING}" ./ddtp-dinstall/ddtp_i18n_check.sh ./Translation-files_to-check/ ./packagelist/
+./ddtp-dinstall/ddtp_i18n_check.sh ./Translation-files_to-check/ ./packagelist/
 
 rm -rf Translation-files
 mv Translation-files_new Translation-files
