@@ -1,8 +1,10 @@
 #!/bin/bash
 
-cd ~ddtp
+. "${DDTP_CONFIG_FILE}"
 
-LOGDIR=/srv/ddtp.debian.net/cronlog
+cd "${DDTP_BASE_DIR}"
+
+LOGDIR=/srv/ddtp.debian.org/cronlog
 LOGPREFIX=$LOGDIR/update.cron.$(date "+%Y%m%d-%H%M")
 
 [ ! -d "$LOGDIR" ] && mkdir "$LOGDIR"
@@ -17,13 +19,16 @@ date                                      >> $LOGPREFIX.log
 ./db2po.sh zh_CN sid                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 
 # Regenerate the stats files
-./ddts-stats sid                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats wheezy                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-./ddts-stats squeeze                      >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+# Regenerate the stats files
+DISTS="${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_SUPPORTED}"
+for distribution in $DISTS
+do
+    ./ddts-stats $distribution            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+done
 
 #cp -a /home/grisu/public_html/ddtp/* /var/www/ddtp/
 
-#/usr/sbin/logrotate --state /org/ddtp.debian.net/lib/logrotate.state /org/ddtp.debian.net/logrotate.config
+#/usr/sbin/logrotate --state /srv/ddtp.debian.org/lib/logrotate.state /srv/ddtp.debian.org/logrotate.config
 
 cat $LOGPREFIX.err
 

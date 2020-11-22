@@ -1,0 +1,3 @@
+DDTP_DISTS_SUPPORTED="jessie stretch buster"
+DDTP_DISTS_TESTING="bullseye"
+DDTP_DISTS_UNSTABLE="sid"

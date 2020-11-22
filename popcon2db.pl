@@ -14,7 +14,7 @@ my $dbh = DBI->connect(@DSN,
 
 die $DBI::errstr unless $dbh;
 
-my $data = "/srv/ddtp.debian.net/Packages/";
+my $data = "/srv/ddtp.debian.org/Packages/";
 
 my $POPCON = "http://popcon.debian.org/by_vote";
 

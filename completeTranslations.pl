@@ -2,6 +2,9 @@
 
 use diagnostics;
 use strict;
+use lib '/srv/ddtp.debian.org/ddts/bin/';
+use ddts_common;
+use Encode;
 
 my $count=0;
 my $count_trans=0;
@@ -11,7 +14,7 @@ my $count_1part=0;
 use DBI;
 use Digest::MD5 qw(md5_hex);
 
-my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
+my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
@@ -75,7 +78,7 @@ sub get_descrition_ids {
 
 		#print "parts-md5sum: \n";
 		foreach (@parts) {
-			my $part_md5=md5_hex($_);
+			my $part_md5=get_md5_hex($_);
 			#print $part_md5 . " ";
 			my $sth2 = $dbh->prepare("SELECT part FROM part_tb WHERE part_md5=? and language=?");
 			$sth2->execute($part_md5,$lang);
