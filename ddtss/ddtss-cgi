@@ -8,9 +8,10 @@ use DDTSS_Pg;
 use LWP::Simple;
 #use Text::Iconv;
 use MIME::Entity;
-use CGI qw/escapeHTML/;
+use CGI qw/escapeHTML -utf8/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
+use Data::Validate::IP;
 
 $ENV{TZ} = "Europe/Amsterdam";
 my $stylesheet = "/ddtss/ddtss.css";
@@ -32,12 +33,14 @@ my $is_admin = 0;
 
 #$user = "kleptog:S7xgBKLo,xx";
 #$user = "80.61.178.170,xx";
+#$user = "2a03:6f00:1::5c35:6075,xx";
 
 if( defined $user )
 {
   ($user,$lang) = split /,/, $user;
   
-  if( $user !~ /^\d+\.\d+\.\d+\.\d+$/ )
+  my $validator=Data::Validate::IP->new;
+  if(not $validator->is_ip($user))
   {
     if( not validate_user($user) )
     { undef $user }
@@ -155,8 +158,11 @@ elsif( $path =~ m:^/(\w{2,5})(/.*)?$: )
 
   $self = $self."/".$lang;
   
-  # Remove key from user field
-  $user =~ s/:.*//;  
+  if( $logged_in )
+  {
+    # Remove key from user field
+    $user =~ s/:.*//;
+  }
   if( $path eq "/" )
   {
     main_display();
@@ -639,7 +645,7 @@ sub display_langlist
 
 sub help
 {
-  return $q->div( { -class => 'help', -title => shift }, "?"),"\n";
+  return $q->span( { -class => 'help', -title => shift }, "?"),"\n";
   
 }
 
@@ -706,18 +712,18 @@ sub main_display
 #  print $q->p({-style=>'color: #ff0000'}, "Scheduled downtime: 08:00-10:00 UTC on 5 June 2011");
   #print $q->p({-style=>'color: #ff0000'}, "The DDTSS has been moved to real database to improve reliability. If you experience any problems please email the Debian-I18n mailing list &lt;debian-i18n\@lists.debian.org&gt;");
 
-  print "<div class=messages>\n",$q->h3("Project-Messages (".scalar(@projectmessages)."):", help("Messages for the DDTP"));
+  print "<div class='messages'>\n",$q->h3("Project-Messages (".scalar(@projectmessages)."):", help("Messages for the DDTP"));
   print $q->a( {href=>"$realself/messagetoproject", onclick=>"return popup(this.href)"}, "(Write a new project message)" ),'<br>' if ($is_admin);
   @projectmessages=reverse (@projectmessages);
   my $msg_count=scalar(@projectmessages);
   @projectmessages=(splice (@projectmessages,0,5));
-  print (scalar(@projectmessages)
+  print scalar(@projectmessages)
           ? $q->ul(map { 
               my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin) ? $q->a( {href=>"$realself/delprojectmessage/$msg_count"}, "DEL" ) : "" ),"<br>",$q->b($message));
             } (@projectmessages) )
-          : "None"),
+          : "None",
         "</div>\n";
 
 
@@ -731,20 +737,20 @@ sub main_display
   print $q->p("The rate of getting new descriptions to translate is not automatic. If you find you keep running low on things to translate, ask me to increase it.");
   print $q->p( $q->a({-href => 'http://www.debian.org/international/l10n/ddtp#rules'}, "Common translation rules") );
 
-  print "<div class=messages>\n",
+  print "<div class='messages'>\n",
         $q->h3("$lang-Team-Messages (".scalar(@teammessages)."):", help("Messages from your language team"));
   print $q->a( {href=>"$realself/messagetoteam/$lang", onclick=>"return popup(this.href)"}, "(Write a new team message)" ),'<br>' if ($is_admin);
   @teammessages=reverse (@teammessages);
   $msg_count=scalar(@teammessages);
   @teammessages=(splice (@teammessages,0,5));
-  print (scalar(@teammessages)
+  print scalar(@teammessages)
           ? $q->ul(map { 
               my ($userfrom,$timestamp,$message) = ($_ =~ /\((\w+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin)
 	      ? $q->a( {href=>"$realself/delteammessage/$msg_count"}, "DEL" ) : "" ),"<br>",$q->b($message));
             } (@teammessages) )
-          : "None"),
+          : "None",
         "</div>\n";
 
   if( $requirelogin )
@@ -761,8 +767,8 @@ sub main_display
         $q->col( { -width => '40%' }) ;
 #        $q->col( { -width => '200px' } ) ;
   print "<tr><td valign='top' >\n";
-  print "<div class=untranslated>\n",
-        $q->h2("Pending translation", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
+  print "<div class='untranslated'>\n",
+        $q->h2("Pending translation (".scalar(@$untranslated).") ", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
         (scalar(@$forreview) > 15 ? $q->b("The number of translations pending review has gotten quite large.<br>Consider reviewing some translations first.") : ""),
         (scalar(@$untranslated) 
           ? $q->ol(map { $q->li( $q->a({href=>"translate/$_->[0]"}, $_->[0]), " (priority $_->[1]".($_->[2]?", busy":"").")") } @$untranslated)
@@ -774,51 +780,52 @@ sub main_display
         $q->input( { -type => 'text', -name => 'package' } ),
         $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
         $q->end_form();
-  print "<div class=forreview>\n",
+  print "<div class='forreview'>\n",
         $q->h2("Pending review (".scalar(@$forreview).") ", help("List of translations that need review.\nNote: it may ask you review something you already reviewed.\nThis is because someone has changed it.")),
         (scalar(@$forreview)
           ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$forreview)
           : "None"),
         "</div>\n";
-#  print "<div class=suggestion>\n",
+#  print "<div class='suggestion'>\n",
 #        $q->h2("Suggestions (".scalar(@$suggestion).") ", help("List of suggestions that need review.")),
 #        (scalar(@$suggestion)
 #          ? $q->ol(map { ( ($_->[5] < 4) ? $q->li( $q->a({href=>"$realself/suggestion/$_->[0]"}, $_->[1]), $_->[3], $_->[4]) : "" ) } @$suggestion)
 #          : "None"),
 #        "</div>\n";
   print "</td><td valign='top' >\n";
-  print "<div class=infobox>\n",
-        $q->h2("Infos about $realname:", help("About your account, some stats,....")),
+  print "<div class='infobox'>\n",
+        $q->h2("About you", help("About your account, some stats,....")),
 	"<ul>\n";
+  print	$q->li( "Real name: ".$realname);
   print	$q->li( "Account: ".$user);
-  print	$q->li( "logged_in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
-  print	$q->li( "not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
+  print	$q->li( "Status: logged in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
+  print	$q->li( "Status: not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
   print	$q->li( $q->a({-href => "$realself/userlist/$lang"}, "Teamlist") ) if ($is_admin);
   print	$q->li( "Translations: $counttranslations");
   print	$q->li( "Reviews: $countreviews");
   print	"</ul>\n",
         "</div>\n";
-  print "<div class=messages>\n",
+  print "<div class='messages'>\n",
         $q->h2("Messages for you (".scalar(@messages).") ", help("Messages from other users for you"));
   @messages=reverse (@messages);
   $msg_count=scalar(@messages);
   @messages=(splice (@messages,0,10));
-  print (scalar(@messages)
+  print scalar(@messages)
           ? $q->ul(map { 
 	      my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ".$q->a( {href=>"$realself/delmessage/$msg_count"}, "DEL" )."<br>",$q->b($message));
 	    } @messages )
-          : "None"),
+          : "None",
         "</div>\n";
-  print "<div class=reviewed>\n",
+  print "<div class='reviewed'>\n",
         $q->h2("Reviewed by you (".scalar(@$reviewed).") ", help("List of translations you have already reviewed.\nYou can still make changes though.")),
         (scalar(@$reviewed)
           ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$reviewed)
           : "None"),
         "</div>\n";
-  print "<div class=translated>\n",
-        $q->h2("Recently translated", help("Logs from the DDTS of translation recently sent.\nIf it says (check) review the log and resend if necessary")),
+  print "<div class='translated'>\n",
+        $q->h2("Recently translated (".scalar(@$translated).") ", help("Logs from the DDTS of translation recently sent.\nIf it says (check) review the log and resend if necessary")),
         (scalar(@$translated)
           ? $q->ol(map { $q->li( $q->a({href=>"translated/$_->[3]"}, $_->[0]), "($_->[1]) $_->[2]") } @$translated)
           : "None"),
@@ -841,7 +848,8 @@ sub main_display
   }
   else
   {
-    print "Logged in as $user";
+    print " ".
+           "Logged in as $user";
   }
   print $q->end_html;
 }

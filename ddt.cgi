@@ -407,7 +407,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	my $description_id2;
 
-	$sth = $dbh->prepare("SELECT A.description_id,B.description_id FROM description_tb AS A LEFT JOIN active_tb AS B ON A.description_id=B.description_id WHERE A.package=? and A.description_id in (SELECT description_id FROM translation_tb WHERE language=?)");
+	$sth = $dbh->prepare("SELECT A.description_id,B.description_id FROM description_tb AS A LEFT JOIN active_tb AS B ON A.description_id=B.description_id WHERE A.package=? and A.description_id in (SELECT description_id FROM translation_tb WHERE language=?) ORDER BY A.description_id DESC");
 	$sth->execute($package,$language);
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {
@@ -487,7 +487,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	my $description_id2;
 
-	$sth = $dbh->prepare("SELECT A.description_id,B.description_id FROM description_tb AS A LEFT JOIN active_tb AS B ON A.description_id=B.description_id WHERE package=? and A.description_id in (SELECT description_id FROM translation_tb WHERE language=?)");
+	$sth = $dbh->prepare("SELECT A.description_id,B.description_id FROM description_tb AS A LEFT JOIN active_tb AS B ON A.description_id=B.description_id WHERE package=? and A.description_id in (SELECT description_id FROM translation_tb WHERE language=?) ORDER BY A.description_id DESC");
 	$sth->execute($package,$language);
 
 	while(($description_id2,$active) = $sth->fetchrow_array) {

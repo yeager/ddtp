@@ -7,7 +7,8 @@ cd ~ddtp
 
 DISTS="amd64 armel i386 ia64 kfreebsd-i386 kfreebsd-amd64 mips mipsel powerpc s390 sparc armhf arm64 ppc64el s390x"
 PART="main contrib"
-DISTRIBUTION="wheezy jessie stretch sid buster"
+DISTRIBUTION="${DDTP_DISTS_SUPPORTED} ${DDTP_DISTS_UNSTABLE} ${DDTP_DISTS_TESTING}"
+MIRROR=http://ftp.de.debian.org/debian/dists
 
 for distribution  in $DISTRIBUTION
 do
@@ -19,7 +20,7 @@ do
 
                 [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation-en.bz2
                 wget -P Packages -q -m -nd \
-                    http://ftp.de.debian.org/debian/dists/${distribution}/${part}/i18n/Translation-en.bz2 && {
+                    ${MIRROR}/${distribution}/${part}/i18n/Translation-en.bz2 && {
                         echo `date`: Translation-en file downloaded
                 } || {
                         echo `date`: Failed to download Translation-en ${distribution}/${part} 1>&2
@@ -33,10 +34,10 @@ do
 			echo `date`: ${distribution}/${part}/$arch
 			[ -s $file.gz ] && mv $file.gz Packages/Packages.gz
 			wget -P Packages -q -m -nd \
-			    http://ftp.de.debian.org/debian/dists/${distribution}/${part}/binary-$arch/Packages.gz && {
-				echo `date`: http://ftp.de.debian.org/debian/dists/${distribution}/${part}/binary-$arch/Packages.gz file downloaded
+			    ${MIRROR}/${distribution}/${part}/binary-$arch/Packages.gz && {
+				echo `date`: ${MIRROR}/${distribution}/${part}/binary-$arch/Packages.gz file downloaded
 			} || {
-				echo `date`: Failed to download ${distribution}/${part}/$arch "(http://ftp.de.debian.org/debian/dists/${distribution}/${part}/binary-$arch/Packages.gz)" 1>&2
+				echo `date`: Failed to download ${distribution}/${part}/$arch "(${MIRROR}/${distribution}/${part}/binary-$arch/Packages.gz)" 1>&2
 			}
 			[ -s Packages/Packages.gz ] && mv Packages/Packages.gz $file.gz
 		done
