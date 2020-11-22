@@ -1,7 +1,8 @@
 #!/usr/bin/perl
-
+use lib '/srv/ddtp.debian.org/ddts/bin/';
 use diagnostics;
 use strict;
+use ddts_common;
 
 my $translationfile= shift(@ARGV);
 my $lang= shift(@ARGV); 
@@ -12,7 +13,7 @@ my $description_tag_id;
 use DBI;
 use Digest::MD5 qw(md5_hex);
 
-my @DSN = ("DBI:Pg:dbname=ddtp", "", "");
+my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
     { PrintError => 0,
@@ -154,7 +155,7 @@ sub scan_translation_file {
 
 				my @e_parts_md5;
 				foreach (@e_parts) {
-					push @e_parts_md5,md5_hex($_);					
+					push @e_parts_md5,get_md5_hex($_);
 				}
 
 				if ($#e_parts_md5 = $#t_parts) {
