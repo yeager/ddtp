@@ -1,294 +1,346 @@
-a.k.a.	também conhecido como
-ABI	Interface Binária de Aplicação (Application Binary Interface)
-ack	notificação, reconhecimento ver: acknowledgment
-acknowledgment	notificação, reconhecimento ver: ack
-adventure	jogo de aventura
-advisory	aviso lit: consultoria; observar o contexto
-antispam	antispam
-API	Interface de Programação de Aplicação (Application Programming Interface)
-applet	miniaplicativo
-arcade	fliperama
-archiver	compactador, arquivador
-artwork	ilustração
-backbone	backbone lit: espinha dorsal
-backend	mecanismo, estrutura
-backport	backport
-basename	nome do arquivo sem a extensão
-beep	sinal sonoro, beep
-big-endian	byte mais significativo primeiro ver: endianness
-binding	vínculo
-Birds of a Feather (BOF)	Birds of a Feather (BOF) complemente com: reunião informal, confraternização, "desconferência"
-bitrate	taxa de bits
-blacklist	lista de bloqueio cuidado com terminologia discriminatória
-Blend	Blend ver: Pure Blend
-bookmark	? GNOME: marcador
-boot	boot, inicialização
-bootloader	bootloader, gerenciador de inicialização
-bootstrap	bootstrap
-box	máquina lit: caixa; referência às máquinas dos portes
-Braille display	linha braille
-browser	navegador
-bug tracking system	sistema de acompanhamento de bugs
-bug-tracking-system	sistema de acompanhamento de bugs
-bugtrackingsystem	sistema de acompanhamento de bugs
-build	construção (build)
-built in	embutido
-built-in	embutido
-builtin	embutido
-caret	cursor
-caret browsing	navegação por cursor tecnologia assistiva
-CD-ROM	CD-ROM
-changelog	changelog, registro de mudanças se for o nome do arquivo, não traduzir
-character	caractere
-character set	conjunto de caracteres
-character-set	conjunto de caracteres
-characterset	conjunto de caracteres
-charset	conjunto de caracteres forma abreviada de character set
-chat	? Sugestão: bate-papo
-checksum	checksum, soma de verificação, soma de controle
-claws mail mailer	Claws Mail
-claws-mail-mailer	Claws Mail
-clawsmailmailer	Claws Mail
-CLI	interface de linha de comando eventualmente: "linha de comando"; ver: command line interface
-code folding	dobrar blocos de código
-code-folding	dobrar blocos de código
-codefolding	dobrar blocos de código
-command line interface	interface de linha de comando ver: CLI
-community-driven distribution	distribuição orientada pela comunidade dirigida, com decisões baseadas na comunidade
-concatenative speech synthesis	síntese de fala por concatenação
-consistent	coerente
-copyright	copyright possibilidade: direito de autor
-cross platform	interplataforma
-cross-platform	interplataforma
-crossplatform	interplataforma
-custom	personalizar
-custom debian distribution	distribuição Debian personalizada
-custom-debian-distribution	distribuição Debian personalizada
-customdebiandistribution	distribuição Debian personalizada
-daemon	daemon
-dead	abandonado, inativo lit.: morto
-deadkey	tecla morta
-Debian Free Software Guidelines (DFSG)	Definição Debian de Software Livre (DFSG)
-debugging	depuração
-decrypt	descriptografar
-delete	excluir
-deprecate	tornar obsoleto
-deprecated	obsoleto
-derivative	derivado ...distribuição derivada do Debian.
-desktop	área de trabalho
-desktop environment	ambiente de área de trabalho
-desktop-environment	ambiente de área de trabalho
-desktopenvironment	ambiente de área de trabalho
-diff	diff (diferença entre arquivos), o comando diff há um diff (diferença entre arquivos)...
-display	exibir
-display manager	gerenciador gráfico de login
-dock	dock, doca
-download	baixar
-downloader	software de download, ferramenta para download
-drag'n'drop	arrastar e soltar
-driver	driver às vezes "controlador", "controladora"
-dual boot	dual boot
-dropdown	suspenso(a)
-dropdown list	lista suspensa
-dropdown-list	lista suspensa
-dropdownlist	lista suspensa
-dummy driver	driver fictício (dummy)
-dummy package	pacote fictício (dummy)
-dummy-package	pacote fictício (dummy)
-dummypackage	pacote fictício (dummy)
-e.g.	por exemplo, p. ex.
-embross	impressão/imprimir com relevo tecnologia assistiva
-embrosser	impressora com relevo tecnologia assistiva, impressora térmica/fusora
-encrypt	criptografar
-endianness	ordenação de bytes (endianness) ver: big-endian, little-endian
-experimental	experimental a versão experimental...
-exploit	vulnerabilidade
-extender	repetidor ver: repeater
-eyetracker	sensor ocular
-fallback	recuperação, segurança ex: modo de recuperação, modo de segurança
-FAQ	FAQ, Perguntas frequentes
-feature	recurso
-feed	feed
-fetch	busca e recuperação de informações, pacotes, descrições...
-find	localizar
-flag	marcador (flag), sinal (flag) lit: bandeira, sinal
-for claws mail	para o Claws Mail
-for-claws-mail	para o Claws Mail
-forclawsmail	para o Claws Mail
-framework	infraestrutura
-free software	software livre
-front end	interface
-front-end	interface
-frontend	interface
-gathering	coleta
-graphical user interface	interface gráfica do(a) usuário(a)
-hack	hackear, alteração às vezes: gambiarra
-handbook	manual, guia, guia de referência
-hardcode	inserir no próprio código codificar o programa original em questão
-harden	fortalecer
-hardware	hardware
-homepage	página web, página web de apresentação, página web inicial
-host	máquina, servidor, host, hospedeiro
-hotplug	hotplug
-HOWTO	HOWTO, tutorial o documento HOWTO...
-incoming	repositório de entrada (incoming)
-infrastructure	infraestrutura
-inline tag	tag de linha única, tag embutida
-IRC (Internet Relay Chat)	IRC (Bate-papo de Retransmissão da Internet) usualmente só consta a sigla
-installer	instalador, software instalador verificar necessidade do termo "software" quando não for o Debian Installer
-kernel	kernel, kernel (núcleo)
-kernel panic	pânico de kernel
-little-endian	byte menos significativo primeiro ver: endianness
-live image	imagem de instalação "live", imagem "live"
-logo	logotipo, logomarca
-loopback	loopback
-magnification	ampliação de textos, sons, desenhos; tecnologia assistiva
-mailing list	lista de discussão, lista de e-mail
-mailserver	servidor de e-mail
-mainframe	mainframe
-manpage	páginas man, manpage
-master	primário, principal, iniciador, requisitante cuidado com terminologia discriminatória
-merchandise	materiais publicitários, de propaganda também: brindes
-merchandising	merchandising indica o processo, não os produtos
-mirroring	espelhamento
-more information	mais informações
-more-information	mais informações
-moreinformation	mais informações
-multi platform	multiplataforma
-multi section	multisessão
-multi-platform	multiplataforma
-multi-section	multissessão
-multiplatform	multiplataforma
-multisection	multissessão
-multithread	multithread ver: thread
-newline	quebra de linha pode ser a ação ou o código que faz a quebra
-oldstable	? antigaestável?
-oldoldstable	? antigaantigaestável?
-on the fly	? Sugestão: sob demanda
-on-the-fly	? Sugestão: sob demanda
-online	on-line
-onthefly	? Sugestão: sob demanda
-open source	código aberto
-parent page	página hierarquicamente superior, página principal
-parse	analisar
-parser	analisador
-patch	correção (patch), modificação (patch)
-performance	desempenho
-pin	APT pinning: alfinetar
-pipe	pipe, direcionamento
-pipeline	pipeline, cadeia
-plain text	texto não formatado, texto simples, texto puro
-playlist	lista de reprodução
-plug-in	plug-in, extensão, complemento
-plugin	plug-in, extensão, complemento
-point release	versão pontual Debian 10.1, Debian 10.2...
-pool	depósito, reservatório The Debian package pool...
-pop up	janela instantânea
-pop-up	janela instantânea
-popcon	popcon ver: Popularity Contest
-Popularity Contest	Popularity Contest (Concurso de Popularidade)
-popup	janela instantânea
-port	porte
-porterbox(es)	máquina(s) de porte
-pre seed	pré-configuração
-pre-seed	pré-configuração
-preseed	pré-configuração
-prompt	? manter como em inglês?
-pseudopackage	pseudopacote
-Pure Blend	Pure Blend não traduzir
-purge	expurgar
-raw	não processado
-refresh rate	taxa de atualização
-relay	relay, retransmissão SMTP relay, relay de e-mail
-release	versão, lançamento
-rendering	renderização, processamento
-repeater	repetidor ver: extender
-resize	redimensionar
-rollback	reverter
-run	executar
-run time	execução
-run-time	execução
-runtime	execução
-sane	sensato, razoável o termo é derivado de sã/são/saudável, mas não se confund
-screencast	screencast
-screenshot	captura de tela
-scriptable	com uso de scripts, que faz uso de scripts
-search	pesquisar
-security issues	problemas de segurança
-servlet	servlet
-shell	shell, camada (biologia/química)
-shooter	jogo de tiro
-show	mostrar
-site	site
-slave	secundário, subordinado, alvo, requisitado, respondente cuidado com terminologia discriminatória
-smart host	smarthost
-smarthost	smarthost
-snapshot	snapshot imagem/cópia criada em determinado momento; pode ser o repositório do Debian com essas imagens
-software	software
-soname	soname
-spam	spam
-spider	robô da lista de discussão importante verificar o contexto
-spin box	seletor numérico
-spin-box	seletor numérico
-spinbox	seletor numérico
-stable	estável (stable); a versão estável (stable)
-stand alone	autônomo, independente
-stand-alone	autônomo, independente
-standalone	autônomo, independente
-string	texto, frase, sentença, sequência de caracteres
-survival horror game	jogo de horror de sobrevivência
-swirl (Debian swirl)	espiral do Debian
-switcher	? Sugestão: alternador
-syntax highlight	realce de sintaxe
-syntax highlighting	realce de sintaxe
-syntax-highlight	realce de sintaxe
-syntax-highlighting	realce de sintaxe
-syntaxhighlight	realce de sintaxe
-syntaxhighlighting	realce de sintaxe
-system tray	bandeja de sistema
-system-tray	bandeja de sistema
-systemtray	bandeja de sistema
-systray	bandeja de sistema
-tarballs	arquivos tarball
-team	time, equipe
-template	modelo documento de formato padronizado
-testing	teste (testing); a versão teste (testing)
-text folding	dobrar blocos de texto
-text-folding	dobrar blocos de texto
-textfolding	dobrar blocos de texto
-text-to-speech (TTS)	texto-para-voz (TTS em inglês), texto-para-fala (TTS em inglês) conversão texto-fala, texto-voz; pode aparecer sem hífens
-thread	thread, discussão subprocessos - ver: multithread; e-mails em sequência numa lista de discussão
-timestamp	carimbo de tempo, marca de dia e hora
-TODO	lista de tarefas, lista TODO também: a fazer, a ser feito
-toolchain	? Sugestão: cadeia base de ferramentas ("toolchain")
-toolkit	kit de ferramentas
-tooltip	dica de contexto, janela pop-up com dica
-top-level directory	diretório mais alto na hierarquia
-touchpad	touchpad
-trackball	trackball
-tracker	rastreador
-tweak	? Sugestão: ajustar, refinar
-tweaker	? Sugestão: refinador
-typo	erro de digitação
-unattended upgrade	atualização automática
-unstable	instável (unstable); a versão instável (unstable)
-update	atualização (update)
-upgrade	atualização (upgrade)
-upstream	? Sugestão: autor(a) original
-uptime	uptime tempo de operação com a máquina ligada
-userland	espaço de usuário(a)
-whitelist	lista de permissão cuidado com terminologia discriminatória
-visually impaired user	usuário(a) com deficiência visual
-webboot	webboot
-web page	página web
-web site	site web
-web-page	página web
-web-site	site web
-webpage	página web
-website	site web
-widget	widget
-wiki	wiki, wiki do Debian
-World Wide Web	World Wide Web pode variar WWW ou www
-x window system	x window system
-x-window-system	X Window System
-xwindowsystem	X Window System
+ABI	Interface Binária de Aplicação (Application Binary Interface) |
+ack	notificação, reconhecimento | ver: acknowledgment
+acknowledgment	notificação, reconhecimento | ver: ack
+adventure	jogo de aventura |
+advisory	aviso | lit: consultoria; observar o contexto
+a.k.a.	também conhecido como |
+antispam	antispam |
+API	Interface de Programação de Aplicação (Application Programming Interface) |
+applet	miniaplicativo |
+APT pin	fixar pacote |
+APT pinning	fixar pacote |
+arcade	fliperama |
+archiver	compactador, arquivador |
+archive	repositório, arquivamento | ocorrências comuns são "repositório Debian" ou "arquivamento compactado"
+artwork	ilustração |
+backbone	backbone | lit: espinha dorsal
+backend	mecanismo, estrutura |
+backport	backport |
+barre	pestana | notação musical
+basename	nome do arquivo sem a extensão |
+beep	sinal sonoro, campainha, beep |
+bend	bend | notação musical
+big-endian	byte mais significativo primeiro | ver: endianness
+binding	vínculo |
+Birds of a Feather (BOF)	Birds of a Feather (BOF) | complemente com: reunião informal, confraternização, "desconferência"
+bitrate	taxa de bits |
+blacklist	lista de bloqueio | cuidado com terminologia discriminatória
+Blend	Blend | ver: Pure Blend
+bookmark	favoritos | GNOME: marcador
+boot	boot, inicialização |
+bootloader	bootloader, gerenciador de inicialização |
+bootstrap	bootstrap |
+boot time	na inicialização, no momento ou durante a inicialização |
+boot-time	na inicialização, no momento ou durante a inicialização |
+box	máquina | lit: caixa; referência a máquinas dos portes
+box	máquina | lit: caixa; referência às máquinas dos portes
+Braille display	linha braille |
+browser	navegador |
+bug tracking system	sistema de acompanhamento de bugs |
+bug-tracking-system	sistema de acompanhamento de bugs |
+bugtrackingsystem	sistema de acompanhamento de bugs |
+build	construção | se necessário, adicionar "(build)"
+built in	embutido |
+built-in	embutido |
+builtin	embutido |
+cadenza	cadenza | notação musical, não confundir com "cadência"
+caret browsing	navegação por cursor | tecnologia assistiva
+caret	cursor |
+CD-ROM	CD-ROM |
+changelog	changelog, registro de mudanças | se for o nome do arquivo, não traduzir
+character	caractere |
+character set	conjunto de caracteres |
+character-set	conjunto de caracteres |
+characterset	conjunto de caracteres |
+charset	conjunto de caracteres | forma abreviada de character set
+chat	bate-papo | eventualmente manter em inglês
+checksum	checksum, soma de verificação, soma de controle |
+claws mail mailer	Claws Mail |
+claws-mail-mailer	Claws Mail |
+clawsmailmailer	Claws Mail |
+CLI	interface de linha de comando | eventualmente: "linha de comando"; ver: command line interface
+code folding	dobrar blocos de código |
+code-folding	dobrar blocos de código |
+codefolding	dobrar blocos de código |
+command line interface	interface de linha de comando | ver: CLI
+community-driven distribution	distribuição orientada pela comunidade | dirigida, com decisões baseadas na comunidade
+concatenative speech synthesis	síntese de fala por concatenação |
+consistent	coerente |
+copyright	copyright | possibilidade: direito de autor
+cross platform	interplataforma |
+cross-platform	interplataforma |
+crossplatform	interplataforma |
+custom debian distribution	distribuição Debian personalizada |
+custom-debian-distribution	distribuição Debian personalizada |
+customdebiandistribution	distribuição Debian personalizada |
+custom	personalizar |
+daemon	daemon |
+dead	abandonado, inativo | lit.: morto
+deadkey	tecla morta |
+Debian Free Software Guidelines (DFSG)	Definição Debian de Software Livre (DFSG) |
+Debian swirl	espiral do Debian |
+debugging	depuração |
+decrypt	descriptografar |
+delete	excluir |
+deprecated	obsoleto |
+deprecate	tornar obsoleto |
+derivative	derivado | "...distribuição derivada do Debian."
+desktop	área de trabalho |
+desktop environment	ambiente de área de trabalho |
+desktop-environment	ambiente de área de trabalho |
+desktopenvironment	ambiente de área de trabalho |
+diff	diff (diferença entre arquivos), o comando diff | "há um diff (diferença entre arquivos)..."
+display	exibir |
+display manager	gerenciador gráfico de login |
+dock	dock, doca |
+download	baixar |
+downloader	software de download, ferramenta para download |
+drag'n'drop	arrastar e soltar |
+driver	driver | às vezes "controlador", "controladora"
+dropdown list	lista suspensa |
+dropdown-list	lista suspensa |
+dropdownlist	lista suspensa |
+dropdown	suspenso(a) |
+dual boot	dual boot |
+dummy driver	driver fictício | se necessário adicionar "(dummy)"
+dummy package	pacote fictício | se necessário adicionar "(dummy)"
+dummy-package	pacote fictício | se necessário adicionar "(dummy)"
+dummypackage	pacote fictício | se necessário adicionar "(dummy)"
+e.g.	por exemplo |
+embrosser	impressora com relevo | tecnologia assistiva, impressora térmica/fusora
+embross	impressão/imprimir com relevo | tecnologia assistiva
+encrypt	criptografar |
+endianness	ordenação de bytes (endianness) | ver: big-endian, little-endian
+eqns	equações |
+experimental	experimental | "a versão experimental..."
+exploit	vulnerabilidade |
+extender	repetidor | ver: repeater
+eyetracker	sensor ocular |
+failover	transferência, mudança (devido a tolerância a falhas) |
+fallback	recuperação, segurança | ex: modo de recuperação, modo de segurança
+FAQ	FAQ, Perguntas frequentes |
+feature	recurso |
+feed	feed |
+fetch	busca e recuperação | de informações, pacotes, descrições...
+figured bass	baixo cifrado, baixo figurado, baixo contínuo | notação musical
+find	localizar |
+fingerboard	escala | notação musical
+fingering	digitação | notação musical
+flag	marcador (flag), sinal (flag) | lit: bandeira, sinal
+for claws mail	para o Claws Mail |
+for-claws-mail	para o Claws Mail |
+forclawsmail	para o Claws Mail |
+frame	quadro, frame | "quadros (frame) de um vídeo..."
+framework	infraestrutura |
+free software	software livre |
+fretboard	escala | notação musical
+fret	traste | notação musical
+front end	interface |
+front-end	interface |
+frontend	interface |
+gathering	coleta |
+graphical user interface	interface gráfica do(a) usuário(a) |
+greeter	boas vindas, aplicativo de boas vindas |
+hack	hackear, alteração | às vezes: gambiarra
+handbook	manual, guia, guia de referência |
+hardcode	inserir no próprio código | codificar o programa original em questão
+harden	fortalecer |
+hardware	hardware |
+headless	sem interface |
+hold	retido, suspenso | "pacotes em estado retido (hold) pelo dselect"
+homepage	página web, página web de apresentação, página web inicial |
+host	máquina, servidor, host, hospedeiro |
+hotplug	hotplug |
+HOWTO	HOWTO, tutorial | "o documento HOWTO..."
+HTTP request smuggling	contrabando de solicitações HTTP | ver: HTTP smuggling
+HTTP smuggling	contrabando de solicitações HTTP | ver: HTTP request smuggling
+i.e.	isto é, ou seja |
+incoming	repositório de entrada (incoming) |
+infrastructure	infraestrutura |
+inline tag	tag de linha única, tag embutida |
+installer	instalador, software instalador | verificar necessidade do termo "software" quando não for o Debian Installer
+IRC (Internet Relay Chat)	IRC (Bate-papo de Retransmissão da Internet) | usualmente só usar a sigla
+kernel	kernel, kernel (núcleo) |
+kernel panic	pânico de kernel |
+little-endian	byte menos significativo primeiro | ver: endianness
+live image	imagem de instalação "live", imagem "live" |
+logger	gravador de logs |
+logo	logotipo, logomarca |
+loopback	loopback |
+lute	alaúde | instrumento musical
+magnification	ampliação | de textos, sons, desenhos; tecnologia assistiva
+mailing list	lista de discussão, lista de e-mail |
+mailserver	servidor de e-mail |
+mainframe	mainframe |
+manpage	páginas man, manpage |
+master	primário, principal, iniciador, requisitante | cuidado com terminologia discriminatória
+measure	medida, procedimento, compasso (notação musical) |
+merchandise	materiais publicitários, de propaganda | também: brindes
+merchandising	merchandising | indica o processo, não os produtos
+middleware	middleware |
+mirroring	espelhamento |
+more information	mais informações |
+more-information	mais informações |
+moreinformation	mais informações |
+multi-lingual	multilíngue |
+multi platform	multiplataforma |
+multi-platform	multiplataforma |
+multiplatform	multiplataforma |
+multi section	multisessão |
+multi-section	multissessão |
+multisection	multissessão |
+multithread	multithread | ver: thread
+newline	quebra de linha | pode ser a ação ou o código que faz a quebra
+oldoldstable	oldoldstable |
+oldstable	oldstable |
+online	on-line |
+on the fly	sob demanda, em tempo real |
+on-the-fly	sob demanda, em tempo real |
+onthefly	sob demanda, em tempo real |
+open source	código aberto |
+oud	oud | instrumento musical
+out of the box	pronto para uso, utilização imediata |
+out-of-the-box	pronto para uso, utilização imediata |
+overflow	estouro, sobrecarga |
+parent page	página hierarquicamente superior, página principal |
+parse	analisar, processar |
+parser	analisador, processador |
+pass-phrase	senha, frase secreta, frase-senha |
+passphrase	senha, frase secreta, frase-senha |
+patch	correção, modificação, alteração | se necessário, adicionar termo em inglês: "correção (patch)"
+performance	desempenho |
+pin	fixar pacote | ver: APT pinning
+pipeline	pipeline, cadeia |
+pipe	pipe, direcionamento |
+pitch	altura | notação musical
+plain text	texto não formatado, texto simples, texto puro |
+playlist	lista de reprodução |
+plug-in	plug-in, extensão, complemento |
+plugin	plug-in, extensão, complemento |
+point release	versão pontual | "Debian 10.1, Debian 10.2..."
+pool	depósito, reservatório | "The Debian package pool..."
+popcon	popcon | ver: Popularity Contest
+Popularity Contest	Popularity Contest (Concurso de Popularidade) |
+pop up	janela instantânea |
+pop-up	janela instantânea |
+popup	janela instantânea |
+porterboxes	máquinas de porte |
+porterbox	máquina de porte |
+porterbox	máquina de porte |
+port	porte |
+pre seed	pré-configuração |
+pre-seed	pré-configuração |
+preseed	pré-configuração |
+prompt	prompt |
+pseudopackage	pseudopacote |
+Pure Blend	Pure Blend | não traduzir, é considerado uma marca
+purge	expurgar |
+raw	não processado |
+refresh rate	taxa de atualização |
+relay	relay, retransmissão | "SMTP relay", "relay de e-mail"
+release	versão, lançamento |
+rendering	renderização, processamento |
+repeater	repetidor | ver: extender
+resize	redimensionar |
+rollback	reverter |
+run	executar |
+run time	execução, executável, em tempo de execução |
+run-time	execução, executável, em tempo de execução |
+runtime	execução, executável, em tempo de execução |
+sandbox	modo seguro (sandbox) |
+sane	sensato, razoável | o termo é derivado de sã/são/saudável, mas não se confundem
+score	partitura | notação musical
+screencast	screencast |
+screenshot	captura de tela |
+scriptable	com uso de scripts, que faz uso de scripts |
+scroll	rolagem, rolagem de tela |
+search	pesquisar |
+security issues	problemas de segurança |
+servlet	servlet |
+shell	shell, camada (biologia/química) |
+shooter	jogo de tiro |
+show	mostrar |
+sibling	de mesmo nível | "pacotes de mesmo nível" (em relação à hierarquia ou função)
+site	site |
+slave	secundário, subordinado, alvo, requisitado, respondente | cuidado com terminologia discriminatória
+slideshow	apresentação de slides |
+smart host	smarthost |
+smarthost	smarthost |
+snapshot	snapshot | imagem/cópia criada em determinado momento; pode ser o repositório do Debian com essas imagens
+software	software |
+soname	soname |
+spam	spam |
+spider	robô da lista de discussão | importante verificar o contexto
+spin box	seletor numérico |
+spin-box	seletor numérico |
+spinbox	seletor numérico |
+stable	estável (stable); a versão estável (stable) |
+staff	pauta | notação musical; ver: stave
+stand alone	autônomo, independente |
+stand-alone	autônomo, independente |
+standalone	autônomo, independente |
+stave	pauta | notação musical; ver: staff
+string	texto, frase, sentença, sequência de caracteres |
+survival horror game	jogo de horror de sobrevivência |
+swirl	espiral | ver: Debian swirl
+switcher	alternador |
+syntax highlighting	realce de sintaxe |
+syntax-highlighting	realce de sintaxe |
+syntaxhighlighting	realce de sintaxe |
+syntax highlight	realce de sintaxe |
+syntax-highlight	realce de sintaxe |
+syntaxhighlight	realce de sintaxe |
+system tray	bandeja de sistema |
+system-tray	bandeja de sistema |
+systemtray	bandeja de sistema |
+systray	bandeja de sistema |
+tarballs	arquivos tarball |
+team	time, equipe |
+template	modelo | documento de formato padronizado
+testing	teste (testing); a versão teste (testing) |
+text folding	dobrar blocos de texto |
+text-folding	dobrar blocos de texto |
+textfolding	dobrar blocos de texto |
+text-to-speech (TTS)	texto-para-voz (TTS em inglês), texto-para-fala (TTS em inglês), conversão texto-fala, texto-voz | pode aparecer sem hífens
+thread	thread, discussão | e-mails em sequência numa lista de discussão; se relacionado a subprocessos, ver: multithread
+thumbnailer	criador de miniaturas |
+thumbnail	miniatura |
+timestamp	carimbo de tempo, marca de dia e hora |
+TODO	lista de tarefas, lista TODO, a fazer, a ser feito |
+toolchain	cadeia base de ferramentas (toolchain) |
+toolkit	kit de ferramentas |
+tooltip	dica de contexto, janela pop-up com dica |
+top-level directory	diretório mais alto na hierarquia |
+touchpad	touchpad |
+trackball	trackball |
+tracker	rastreador |
+tweaker	aplicativo para ajustes |
+tweak	mexer, ajustar, refinar |
+typo	erro de digitação |
+unattended upgrade	atualização automática |
+unstable	instável (unstable); a versão instável (unstable) |
+update	atualização (update) |
+upgrade	atualização (upgrade) |
+upstream	autor(a) original, desenvolvedor(a) original | se necessário: "autor(a) original (upstream)"
+uptime	uptime | tempo de operação com a máquina ligada
+userland	espaço de usuário(a) |
+visually impaired user	usuário(a) com deficiência visual |
+webboot	webboot |
+web page	página web |
+web-page	página web |
+webpage	página web |
+web site	site web |
+web-site	site web |
+website	site web |
+whitelist	lista de permissão | cuidado com terminologia discriminatória
+widget	widget |
+wiki	wiki, wiki do Debian |
+wizard	assistente |
+World Wide Web	World Wide Web | ver: WWW
+www	WWW, World Wide Web | ver: World Wide Web
+WWW	WWW, World Wide Web | ver: World Wide Web
+WYSIWYG	WYSIWYG (What You See Is What You Get - O que você vê é o que você obtém) |
+x window system	x window system |
+X Window System	X Window System |
+x-window-system	x-window-system |
+xwindowsystem	X Window System |
