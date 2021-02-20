@@ -19,7 +19,7 @@ DDTP_I18N_CHECK=$(dirname $(readlink -f $0))/ddtp_i18n_check.sh
 
 TRANSLATION_FILES=/srv/ddtp.debian.org/Translation-files
 PACKAGE_LISTS=/srv/ddtp.debian.org/packagelist
-DDTP_DINSTALL_DIR=/srv/ddtp-dinstall
+DDTP_DINSTALL_DIR=/srv/ddtp.debian.org/dinstall
 
 CHECK_DIR="$DDTP_DINSTALL_DIR/tf.check"
 CHECK_PACKAGE_LISTS="$DDTP_DINSTALL_DIR/pkg-lists.check"
