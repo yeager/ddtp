@@ -1,21 +1,22 @@
+a.k.a.	também conhecido como |
 ABI	Interface Binária de Aplicação (Application Binary Interface) |
 ack	notificação, reconhecimento | ver: acknowledgment
 acknowledgment	notificação, reconhecimento | ver: ack
 adventure	jogo de aventura |
 advisory	aviso | lit: consultoria; observar o contexto
-a.k.a.	também conhecido como |
 antispam	antispam |
 API	Interface de Programação de Aplicação (Application Programming Interface) |
 applet	miniaplicativo |
 APT pin	fixar pacote |
 APT pinning	fixar pacote |
 arcade	fliperama |
-archiver	compactador, arquivador |
 archive	repositório, arquivamento | ocorrências comuns são "repositório Debian" ou "arquivamento compactado"
+archiver	compactador, arquivador |
 artwork	ilustração |
 backbone	backbone | lit: espinha dorsal
 backend	mecanismo, estrutura |
 backport	backport |
+bare metal	enxuto, sem adições ou acessórios | "a bare metal server"
 barre	pestana | notação musical
 basename	nome do arquivo sem a extensão |
 beep	sinal sonoro, campainha, beep |
@@ -26,12 +27,13 @@ Birds of a Feather (BOF)	Birds of a Feather (BOF) | complemente com: reunião in
 bitrate	taxa de bits |
 blacklist	lista de bloqueio | cuidado com terminologia discriminatória
 Blend	Blend | ver: Pure Blend
+bloated	inchado com coisas desnecessárias | geralmente "bloated software"
 bookmark	favoritos | GNOME: marcador
+boot time	na inicialização, no momento ou durante a inicialização |
 boot	boot, inicialização |
+boot-time	na inicialização, no momento ou durante a inicialização |
 bootloader	bootloader, gerenciador de inicialização |
 bootstrap	bootstrap |
-boot time	na inicialização, no momento ou durante a inicialização |
-boot-time	na inicialização, no momento ou durante a inicialização |
 box	máquina | lit: caixa; referência a máquinas dos portes
 box	máquina | lit: caixa; referência às máquinas dos portes
 Braille display	linha braille |
@@ -40,16 +42,17 @@ bug tracking system	sistema de acompanhamento de bugs |
 bug-tracking-system	sistema de acompanhamento de bugs |
 bugtrackingsystem	sistema de acompanhamento de bugs |
 build	construção | se necessário, adicionar "(build)"
-built in	embutido |
-built-in	embutido |
-builtin	embutido |
+built in	embutido, interno | ex: comandos internos (built in) do shell
+built-in	embutido, interno | ex: comandos internos (built-in) do shell
+builtin	embutido, interno | ex: comandos internos (builtin) do shell
+bytecode	bytecode |
 cadenza	cadenza | notação musical, não confundir com "cadência"
 caret browsing	navegação por cursor | tecnologia assistiva
 caret	cursor |
 CD-ROM	CD-ROM |
 changelog	changelog, registro de mudanças | se for o nome do arquivo, não traduzir
-character	caractere |
 character set	conjunto de caracteres |
+character	caractere |
 character-set	conjunto de caracteres |
 characterset	conjunto de caracteres |
 charset	conjunto de caracteres | forma abreviada de character set
@@ -59,6 +62,7 @@ claws mail mailer	Claws Mail |
 claws-mail-mailer	Claws Mail |
 clawsmailmailer	Claws Mail |
 CLI	interface de linha de comando | eventualmente: "linha de comando"; ver: command line interface
+cloud image	imagem para computação em nuvem |
 code folding	dobrar blocos de código |
 code-folding	dobrar blocos de código |
 codefolding	dobrar blocos de código |
@@ -71,9 +75,9 @@ cross platform	interplataforma |
 cross-platform	interplataforma |
 crossplatform	interplataforma |
 custom debian distribution	distribuição Debian personalizada |
+custom	personalizar |
 custom-debian-distribution	distribuição Debian personalizada |
 customdebiandistribution	distribuição Debian personalizada |
-custom	personalizar |
 daemon	daemon |
 dead	abandonado, inativo | lit.: morto
 deadkey	tecla morta |
@@ -82,33 +86,35 @@ Debian swirl	espiral do Debian |
 debugging	depuração |
 decrypt	descriptografar |
 delete	excluir |
-deprecated	obsoleto |
 deprecate	tornar obsoleto |
+deprecated	obsoleto |
 derivative	derivado | "...distribuição derivada do Debian."
-desktop	área de trabalho |
 desktop environment	ambiente de área de trabalho |
+desktop	área de trabalho |
 desktop-environment	ambiente de área de trabalho |
 desktopenvironment	ambiente de área de trabalho |
 diff	diff (diferença entre arquivos), o comando diff | "há um diff (diferença entre arquivos)..."
-display	exibir |
 display manager	gerenciador gráfico de login |
+display	exibir |
 dock	dock, doca |
 download	baixar |
 downloader	software de download, ferramenta para download |
 drag'n'drop	arrastar e soltar |
 driver	driver | às vezes "controlador", "controladora"
+drop down	suspenso | ex: menu suspenso
+drop-down	suspenso | ex: menu suspenso
 dropdown list	lista suspensa |
+dropdown	suspenso | ex: menu suspenso
 dropdown-list	lista suspensa |
 dropdownlist	lista suspensa |
-dropdown	suspenso(a) |
 dual boot	dual boot |
 dummy driver	driver fictício | se necessário adicionar "(dummy)"
 dummy package	pacote fictício | se necessário adicionar "(dummy)"
 dummy-package	pacote fictício | se necessário adicionar "(dummy)"
 dummypackage	pacote fictício | se necessário adicionar "(dummy)"
 e.g.	por exemplo |
-embrosser	impressora com relevo | tecnologia assistiva, impressora térmica/fusora
 embross	impressão/imprimir com relevo | tecnologia assistiva
+embrosser	impressora com relevo | tecnologia assistiva, impressora térmica/fusora
 encrypt	criptografar |
 endianness	ordenação de bytes (endianness) | ver: big-endian, little-endian
 eqns	equações |
@@ -121,6 +127,7 @@ fallback	recuperação, segurança | ex: modo de recuperação, modo de seguran�
 FAQ	FAQ, Perguntas frequentes |
 feature	recurso |
 feed	feed |
+feedback	feedback, retroação, retroalimentação |
 fetch	busca e recuperação | de informações, pacotes, descrições...
 figured bass	baixo cifrado, baixo figurado, baixo contínuo | notação musical
 find	localizar |
@@ -133,16 +140,18 @@ forclawsmail	para o Claws Mail |
 frame	quadro, frame | "quadros (frame) de um vídeo..."
 framework	infraestrutura |
 free software	software livre |
-fretboard	escala | notação musical
 fret	traste | notação musical
+fretboard	escala | notação musical
 front end	interface |
 front-end	interface |
 frontend	interface |
+full freeze	congelamento completo | sinônimo: hard freeze
 gathering	coleta |
 graphical user interface	interface gráfica do(a) usuário(a) |
 greeter	boas vindas, aplicativo de boas vindas |
 hack	hackear, alteração | às vezes: gambiarra
 handbook	manual, guia, guia de referência |
+hard freeze	congelamento completo | ver: full freeze
 hardcode	inserir no próprio código | codificar o programa original em questão
 harden	fortalecer |
 hardware	hardware |
@@ -155,13 +164,14 @@ HOWTO	HOWTO, tutorial | "o documento HOWTO..."
 HTTP request smuggling	contrabando de solicitações HTTP | ver: HTTP smuggling
 HTTP smuggling	contrabando de solicitações HTTP | ver: HTTP request smuggling
 i.e.	isto é, ou seja |
+in a nutshell	em poucas palavras |
 incoming	repositório de entrada (incoming) |
 infrastructure	infraestrutura |
 inline tag	tag de linha única, tag embutida |
 installer	instalador, software instalador | verificar necessidade do termo "software" quando não for o Debian Installer
 IRC (Internet Relay Chat)	IRC (Bate-papo de Retransmissão da Internet) | usualmente só usar a sigla
-kernel	kernel, kernel (núcleo) |
 kernel panic	pânico de kernel |
+kernel	kernel, kernel (núcleo) |
 little-endian	byte menos significativo primeiro | ver: endianness
 live image	imagem de instalação "live", imagem "live" |
 logger	gravador de logs |
@@ -182,20 +192,21 @@ mirroring	espelhamento |
 more information	mais informações |
 more-information	mais informações |
 moreinformation	mais informações |
-multi-lingual	multilíngue |
 multi platform	multiplataforma |
-multi-platform	multiplataforma |
-multiplatform	multiplataforma |
 multi section	multisessão |
+multi-lingual	multilíngue |
+multi-platform	multiplataforma |
 multi-section	multissessão |
+multiplatform	multiplataforma |
 multisection	multissessão |
 multithread	multithread | ver: thread
+namespace	espaço de nomes (namespace) |
 newline	quebra de linha | pode ser a ação ou o código que faz a quebra
 oldoldstable	oldoldstable |
 oldstable	oldstable |
-online	on-line |
 on the fly	sob demanda, em tempo real |
 on-the-fly	sob demanda, em tempo real |
+online	on-line |
 onthefly	sob demanda, em tempo real |
 open source	código aberto |
 oud	oud | instrumento musical
@@ -210,24 +221,25 @@ passphrase	senha, frase secreta, frase-senha |
 patch	correção, modificação, alteração | se necessário, adicionar termo em inglês: "correção (patch)"
 performance	desempenho |
 pin	fixar pacote | ver: APT pinning
-pipeline	pipeline, cadeia |
 pipe	pipe, direcionamento |
+pipeline	pipeline, cadeia |
 pitch	altura | notação musical
 plain text	texto não formatado, texto simples, texto puro |
+plasmoid	plasmóide | applets do KDE Plasma
 playlist	lista de reprodução |
 plug-in	plug-in, extensão, complemento |
 plugin	plug-in, extensão, complemento |
 point release	versão pontual | "Debian 10.1, Debian 10.2..."
 pool	depósito, reservatório | "The Debian package pool..."
-popcon	popcon | ver: Popularity Contest
-Popularity Contest	Popularity Contest (Concurso de Popularidade) |
 pop up	janela instantânea |
 pop-up	janela instantânea |
+popcon	popcon | ver: Popularity Contest
+Popularity Contest	Popularity Contest (Concurso de Popularidade) |
 popup	janela instantânea |
-porterboxes	máquinas de porte |
-porterbox	máquina de porte |
-porterbox	máquina de porte |
 port	porte |
+porterbox	máquina de porte |
+porterbox	máquina de porte |
+porterboxes	máquinas de porte |
 pre seed	pré-configuração |
 pre-seed	pré-configuração |
 preseed	pré-configuração |
@@ -235,6 +247,7 @@ prompt	prompt |
 pseudopackage	pseudopacote |
 Pure Blend	Pure Blend | não traduzir, é considerado uma marca
 purge	expurgar |
+race condition	condição de disputa | ex: entre dois softwares em busca de recursos de CPU
 raw	não processado |
 refresh rate	taxa de atualização |
 relay	relay, retransmissão | "SMTP relay", "relay de e-mail"
@@ -243,8 +256,8 @@ rendering	renderização, processamento |
 repeater	repetidor | ver: extender
 resize	redimensionar |
 rollback	reverter |
-run	executar |
 run time	execução, executável, em tempo de execução |
+run	executar |
 run-time	execução, executável, em tempo de execução |
 runtime	execução, executável, em tempo de execução |
 sandbox	modo seguro (sandbox) |
@@ -257,6 +270,7 @@ scroll	rolagem, rolagem de tela |
 search	pesquisar |
 security issues	problemas de segurança |
 servlet	servlet |
+shell	shell | lit.: camada, casca; geralmente referência a interfaces de linha de comando como Bash, zsh, etc.
 shell	shell, camada (biologia/química) |
 shooter	jogo de tiro |
 show	mostrar |
@@ -267,6 +281,7 @@ slideshow	apresentação de slides |
 smart host	smarthost |
 smarthost	smarthost |
 snapshot	snapshot | imagem/cópia criada em determinado momento; pode ser o repositório do Debian com essas imagens
+soft freeze	congelamento suave |
 software	software |
 soname	soname |
 spam	spam |
@@ -284,12 +299,12 @@ string	texto, frase, sentença, sequência de caracteres |
 survival horror game	jogo de horror de sobrevivência |
 swirl	espiral | ver: Debian swirl
 switcher	alternador |
-syntax highlighting	realce de sintaxe |
-syntax-highlighting	realce de sintaxe |
-syntaxhighlighting	realce de sintaxe |
 syntax highlight	realce de sintaxe |
+syntax highlighting	realce de sintaxe |
 syntax-highlight	realce de sintaxe |
+syntax-highlighting	realce de sintaxe |
 syntaxhighlight	realce de sintaxe |
+syntaxhighlighting	realce de sintaxe |
 system tray	bandeja de sistema |
 system-tray	bandeja de sistema |
 systemtray	bandeja de sistema |
@@ -297,14 +312,15 @@ systray	bandeja de sistema |
 tarballs	arquivos tarball |
 team	time, equipe |
 template	modelo | documento de formato padronizado
+testbed	banco de ensaio |
 testing	teste (testing); a versão teste (testing) |
 text folding	dobrar blocos de texto |
 text-folding	dobrar blocos de texto |
-textfolding	dobrar blocos de texto |
 text-to-speech (TTS)	texto-para-voz (TTS em inglês), texto-para-fala (TTS em inglês), conversão texto-fala, texto-voz | pode aparecer sem hífens
+textfolding	dobrar blocos de texto |
 thread	thread, discussão | e-mails em sequência numa lista de discussão; se relacionado a subprocessos, ver: multithread
-thumbnailer	criador de miniaturas |
 thumbnail	miniatura |
+thumbnailer	criador de miniaturas |
 timestamp	carimbo de tempo, marca de dia e hora |
 TODO	lista de tarefas, lista TODO, a fazer, a ser feito |
 toolchain	cadeia base de ferramentas (toolchain) |
@@ -314,33 +330,37 @@ top-level directory	diretório mais alto na hierarquia |
 touchpad	touchpad |
 trackball	trackball |
 tracker	rastreador |
-tweaker	aplicativo para ajustes |
+transition freeze	congelamento de transição |
 tweak	mexer, ajustar, refinar |
+tweaker	aplicativo para ajustes |
 typo	erro de digitação |
+Ultimate Debian Database (UDD)	Banco de Dados Definitivo do Debian (Ultimate Debian Database - UDD) |
 unattended upgrade	atualização automática |
 unstable	instável (unstable); a versão instável (unstable) |
 update	atualização (update) |
 upgrade	atualização (upgrade) |
+upload	upload, envio, enviado |
 upstream	autor(a) original, desenvolvedor(a) original | se necessário: "autor(a) original (upstream)"
 uptime	uptime | tempo de operação com a máquina ligada
 userland	espaço de usuário(a) |
+vanilla	padrão | lit.: baunilha, torna-se expressão idiomática como "vanilla software - software padrão, não customizado"
 visually impaired user	usuário(a) com deficiência visual |
-webboot	webboot |
 web page	página web |
-web-page	página web |
-webpage	página web |
 web site	site web |
+web-page	página web |
 web-site	site web |
+webboot	webboot |
+webpage	página web |
 website	site web |
 whitelist	lista de permissão | cuidado com terminologia discriminatória
 widget	widget |
 wiki	wiki, wiki do Debian |
 wizard	assistente |
 World Wide Web	World Wide Web | ver: WWW
-www	WWW, World Wide Web | ver: World Wide Web
 WWW	WWW, World Wide Web | ver: World Wide Web
+www	WWW, World Wide Web | ver: World Wide Web
 WYSIWYG	WYSIWYG (What You See Is What You Get - O que você vê é o que você obtém) |
-x window system	x window system |
 X Window System	X Window System |
+x window system	x window system |
 x-window-system	x-window-system |
 xwindowsystem	X Window System |
