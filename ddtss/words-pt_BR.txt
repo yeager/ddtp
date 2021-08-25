@@ -4,6 +4,7 @@ ack	notificação, reconhecimento | ver: acknowledgment
 acknowledgment	notificação, reconhecimento | ver: ack
 adventure	jogo de aventura |
 advisory	aviso | lit: consultoria; observar o contexto
+Afrikaans	africâner |
 antispam	antispam |
 API	Interface de Programação de Aplicação (Application Programming Interface) |
 applet	miniaplicativo |
@@ -15,6 +16,7 @@ archiver	compactador, arquivador |
 artwork	ilustração |
 backbone	backbone | lit: espinha dorsal
 backend	mecanismo, estrutura |
+background	de fundo, em fundo, em segundo plano | ex: "processo executando em segundo plano"
 backport	backport |
 bare metal	enxuto, sem adições ou acessórios | "a bare metal server"
 barre	pestana | notação musical
@@ -66,11 +68,20 @@ cloud image	imagem para computação em nuvem |
 code folding	dobrar blocos de código |
 code-folding	dobrar blocos de código |
 codefolding	dobrar blocos de código |
+combo box	caixa de seleção (combo box) |
+combobox	caixa de seleção (combo box) |
 command line interface	interface de linha de comando | ver: CLI
 community-driven distribution	distribuição orientada pela comunidade | dirigida, com decisões baseadas na comunidade
+computer-aided	assistido por computador |
 concatenative speech synthesis	síntese de fala por concatenação |
+concurrency	simultaneidade |
 consistent	coerente |
+container	contêiner |
+Copy-On-Write - COW	Copiar-ao-Escrever (Copy-On-Write - COW) |
 copyright	copyright | possibilidade: direito de autor
+corner case	evento improvável, mas possível |
+crash dump	despejo de travamento |
+crawler	rastreador |
 cross platform	interplataforma |
 cross-platform	interplataforma |
 crossplatform	interplataforma |
@@ -112,6 +123,7 @@ dummy driver	driver fictício | se necessário adicionar "(dummy)"
 dummy package	pacote fictício | se necessário adicionar "(dummy)"
 dummy-package	pacote fictício | se necessário adicionar "(dummy)"
 dummypackage	pacote fictício | se necessário adicionar "(dummy)"
+dump	despejo | ver: crash dump, memory dump, etc
 e.g.	por exemplo |
 embross	impressão/imprimir com relevo | tecnologia assistiva
 embrosser	impressora com relevo | tecnologia assistiva, impressora térmica/fusora
@@ -123,7 +135,8 @@ exploit	vulnerabilidade |
 extender	repetidor | ver: repeater
 eyetracker	sensor ocular |
 failover	transferência, mudança (devido a tolerância a falhas) |
-fallback	recuperação, segurança | ex: modo de recuperação, modo de segurança
+fallback	recuperação, segurança, substituto | ex: modo de recuperação, modo de segurança, pacote substituto
+fallback	salvaguarda |
 FAQ	FAQ, Perguntas frequentes |
 feature	recurso |
 feed	feed |
@@ -172,6 +185,8 @@ installer	instalador, software instalador | verificar necessidade do termo "soft
 IRC (Internet Relay Chat)	IRC (Bate-papo de Retransmissão da Internet) | usualmente só usar a sigla
 kernel panic	pânico de kernel |
 kernel	kernel, kernel (núcleo) |
+keybind	associação de tecla |
+lexer	analisador léxico |
 little-endian	byte menos significativo primeiro | ver: endianness
 live image	imagem de instalação "live", imagem "live" |
 logger	gravador de logs |
@@ -185,6 +200,7 @@ mainframe	mainframe |
 manpage	páginas man, manpage |
 master	primário, principal, iniciador, requisitante | cuidado com terminologia discriminatória
 measure	medida, procedimento, compasso (notação musical) |
+memory dump	despejo de memória |
 merchandise	materiais publicitários, de propaganda | também: brindes
 merchandising	merchandising | indica o processo, não os produtos
 middleware	middleware |
@@ -201,6 +217,7 @@ multiplatform	multiplataforma |
 multisection	multissessão |
 multithread	multithread | ver: thread
 namespace	espaço de nomes (namespace) |
+Network Time Protocol (NTP)	Protocolo de Tempo para Redes (Network Time Protocol - NTP) |
 newline	quebra de linha | pode ser a ação ou o código que faz a quebra
 oldoldstable	oldoldstable |
 oldstable	oldstable |
@@ -219,6 +236,7 @@ parser	analisador, processador |
 pass-phrase	senha, frase secreta, frase-senha |
 passphrase	senha, frase secreta, frase-senha |
 patch	correção, modificação, alteração | se necessário, adicionar termo em inglês: "correção (patch)"
+pentester	testadores(as) de invasão |
 performance	desempenho |
 pin	fixar pacote | ver: APT pinning
 pipe	pipe, direcionamento |
@@ -226,6 +244,7 @@ pipeline	pipeline, cadeia |
 pitch	altura | notação musical
 plain text	texto não formatado, texto simples, texto puro |
 plasmoid	plasmóide | applets do KDE Plasma
+platformer	jogo de plataforma |
 playlist	lista de reprodução |
 plug-in	plug-in, extensão, complemento |
 plugin	plug-in, extensão, complemento |
@@ -244,6 +263,7 @@ pre seed	pré-configuração |
 pre-seed	pré-configuração |
 preseed	pré-configuração |
 prompt	prompt |
+provide	fornece, provê, disponibiliza |
 pseudopackage	pseudopacote |
 Pure Blend	Pure Blend | não traduzir, é considerado uma marca
 purge	expurgar |
@@ -267,6 +287,7 @@ screencast	screencast |
 screenshot	captura de tela |
 scriptable	com uso de scripts, que faz uso de scripts |
 scroll	rolagem, rolagem de tela |
+scrolling game	jogo de rolagem lateral |
 search	pesquisar |
 security issues	problemas de segurança |
 servlet	servlet |
@@ -278,9 +299,11 @@ sibling	de mesmo nível | "pacotes de mesmo nível" (em relação à hierarquia 
 site	site |
 slave	secundário, subordinado, alvo, requisitado, respondente | cuidado com terminologia discriminatória
 slideshow	apresentação de slides |
+SLOC	linhas de código-fonte | abreviação de "source lines of code"
 smart host	smarthost |
 smarthost	smarthost |
 snapshot	snapshot | imagem/cópia criada em determinado momento; pode ser o repositório do Debian com essas imagens
+sniffed	sob ataque de sniffing |
 soft freeze	congelamento suave |
 software	software |
 soname	soname |
@@ -289,11 +312,15 @@ spider	robô da lista de discussão | importante verificar o contexto
 spin box	seletor numérico |
 spin-box	seletor numérico |
 spinbox	seletor numérico |
+splash screen	tela de abertura, janela de apresentação |
+spoofer	spoofer |
 stable	estável (stable); a versão estável (stable) |
 staff	pauta | notação musical; ver: stave
 stand alone	autônomo, independente |
 stand-alone	autônomo, independente |
 standalone	autônomo, independente |
+standard	normalizado, padronizado |
+stanza	parte de código | lit: estrofe
 stave	pauta | notação musical; ver: staff
 string	texto, frase, sentença, sequência de caracteres |
 survival horror game	jogo de horror de sobrevivência |
@@ -319,6 +346,7 @@ text-folding	dobrar blocos de texto |
 text-to-speech (TTS)	texto-para-voz (TTS em inglês), texto-para-fala (TTS em inglês), conversão texto-fala, texto-voz | pode aparecer sem hífens
 textfolding	dobrar blocos de texto |
 thread	thread, discussão | e-mails em sequência numa lista de discussão; se relacionado a subprocessos, ver: multithread
+throughput	desempenho, taxa de transferência |
 thumbnail	miniatura |
 thumbnailer	criador de miniaturas |
 timestamp	carimbo de tempo, marca de dia e hora |
@@ -333,6 +361,7 @@ tracker	rastreador |
 transition freeze	congelamento de transição |
 tweak	mexer, ajustar, refinar |
 tweaker	aplicativo para ajustes |
+typeface	corpo tipográfico |
 typo	erro de digitação |
 Ultimate Debian Database (UDD)	Banco de Dados Definitivo do Debian (Ultimate Debian Database - UDD) |
 unattended upgrade	atualização automática |
