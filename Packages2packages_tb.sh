@@ -20,14 +20,16 @@ do
 		file="Packages/Translation-en_${distribution}_${part}"
 		echo `date`: Translation-en ${distribution}/${part}
 
-                [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation-en.bz2
-                wget -P Packages -q -m -nd \
-                    ${MIRROR}/${distribution}/${part}/i18n/Translation-en.bz2 && {
-                        echo `date`: Translation-en file downloaded
-                } || {
-                        echo `date`: Failed to download Translation-en ${distribution}/${part} 1>&2
-                }
-                [ -s Packages/Translation-en.bz2 ] && mv Packages/Translation-en.bz2 $file.bz2
+        [ -s $file.bz2 ] && mv $file.bz2 Packages/Translation-en.bz2
+		[ -s $file.xz ] && mv $file.xz Packages/Translation-en.xz
+		( wget -P Packages -q -m -nd ${MIRROR}/${distribution}/${part}/i18n/Translation-en.bz2 ||
+		  wget -P Packages -q -m -nd ${MIRROR}/${distribution}/${part}/i18n/Translation-en.xz ) && {
+			echo `date`: Translation-en file downloaded
+		} || {
+            echo `date`: Failed to download Translation-en ${distribution}/${part} 1>&2
+        }
+        [ -s Packages/Translation-en.bz2 ] && mv Packages/Translation-en.bz2 $file.bz2
+        [ -s Packages/Translation-en.xz ] && mv Packages/Translation-en.xz $file.xz
 
 		for arch in $DISTS
 		do
