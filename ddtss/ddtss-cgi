@@ -2086,7 +2086,7 @@ sub display_login
 {
   if( defined $q->param('cancel') )
   {
-    goto_main_display("Logon cancelled");
+    goto_main_display("Login cancelled");
     return;
   }
   
@@ -2096,9 +2096,9 @@ sub display_login
     my $password = $q->param("password");
     
     if( $alias !~ /^\w{6,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 6 letter long, thanks" ) }
+    { display_error( "Aliases are numbers, letters and underscore and at least 6 characters long, thanks" ) }
     if( length $q->param("password") < 5 )
-    { display_error( "Password too short" ) }
+    { display_error( "Password must be at least 5 characters long, thanks" ) }
     
     my $db = DDTSS_Open_Write();
     
