@@ -17,11 +17,13 @@ load_distribution ()
 
 		echo `date`: ${distribution}/${part}
 
-                if [ -r "$transfile.bz2" ] ; then
-                        bunzip2 -k -f $transfile.bz2
-                else
-                        transfile=""
-                fi
+        if [ -r "$transfile.bz2" ] ; then
+            bunzip2 -k -f $transfile.bz2
+		elif [ -r "$transfile.xz" ] ; then
+			unxz -k -f $transfile.xz
+        else
+            transfile=""
+        fi
 		bunzip2 -k -f $file.bz2
 		echo `date`: Packages bunzip2
 
