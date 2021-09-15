@@ -1854,7 +1854,7 @@ sub display_createlogin
 {
   if( defined $q->param('cancel') )
   {
-    goto_main_display("Logon creation cancelled");
+    goto_main_display("Login creation cancelled");
     return;
   }
   
@@ -1864,16 +1864,16 @@ sub display_createlogin
     my $alias = $q->param("alias");
     my $realname = $q->param("realname");
     
-    if( $email !~ /^[A-Z0-9._+-]+@[A-Z0-9.-]+\.[A-Z]{2,4}$/i )
+    if( $email !~ /^[A-Z0-9._+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i )
     { display_error( "Dodgy email address, try again" ) }
     if( $alias !~ /^\w{6,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 4 letters long, thanks" ) }
+    { display_error( "Aliases are numbers, letters and underscore and at least 6 characters long, thanks" ) }
     if( $realname !~ /^[\w ']{4,}$/ )
-    { display_error( "Real names consist of alphanumeric characters, spaces and quotes and are at least 6 letter long, thanks" ) }
+    { display_error( "Real names consist of alphanumeric characters, spaces and single quotes and are at least 4 characters long, thanks" ) }
     if( $q->param("password1") ne $q->param("password2") )
     { display_error( "Passwords don't match, try again" ) }
-    if( length $q->param("password1") < 5 )
-    { display_error( "Password too short" ) }
+    if( length $q->param("password1") < 8 )
+    { display_error( "Password must be at least 8 characters long, thanks" ) }
     
     my $password = $q->param("password1");
     
@@ -1889,7 +1889,6 @@ sub display_createlogin
     $db->put( "users/$email", $alias );
     $db->put( "aliases/$alias", $email );
     $db->put( "aliases/$alias/md5password", get_md5_hex($key.$password) );
-    #$db->put( "aliases/$alias/password", $password );
     $db->put( "aliases/$alias/timestamp", time() );
     $db->put( "aliases/$alias/lastlanguage", $lang );
     $db->put( "aliases/$alias/realname", $realname );
@@ -1909,7 +1908,7 @@ sub display_createlogin
 #                                    To => "<ddtss\@kleptog.org>",
                                      Subject => 'Confirm DDTSS account',
                                      (defined $emaildebug ? (Bcc => $emaildebug) : ()),
-                                     Data => "To confirm you account ($alias) on the DDTSS, please follow this link\n".
+                                     Data => "To confirm your account ($alias) on the DDTSS, please follow this link\n".
                                              "http://$http_host$self/verifylogin?a=$alias&k=$key\n\n".
                                              "If you did not create an account, please ignore this email.\n".
                                              "DDTSS (Debian Distributed Translation Server Satellite)\n" );
@@ -1918,7 +1917,7 @@ sub display_createlogin
 
     DDTSS_Close($db);
 
-    goto_main_display("Logon creation successful, email sent.");
+    goto_main_display("Login creation successful, email sent.");
     return;
   }
         
@@ -1935,13 +1934,13 @@ sub display_createlogin
         $q->start_table( -id => 'createlogin' ),
         $q->TR( $q->td( $q->label( { -for => 'email' }, "Email address:" ) ), 
                 $q->td( $q->textfield( { -id => 'email', -name => 'email', -size => 60 } ) ) ),
-        $q->TR( $q->td( $q->label( { -for => 'alias' }, "Alias:" ) ), 
+        $q->TR( $q->td( $q->label( { -for => 'alias' }, "Alias:" ), help("numbers, letters and underscore, at least 6 characters long") ),
                 $q->td( $q->textfield( { -id => 'alias', -name => 'alias', -size => 20 } ) ) ),
-        $q->TR( $q->td( $q->label( { -for => 'realname' }, "Real Name:" ) ), 
+        $q->TR( $q->td( $q->label( { -for => 'realname' }, "Real Name:" ), help("alphanumeric characters, spaces and single quotes, at least 4 characters long") ),
                 $q->td( $q->textfield( { -id => 'realname', -name => 'realname', -size => 40 } ) ) ),
-        $q->TR( $q->td( $q->label( { -for => 'password1' }, "Password:" ) ), 
+        $q->TR( $q->td( $q->label( { -for => 'password1' }, "Password:" ), help("at least 8 characters long") ),
                 $q->td( $q->password_field( { -id => 'password1', -name => 'password1' } ) ) ),
-        $q->TR( $q->td( $q->label( { -for => 'password2' }, "Retype password:" ) ), 
+        $q->TR( $q->td( $q->label( { -for => 'password2' }, "Retype password:" ) ),
                 $q->td( $q->password_field( { -id => 'password2', -name => 'password2' } ) ) ),
         $q->end_table(),
         $q->submit( -name => 'submit', -label => 'Submit' ),
@@ -1968,9 +1967,7 @@ sub display_verifylogin
   
   # Now verified
   
-  #$key = generate_random_string(12);
   $db->put( "aliases/$alias/active", 1 );
-  #$db->put( "aliases/$alias/key", $key );
   
   DDTSS_Close($db);
   
@@ -2089,7 +2086,7 @@ sub display_login
 {
   if( defined $q->param('cancel') )
   {
-    goto_main_display("Logon cancelled");
+    goto_main_display("Login cancelled");
     return;
   }
   
@@ -2099,9 +2096,9 @@ sub display_login
     my $password = $q->param("password");
     
     if( $alias !~ /^\w{6,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 6 letter long, thanks" ) }
+    { display_error( "Aliases are numbers, letters and underscore and at least 6 characters long, thanks" ) }
     if( length $q->param("password") < 5 )
-    { display_error( "Password too short" ) }
+    { display_error( "Password must be at least 5 characters long, thanks" ) }
     
     my $db = DDTSS_Open_Write();
     
