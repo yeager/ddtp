@@ -216,15 +216,22 @@ sub wordlist_display
         $q->h1("DDTSS wordlist ($lang)");
 
   print $q->p( "The word list below is used to help you with consistent translation of the package descriptions. Here is how: All words in a package description that are also in the word list are underlined, and when you hover your mouse pointer over one of them, its listed translation is shown as a tooltip."),
-        $q->p( "If you want to update the word list, discuss this within your translation team first then post to the debian-l10n mailing list, or better, contribute to the ",
-            $q->a( {-href => "https://alioth.debian.org/plugins/scmgit/cgi-bin/gitweb.cgi?p=debian-l10n/ddtp.git;a=summary"}, "ddtp.git repository" ).".",
+        $q->p( "If you want to update the word list, discuss this within your translation team first then post to the ",
+            $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" )," or better, contribute to the ",
+            $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp"}, "ddtp.git repository" ).".",
         "There are no requirements for the list items and they are case insensitive." ),
         $q->a( {-href => $self}, "Back" );
   
   if( not defined $wordlist )
   {
-    print $q->p("No wordlist defined for $lang\n"),$q->p("Contact me is you wish to have a wordlist setup for your language"),
-          $q->p("To do this create a file with two column, separated by a tab. The first column should contain the English word/phrase, these second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph. Send this as an attachment to me.");
+    print $q->p("No wordlist defined for $lang."),$q->p("Contact the ",
+            $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ),
+            " if you wish to have a wordlist setup for your language."),
+          $q->p("To do this, create a file with two columns, separated by a tab.
+          The first column should contain the English word/phrase, the second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph."),
+          $q->p("Send this as an attachment to the ", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ),
+          "or open a Merge Request on the",
+          $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp"}, "ddtp.git repository" ).".");
     exit;
   }
   print $q->start_table( {-class => 'wordlist'} ),
