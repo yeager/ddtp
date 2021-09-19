@@ -1873,8 +1873,8 @@ sub display_createlogin
     
     if( $email !~ /^[A-Z0-9._+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i )
     { display_error( "Dodgy email address, try again" ) }
-    if( $alias !~ /^\w{6,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 6 characters long, thanks" ) }
+    if( $alias !~ /^\w{2,}$/ )
+    { display_error( "Aliases are numbers, letters and underscore and at least 2 characters long, thanks" ) }
     if( $realname !~ /^[\w ']{4,}$/ )
     { display_error( "Real names consist of alphanumeric characters, spaces and single quotes and are at least 4 characters long, thanks" ) }
     if( $q->param("password1") ne $q->param("password2") )
@@ -2102,8 +2102,8 @@ sub display_login
     my $alias = $q->param("alias");
     my $password = $q->param("password");
     
-    if( $alias !~ /^\w{6,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 6 characters long, thanks" ) }
+    if( $alias !~ /^\w{2,}$/ )
+    { display_error( "Aliases are numbers, letters and underscore and at least 2 characters long, thanks" ) }
     if( length $q->param("password") < 5 )
     { display_error( "Password must be at least 5 characters long, thanks" ) }
     
