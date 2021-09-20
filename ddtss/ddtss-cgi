@@ -1296,13 +1296,16 @@ sub forreview_display
     $difflong = make_colour_diff( $oldlong, $long );
   }
   
-  my $trailer = ((not $requirelogin or $logged_in) ? 
-                     $q->submit(-name => "accept", -label => "Accept as is").$q->submit(-name => "submit",  -label => "Accept with changes") :
-                     '').
-                $q->submit(-name => "nothing", -label => "Change comment only").
-                $q->input({-type => 'hidden', -name => 'timestamp', -value => $timestamp}).
-                $q->br().
-                ("'Accept as is' means you agree with this translation.\n'Accept with changes' means you made changes.\nIn that case the review process will start again.");
+  my $trailer = '';
+  if (not $requirelogin or $logged_in) {
+    $trailer = $q->submit(-name => "accept", -label => "Accept as is").$q->submit(-name => "submit",  -label => "Accept with changes").
+      $q->submit(-name => "nothing", -label => "Change comment only").
+      $q->input({-type => 'hidden', -name => 'timestamp', -value => $timestamp}).
+      $q->br().
+      ("'Accept as is' means you agree with this translation.\n'Accept with changes' means you made changes.\nIn that case the review process will start again.");
+  } else {
+    $trailer = "You must log in to update or review translations for $lang.";
+  }
 
   if( $owner eq $user )
   { $trailer .= $q->br.$q->b("As owner you cannot review the description, only update it") }
