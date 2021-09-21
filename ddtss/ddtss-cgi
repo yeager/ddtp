@@ -1941,7 +1941,7 @@ sub display_createlogin
         $q->start_table( -id => 'createlogin' ),
         $q->TR( $q->td( $q->label( { -for => 'email' }, "Email address:" ) ), 
                 $q->td( $q->textfield( { -id => 'email', -name => 'email', -size => 60 } ) ) ),
-        $q->TR( $q->td( $q->label( { -for => 'alias' }, "Alias:" ), help("numbers, letters and underscore, at least 6 characters long") ),
+        $q->TR( $q->td( $q->label( { -for => 'alias' }, "Alias:" ), help("numbers, letters and underscore, at least 2 characters long") ),
                 $q->td( $q->textfield( { -id => 'alias', -name => 'alias', -size => 20 } ) ) ),
         $q->TR( $q->td( $q->label( { -for => 'realname' }, "Real Name:" ), help("alphanumeric characters, spaces and single quotes, at least 4 characters long") ),
                 $q->td( $q->textfield( { -id => 'realname', -name => 'realname', -size => 40 } ) ) ),
