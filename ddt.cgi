@@ -858,12 +858,12 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	my $sth = $dbh->prepare("SELECT description_id,package FROM description_tb WHERE description_id in (SELECT description_id FROM active_tb) and description_id not in (SELECT description_id FROM translation_tb WHERE description_id in (SELECT description_id FROM active_tb) and language=?) and package in (SELECT package FROM description_tb WHERE description_id in (SELECT description_id FROM translation_tb WHERE language=?) GROUP BY package) ORDER BY package");
 	$sth->execute($language,$language);
 
-	print "<pre>";
+	print "<ol>";
 	while(($description_id,$package) = $sth->fetchrow_array) {
-		print "<a href=\"ddt.cgi?desc_id=$description_id&getuntrans=$language\">$package</a>";
+		print "<li><a href=\"ddt.cgi?desc_id=$description_id&getuntrans=$language\">$package</a></li>";
 		print "\n";
 	}
-	print "</pre>";
+	print "</ol>";
 } elsif (param('allpartiallytranslatedpackages')) {
 
 	my $language=param('allpartiallytranslatedpackages');
