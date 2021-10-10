@@ -39,6 +39,8 @@ bootstrap	bootstrap |
 box	máquina | lit: caixa; referência a máquinas dos portes
 box	máquina | lit: caixa; referência às máquinas dos portes
 Braille display	linha braille |
+Britney	Britney (script de migração para teste (testing)) |
+britney	Britney (script de migração para teste (testing)) |
 browser	navegador |
 bug tracking system	sistema de acompanhamento de bugs |
 bug-tracking-system	sistema de acompanhamento de bugs |
@@ -49,8 +51,11 @@ built-in	embutido, interno | ex: comandos internos (built-in) do shell
 builtin	embutido, interno | ex: comandos internos (builtin) do shell
 bytecode	bytecode |
 cadenza	cadenza | notação musical, não confundir com "cadência"
+canonicalization	padronização, normalização |
 caret browsing	navegação por cursor | tecnologia assistiva
 caret	cursor |
+case sensitive	diferencia maiúsculas e minúsculas |
+case-sensitive	diferencia maiúsculas e minúsculas |
 CD-ROM	CD-ROM |
 changelog	changelog, registro de mudanças | se for o nome do arquivo, não traduzir
 character set	conjunto de caracteres |
@@ -99,6 +104,7 @@ decrypt	descriptografar |
 delete	excluir |
 deprecate	tornar obsoleto |
 deprecated	obsoleto |
+dereference	desreferência |
 derivative	derivado | "...distribuição derivada do Debian."
 desktop environment	ambiente de área de trabalho |
 desktop	área de trabalho |
@@ -146,6 +152,7 @@ figured bass	baixo cifrado, baixo figurado, baixo contínuo | notação musical
 find	localizar |
 fingerboard	escala | notação musical
 fingering	digitação | notação musical
+first person shooter	tiro em primeira pessoa |
 flag	marcador (flag), sinal (flag) | lit: bandeira, sinal
 for claws mail	para o Claws Mail |
 for-claws-mail	para o Claws Mail |
@@ -160,6 +167,7 @@ front-end	interface |
 frontend	interface |
 full freeze	congelamento completo | sinônimo: hard freeze
 gathering	coleta |
+grace period	período de tolerância |
 graphical user interface	interface gráfica do(a) usuário(a) |
 greeter	boas vindas, aplicativo de boas vindas |
 hack	hackear, alteração | às vezes: gambiarra
@@ -183,6 +191,7 @@ infrastructure	infraestrutura |
 inline tag	tag de linha única, tag embutida |
 installer	instalador, software instalador | verificar necessidade do termo "software" quando não for o Debian Installer
 IRC (Internet Relay Chat)	IRC (Bate-papo de Retransmissão da Internet) | usualmente só usar a sigla
+Kannada	canarês |
 kernel panic	pânico de kernel |
 kernel	kernel, kernel (núcleo) |
 keybind	associação de tecla |
@@ -197,7 +206,9 @@ magnification	ampliação | de textos, sons, desenhos; tecnologia assistiva
 mailing list	lista de discussão, lista de e-mail |
 mailserver	servidor de e-mail |
 mainframe	mainframe |
+Malayalam	malaiala |
 manpage	páginas man, manpage |
+Marathi	marati |
 master	primário, principal, iniciador, requisitante | cuidado com terminologia discriminatória
 measure	medida, procedimento, compasso (notação musical) |
 memory dump	despejo de memória |
@@ -219,6 +230,7 @@ multithread	multithread | ver: thread
 namespace	espaço de nomes (namespace) |
 Network Time Protocol (NTP)	Protocolo de Tempo para Redes (Network Time Protocol - NTP) |
 newline	quebra de linha | pode ser a ação ou o código que faz a quebra
+nonce	nonce | em criptografia, número arbitrário e de uso único
 oldoldstable	oldoldstable |
 oldstable	oldstable |
 on the fly	sob demanda, em tempo real |
@@ -262,6 +274,8 @@ porterboxes	máquinas de porte |
 pre seed	pré-configuração |
 pre-seed	pré-configuração |
 preseed	pré-configuração |
+pretty-printing	formatação (pretty-printing) | ajuste e realce de textos, códigos-fonte, etc.
+prettyprinting	formatação (prettyprinting) | ajuste e realce de textos, códigos-fonte, etc.
 prompt	prompt |
 provide	fornece, provê, disponibiliza |
 pseudopackage	pseudopacote |
@@ -291,6 +305,7 @@ scrolling game	jogo de rolagem lateral |
 search	pesquisar |
 security issues	problemas de segurança |
 servlet	servlet |
+shaper	modelador de tráfego |
 shell	shell | lit.: camada, casca; geralmente referência a interfaces de linha de comando como Bash, zsh, etc.
 shell	shell, camada (biologia/química) |
 shooter	jogo de tiro |
@@ -300,6 +315,7 @@ site	site |
 slave	secundário, subordinado, alvo, requisitado, respondente | cuidado com terminologia discriminatória
 slideshow	apresentação de slides |
 SLOC	linhas de código-fonte | abreviação de "source lines of code"
+small caps	versaletes | Letra com a  mesma forma da maiúscula e o mesmo tamanho da minúscula.
 smart host	smarthost |
 smarthost	smarthost |
 snapshot	snapshot | imagem/cópia criada em determinado momento; pode ser o repositório do Debian com essas imagens
@@ -313,6 +329,7 @@ spin box	seletor numérico |
 spin-box	seletor numérico |
 spinbox	seletor numérico |
 splash screen	tela de abertura, janela de apresentação |
+sponsor	padrinho/madrinha |
 spoofer	spoofer |
 stable	estável (stable); a versão estável (stable) |
 staff	pauta | notação musical; ver: stave
@@ -362,9 +379,11 @@ transition freeze	congelamento de transição |
 tweak	mexer, ajustar, refinar |
 tweaker	aplicativo para ajustes |
 typeface	corpo tipográfico |
+typesetting	composição tipográfica |
 typo	erro de digitação |
 Ultimate Debian Database (UDD)	Banco de Dados Definitivo do Debian (Ultimate Debian Database - UDD) |
 unattended upgrade	atualização automática |
+unhinted	não otimizadas para processamento (unhinted) | relativo à renderização de fontes
 unstable	instável (unstable); a versão instável (unstable) |
 update	atualização (update) |
 upgrade	atualização (upgrade) |
@@ -381,6 +400,7 @@ web-site	site web |
 webboot	webboot |
 webpage	página web |
 website	site web |
+Welcome team	Equipe de Boas-vindas (Welcome team) |
 whitelist	lista de permissão | cuidado com terminologia discriminatória
 widget	widget |
 wiki	wiki, wiki do Debian |
