@@ -29,6 +29,7 @@ benchmark	invariato<br><br>Suggerimento non a glossario
 bigram	bigramma<br><br>[fonte: http://tp.linux.it/glossario.html]
 binding	collegamenti<br><br>Es: Python binding -> collegamenti Python, ma dipende da contesto<br><br>Suggerimento non a glossario
 bit-rate	bitrate<br><br>Suggerimento non a glossario
+blend		in "Debian Pure Blend" e simili, invariato, femminile <br><br>Decisione gruppo DDTP, non a glossario
 bookmark	segnalibro<br><br>[fonte: http://tp.linux.it/glossario.html]
 bootloader	invariato<br><br>Suggerimento non a glossario
 bot	invariato<br><br>Suggerimento non a glossario
