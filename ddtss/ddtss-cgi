@@ -636,8 +636,9 @@ sub display_langlist
         $q->p("The DDTSS (DDTS Satellite or Debian Distributed Translation Server Satellite) is a web frontend to the DDTS email server. It provides facilities to request translations, enter a translation and review other peoples translations. Afterwards the updated translation can be sent via email to the DDTS server."),
 #        $q->p({-style=>'color: #ff0000'}, "Scheduled downtime: 08:00-10:00 UTC on 5 June 2011"),
         #$q->p({-style=>'color: #ff0000'}, "The DDTSS has been moved to real database to improve reliability. If you experience any problems please email the Debian-I18n mailing list &lt;debian-i18n\@lists.debian.org&gt;"),
-        $q->p("The DDTSS was created by Martijn van Oosterhout &lt;kleptog (at) svana.org&gt;.\n"),
-        $q->p("More information about the DDTP and the DDTSS can be found ", $q->a({-href => 'http://www.debian.org/international/l10n/ddtp'},"here")."." );
+        $q->p("The DDTSS was created by Martijn van Oosterhout &lt;kleptog (at) svana.org&gt;, and released under the terms of the", $q->a( {-href => "https://www.gnu.org/licenses/old-licenses/gpl-2.0"}, "GNU GPL version 2" ), "or any later version. The source code is available in the", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp"}, "ddtp.git repository" )."."),
+        $q->p("More information about the DDTP and the DDTSS can be found ", $q->a({-href => 'https://www.debian.org/international/l10n/ddtp'},"here")."." ),
+        $q->p("You are welcome to submit your feedback to the", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ), "or", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "issue tracker" ).".");
   print $q->h1("Select a language:"),
         $q->p("Note: These stats only count what is done via the DDTSS. Anything sent directly to the email server is not counted.",
               "For other stats, see the ", $q->a( { -href => "/" }, "DDTP website" )."."),
@@ -649,7 +650,7 @@ sub display_langlist
                        $q->td( { -align => 'right' }, [ @{$stats->{$_}}{'untranslated','forreview','done'} ] ) ) } @langs),
         $q->TR( $q->th( { -colspan => 3 }, "Total" ), $q->th( { -align => 'right' }, $total ) ),
         $q->end_table(),
-        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be activated. If you would like to use the DDTSS to translate for these languages, contact me at the above address to enable the language. They are of course still available via the email system (the DDTS)."),
+        $q->p("The following languages are accepted by the DDTS but are disabled here because they have not requested it be activated. If you would like to use the DDTSS to translate for these languages, contact the", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ), " or ", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" )." to enable the language. They are of course still available via the email system (the DDTS)."),
         $q->ul( map { $q->li( $_ ) } @disabled_langs ),
         $q->end_html();
 }
@@ -745,7 +746,7 @@ sub main_display
 	     ));
   };
   print $q->p("The DDTSS is a queue-based system. New translations are automatically fetched only when there are only a few pending translation. Translations will only be sent off after they have received a certain amount of review. New translations will be fetched in priority order, so the goal is to get your priority numbers as low as possible!");
-  print $q->p("The rate of getting new descriptions to translate is not automatic. If you find you keep running low on things to translate, ask me to increase it.");
+  print $q->p("The rate of getting new descriptions to translate is not automatic. If you find you keep running low on things to translate, contact the", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ), " or ", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" )." to increase it.");
   print $q->p( $q->a({-href => 'http://www.debian.org/international/l10n/ddtp#rules'}, "Common translation rules") );
 
   print "<div class='messages'>\n",
@@ -1491,7 +1492,7 @@ sub submit_externalreview
     print STDERR "Encoding failure: charset=[".$q->param("_charset_")."], browser=[$ENV{HTTP_USER_AGENT}], err=[$@]\n";
     print STDERR "short=[$short]\n";
     print STDERR "long=[$long]\n";
-    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact me at <kleptog\@svana.org>";
+    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact the ".$q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" )." or ", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" ).".";
   }
   
   my $data;
@@ -1604,7 +1605,7 @@ sub submit_translation
     print STDERR "Encoding failure: charset=[".$q->param("_charset_")."], browser=[$ENV{HTTP_USER_AGENT}], err=[$@]\n";
     print STDERR "short=[$short]\n";
     print STDERR "long=[$long]\n";
-    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact me at <kleptog\@svana.org>";
+    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact the ".$q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" )." or ", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" ).".";
   }
   
   my $cs = 'i';   # Set initial
