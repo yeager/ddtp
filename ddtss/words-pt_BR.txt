@@ -220,7 +220,7 @@ more information	mais informações |
 more-information	mais informações |
 moreinformation	mais informações |
 multi platform	multiplataforma |
-multi section	multisessão |
+multi section	multissessão |
 multi-lingual	multilíngue |
 multi-platform	multiplataforma |
 multi-section	multissessão |
@@ -413,3 +413,12 @@ X Window System	X Window System |
 x window system	x window system |
 x-window-system	x-window-system |
 xwindowsystem	X Window System |
+union mounting	união de montagem |
+data carving	esculpimento de dados |
+file carving	esculpimento de arquivos |
+sidescroller	jogo de rolagem lateral |
+colon	dois-pontos | sinal de pontuação (:)
+dungeon crawl game	jogo de exploração de masmorra |
+multilingualization	localização para vários idiomas |
+unsubscribe	cancelar inscrição |
+lanyard	cordão | como usado em crachás
