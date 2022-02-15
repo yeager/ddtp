@@ -11,7 +11,7 @@ mkdir -p $ARCHIV
 echo `date`: start build Translations files
 for distribution in etch sid
 do
-	for lang in cs da de eo es fi fr hu it ja nl pl pt_BR pt_PT ru sk sv_SE uk
+	for lang in cs da de eo es fi fr hu it ja nl pl pt_AO pt_BR pt_PT ru sk sv_SE uk
 	do
 		echo `date`: $distribution $lang
 		./Translation2db.pl Translations_$distribution/Translation-$lang $lang

@@ -55,6 +55,7 @@ plot [ ] [1:10000] \
 	'stat-ja' using 1:2 title "ja" with lines,\
 	'stat-nl' using 1:2 title "nl" with lines,\
 	'stat-pl' using 1:2 title "pl" with lines,\
+	'stat-pt_AO' using 1:2 title "pt_AO" with lines,\
 	'stat-pt_BR' using 1:2 title "pt_BR" with lines,\
 	'stat-sk' using 1:2 title "sk" with lines,\
 	'stat-da' using 1:2 title "da" with lines,\
@@ -243,6 +244,12 @@ plot\
 	'stat-trans-sid-pt_BR' using 1:2 title "Descriptions" with lines,\
 	'stat-trans-sid-pt_BR' using 1:3 title "ja full trans" with lines,\
 	'stat-trans-sid-pt_BR' using 1:4 title "ja partly trans" with lines
+
+set output "../gnuplot/stat-trans-sid-pt_AO.png"
+plot\
+	'stat-trans-sid-pt_AO' using 1:2 title "Descriptions" with lines,\
+	'stat-trans-sid-pt_AO' using 1:3 title "ja full trans" with lines,\
+	'stat-trans-sid-pt_AO' using 1:4 title "ja partly trans" with lines
 
 set output "../gnuplot/stat-trans-sid-ko.png"
 plot\
