@@ -1492,7 +1492,7 @@ sub submit_externalreview
     print STDERR "Encoding failure: charset=[".$q->param("_charset_")."], browser=[$ENV{HTTP_USER_AGENT}], err=[$@]\n";
     print STDERR "short=[$short]\n";
     print STDERR "long=[$long]\n";
-    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact the ".$q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}. "debian-i18n mailing list" )." or ". $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}. "open an issue" ).".";
+    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact the ".$q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" )." or ". $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" ).".";
   }
   
   my $data;
@@ -1605,7 +1605,7 @@ sub submit_translation
     print STDERR "Encoding failure: charset=[".$q->param("_charset_")."], browser=[$ENV{HTTP_USER_AGENT}], err=[$@]\n";
     print STDERR "short=[$short]\n";
     print STDERR "long=[$long]\n";
-    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact the ".$q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}. "debian-i18n mailing list" )." or ". $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}. "open an issue" ).".";
+    return "Entered data was not validly encoded. Please check your translation contains no invalid characters. If this error persists, contact the ".$q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" )." or ". $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" ).".";
   }
   
   my $cs = 'i';   # Set initial
