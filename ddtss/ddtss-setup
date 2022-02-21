@@ -6,7 +6,7 @@
 use strict;
 use Pg_BDB;
 
-my @langs = qw(da de el es fi fr gl hu id it ja km_KH kn ko nb nl pl sv zh_CN pt pt_BR eo zh_TW ca cs uk vi ml ru sk sr bg);
+my @langs = qw(da de el es fi fr gl hu id it ja km_KH kn ko nb nl pl sv zh_CN pt pt_AO pt_BR eo zh_TW ca cs uk vi ml ru sk sr bg);
 my @disabled_langs = qw(go);
 
 my $db = Pg_BDB->open_write();

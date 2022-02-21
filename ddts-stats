@@ -30,6 +30,7 @@ my %longnames = (
     ko => 'Korean',
     nl => 'Dutch',
     pl => 'Polish',
+    pt_AO => 'Angolan Portuguese',
     pt_BR => 'Brazilian Portuguese',
     pt => 'Portugese',
     ru => 'Russian',
