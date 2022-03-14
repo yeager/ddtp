@@ -381,6 +381,8 @@ sub scan_packages_file {
 			$prioritize -= 3 if $package =~ /lib/i;
 			$prioritize -= 1 if $package =~ /-doc$/i;
 			$prioritize -= 6 if $package =~ /-dev$/i;
+			$prioritize -= 6 if $package =~ /-dbg$/i;
+			$prioritize -= 6 if $package =~ /-dbgsym$/i;
 		}
 		if (/^Source: ([\w.+-]+)/) { # new item
 			$source=$1;
