@@ -1,0 +1,3 @@
+addon	extension, greffon
+firmware	micro-programme
+framework	cadriciel
