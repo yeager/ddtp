@@ -1,5 +1,7 @@
 addon	extension, greffon
+backend	dorsale
 binding	association
 firmware	micro-programme
 framework	cadriciel
+frontend	frontale, interface
 mapping	mappage, association
