@@ -1,3 +1,5 @@
 addon	extension, greffon
+binding	association
 firmware	micro-programme
 framework	cadriciel
+mapping	mappage, association
