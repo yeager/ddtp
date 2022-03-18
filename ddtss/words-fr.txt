@@ -1,7 +1,130 @@
-addon	extension, greffon
-backend	dorsale
+accounting	comptabilité
+addon	extension, greffon, module
+alternative	solution de remplacement, de rechange
+area features	options de zone
+back-end	dorsal, de sortie (suivant contexte)
+backport	rétroportage
 binding	association
-firmware	micro-programme
+block device files	fichiers de périphérique en mode bloc
+boot loader	programme d'amorçage
+buffering	retenir, mise en mémoire tampon
+bug tracking system	système de suivi des bogues
+buildd	empaqueteur, service d'empaquetage
+calibration	faux-ami : étalonnage
+CD-ROM	CD pour désigner le support, conservé pour le périphérique : lecteur de CD-ROM (éventuellement cédérom)
+character device files	fichiers de périphérique en mode caractère
+checksum	somme de contrôle
+completion	complètement, complétion
+compress (to	compresser, compacter
+couple	quelques
+custom	personnalisé
+daemon	démon
+dependency	dépendance
+depot	dépôt, archive publique
+display manager	gestionnaire de session
+diversion	détournement
+divert (to)	détourner
+diverted	détourné
+driver (device driver)	pilote (de périphérique)
+domain name	nom de domaine
+Domain Name System (DNS)	système de résolution de noms de domaine (DNS)
+downgrade	mise à un niveau inférieur, abaissement du niveau
+dump (to)	copier, afficher, récupérer
+cut and paste	copier-coller
+DVD-ROM	DVD
+e-mail	courriel, adresse électronique
+epoch	époque — date de référence (sous UNIX, c'est le 1er janvier 1970 à 0 heure (UTC)) 
+error handler	routine de traitement d'erreurs
+escape sequence, escape character, to escape (a string, a character)	séquence d'échappement, caractère d'échappement, protéger ou échapper (une chaîne, un caractère)
+essential	essentiel (pour dpkg)
+little-endian, big-endian, middle-endian, endianness	Désigne la manière dont un ordinateur organise les octets qui composent un mot. Un ordinateur dont la numérotation des octets commence par les octets de poids fort est dit « gros-boutiste » ou « gros-boutien ». À l'inverse, un ordinateur qui attribue le premier octet d'un mot à l'octet de poids faible est dit « petit-boutiste » ou « petit-boutien ».
+FAQ	Foire aux questions
+failure	échec
+feature area	zone d'option
+file details field	champ des détails du fichier
+firmware	microprogramme
+force	forçage
 framework	cadriciel
-frontend	frontale, interface
+front-end	interface, frontal, surcouche, lanceur de programme
+to fsync	synchroniser des fichiers (à l'aide de fsync)
+fix (a bug) (to)	corriger (un bogue)
+full-featured	complet, riche en fonctionnalités
+fully qualified domain name (FQDN)	nom de domaine pleinement qualifié (FQDN)
+foo, bar, baz	toto, titi, tata
+garbage	 mémoire devenue inutile mais non libérée, résidu
+generate	engendrer, fabriquer, produire (Laurent Voisin)
+glob, globbing code	étendre les motifs, code pour l'expansion des motifs
+gotcha	idiosyncrasie
+handshake	initialisation de connexion (dans le contexte SSL)
+handler	gestionnaire
+**hostname	nom d'hôte, nom de machine
+header	(un) en-tête
+incorporated	intégré, incorporé
+to implement, implementation	implémenter, mettre en œuvre, implémentation, mise en œuvre
+junk	rebut
+keycode, keymap	ode clavier ou code touche, distribution de touches
+library	bibliothèque
+linker	éditeur de liens
+locale, localization, localize (to), l10n	paramètres régionaux, ou locale, localisation, localiser, l10n
+low-end system	système aux ressources limitées
+maintainer	responsable (de paquet la plupart du temps)
+mailing list	liste de diffusion
 mapping	mappage, association
+matching	correspondance, correspondant à, association
+mess	état incohérent
+MIA, Missing in action	Porté disparu
+multiarch	multiarchitecture
+newsletter (DWN)	gazette
+on hold	gelé, {à garder, bloquer, en suspens, en attente, préservé, maintenu}(pour dpkg)
+overriding	recouvrement (pour dpkg)
+out of memory	mémoire insuffisante
+to override	outrepasser, passer outre
+to overwrite	remplacer, écraser
+overclock (to), overclocking	surcadencer, surcadençage
+package	paquet
+package management	gestion des paquets
+padding	remplissage, espacement
+passphrase	phrase secrète
+parse (to)	analyser, analyse syntaxique
+patch	correctif, rustine
+pattern	motif (de recherche), modèle
+pipe	tube
+plain file	fichier texte, fichier ASCII, fichier standard
+plain text	texte simple, texte brut
+provide (to) (this package provides)	procurer, contenir, fournir
+publicity	publication
+readlink	solveur d'adresses
+release note	note de version, numéro de version
+RAM disk	disque virtuel, image de disque en mémoire
+repository	référentiel, dépôt
+regular expressions	expressions rationnelles
+return code	code de retour. En revanche, une fonction renvoie une valeur.
+to rewind	rembobiner, recommencer, revenir (à l'état précédent d'un paquet)
+root	superutilisateur
+selected	sélectionné (pour dpkg)
+support	assistance, gestion
+(un)supported	pris en charge, géré
+to scan	numériser, parcourir (un fichier, un répertoire)
+to seek	rejoindre, atteindre, traverser
+to set	paramétrer, définir
+to stat	analyser, extraire à des fins statistiques
+status	état, état d'avancement
+stdin, stdout	entrée standard, sortie standard
+stream	flux
+translator	traducteur (pour le Hurd)
+timestamps	horodatage, estampille temporelle
+trailing garbage	résidus restants
+transceiver	émetteur-récepteur, microtransmetteur (expression utilisée dans certaines documentations, mais incorrecte)
+Top Level Domain (TLD)	Domaine de tête (TLD)
+tweak	modifier
+unpacked	dépaqueté
+unpacking	dépaquetage
+update	mise à jour
+upgrade	mise à niveau
+unable	impossible de, préférer « incapacité à » ou « je ne peux pas »
+unable seek	déplacement impossible, destination impossible
+uptime	durée de fonctionnement
+warning	avertissement
+wildcard	joker
+Wrap (to), Wrapper	Encapsuler, Encapsulateur
+X11-output	sortie graphique X11
