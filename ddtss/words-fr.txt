@@ -119,6 +119,7 @@ stream	flux
 support	prise en charge, prendre en charge
 translator	traducteur (pour le Hurd)
 timestamps	horodatage, estampille temporelle
+toolchain	chaîne de compilation
 trailing garbage	résidus restants
 transceiver	émetteur-récepteur, microtransmetteur (expression utilisée dans certaines documentations, mais incorrecte)
 Top Level Domain (TLD)	Domaine de tête (TLD)
