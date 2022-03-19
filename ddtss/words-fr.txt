@@ -14,6 +14,7 @@ calibration	faux-ami : étalonnage
 CD-ROM	CD pour désigner le support, conservé pour le périphérique : lecteur de CD-ROM (éventuellement cédérom)
 character device files	fichiers de périphérique en mode caractère
 checksum	somme de contrôle
+cluster	grappe
 completion	complètement, complétion
 compress (to	compresser, compacter
 couple	quelques
