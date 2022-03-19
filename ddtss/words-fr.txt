@@ -112,6 +112,7 @@ to stat	analyser, extraire à des fins statistiques
 status	état, état d'avancement
 stdin, stdout	entrée standard, sortie standard
 stream	flux
+support	prise en charge, prendre en charge
 translator	traducteur (pour le Hurd)
 timestamps	horodatage, estampille temporelle
 trailing garbage	résidus restants
