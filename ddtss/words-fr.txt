@@ -93,6 +93,7 @@ pattern	motif (de recherche), modèle
 pipe	tube
 plain file	fichier texte, fichier ASCII, fichier standard
 plain text	texte simple, texte brut
+popup	fenêtre surgissante
 provide (to) (this package provides)	procurer, contenir, fournir
 publicity	publication
 readlink	solveur d'adresses
