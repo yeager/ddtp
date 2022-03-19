@@ -5,6 +5,8 @@ area features	options de zone
 back-end	dorsal, de sortie (suivant contexte)
 backport	rétroportage
 binding	liaison
+blend	mélange
+pure blend	mélange exclusif
 block device files	fichiers de périphérique en mode bloc
 boot loader	programme d'amorçage
 buffering	retenir, mise en mémoire tampon
