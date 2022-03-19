@@ -4,7 +4,7 @@ alternative	solution de remplacement, de rechange
 area features	options de zone
 back-end	dorsal, de sortie (suivant contexte)
 backport	rétroportage
-binding	association
+binding	liaison
 block device files	fichiers de périphérique en mode bloc
 boot loader	programme d'amorçage
 buffering	retenir, mise en mémoire tampon
