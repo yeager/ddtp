@@ -58,8 +58,9 @@ glob, globbing code	étendre les motifs, code pour l'expansion des motifs
 gotcha	idiosyncrasie
 handshake	initialisation de connexion (dans le contexte SSL)
 handler	gestionnaire
-**hostname	nom d'hôte, nom de machine
+hostname	nom d'hôte, nom de machine
 header	(un) en-tête
+IDE	environnement de développement
 incorporated	intégré, incorporé
 to implement, implementation	implémenter, mettre en œuvre, implémentation, mise en œuvre
 junk	rebut
