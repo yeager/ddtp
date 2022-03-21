@@ -11,14 +11,14 @@
     <h1>Configuration for team [% lang %]</h1>
     <form method="post" action="/ddtss/index.cgi/teamconfig/[% lang %]" enctype="multipart/form-data"
         id="teamconfigform">
-        <label for="minuntrans">Minimum number of pending translations:
-            <input type="number" name="minuntranslated" value="[% minuntranslated %]" min=0 step=1 size=3
-                id="minuntrans" required />
+        <label for="minuntrans">Minimum number of pending translations (between 0 and [% maxmu %]):
+            <input type="number" name="minuntranslated" value="[% minuntranslated %]" min=0 max=[% maxmu %] step=1
+                size=3 id="minuntrans" required />
         </label>
         <br />
-        <label for="numreviewers">Minimum number of reviewers to accept a translation:
-            <input type="number" name="numreviewers" value="[% numreviewers %]" min=0 step=1 size=3 id="numreviewers"
-                required />
+        <label for="numreviewers">Minimum number of reviewers to accept a translation (between 0 and [% maxnr %]):
+            <input type="number" name="numreviewers" value="[% numreviewers %]" min=0 max=[% maxnr %] step=1 size=3
+                id="numreviewers" required />
         </label>
         <br />
         <p>Who should be able to update and review translations:</p>
