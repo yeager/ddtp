@@ -778,8 +778,7 @@ sub main_display
     print $q->p( "Note: this language requires a login to do edits. Please sign up to the language mailing list to learn the procedures before doing anything." );
   }
   my $extra = "";
-  if( $minuntranslated > 0 )
-  {
+  if ((not $requirelogin or $logged_in) and $minuntranslated > 0) {
     $extra = $q->br().$q->a( {href=>"fetch"}, "Fetch new description" );
   }
   print $q->start_table(),
@@ -795,11 +794,13 @@ sub main_display
           : "None"),
         $extra,
         "</div>\n";
-  print $q->h4("Fetch specific description",help("Get a specific description to translate.\nNormally it won't fetch descriptions already translated, use force to override.")),
-        $q->start_form( { -method => 'post', -action => "$self/fetch" } ),
-        $q->input( { -type => 'text', -name => 'package' } ),
-        $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
-        $q->end_form();
+  if (not $requirelogin or $logged_in) {
+    print $q->h4("Fetch specific description",help("Get a specific description to translate.\nNormally it won't fetch descriptions already translated, use force to override.")),
+          $q->start_form( { -method => 'post', -action => "$self/fetch" } ),
+          $q->input( { -type => 'text', -name => 'package' } ),
+          $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
+          $q->end_form();
+  }
   print "<div class='forreview'>\n",
         $q->h2("Pending review (".scalar(@$forreview).") ", help("List of translations that need review.\nNote: it may ask you review something you already reviewed.\nThis is because someone has changed it.")),
         (scalar(@$forreview)
