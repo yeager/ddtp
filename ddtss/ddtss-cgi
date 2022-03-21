@@ -2092,30 +2092,25 @@ sub display_userlist
 
 sub display_teamconfig {
   my $langsel = shift;
+
+  if(defined $q->param('cancel')) {
+    goto_main_display("Team configuration unchanged");
+  }
+
+  if (not $logged_in) {
+    display_error("You must be logged in for this action!");
+  }
+  
+  if (not $is_admin) {
+    display_error("You must be an admin for this action!");
+  }
+
   my $db = DDTSS_Open_Write();
 
   if (not DDTSS_Check_Valid_Language($db, $langsel)) {
     DDTSS_Close($db);
     display_langlist(); 
     return;
-  }
-
-  if(defined $q->param('cancel')) {
-    DDTSS_Close($db);
-    goto_main_display("Team configuration unchanged");
-    return;
-  }
-
-  if (not $logged_in) {
-    DDTSS_Close($db);
-    display_error("You must be logged in for this action!");
-    exit;
-  }
-  
-  if (not $is_admin) {
-    DDTSS_Close($db);
-    display_error("You must be an admin for this action!");
-    exit;
   }
 
   if (defined $q->param('update')){
