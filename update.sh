@@ -10,7 +10,7 @@ LOGPREFIX=$LOGDIR/update.cron.$(date "+%Y%m%d-%H%M")
 [ ! -d "$LOGDIR" ] && mkdir "$LOGDIR"
 
 date                                      >> $LOGPREFIX.log
-./Packages2packages_tb.sh                 >> $LOGPREFIX.log 2>> $LOGPREFIX.err
+./downloadPackages.sh                     >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./Packages2db.sh                          >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./completeTranslations.sh                 >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./db2web.sh                               >> $LOGPREFIX.log 2>> $LOGPREFIX.err
@@ -25,8 +25,6 @@ done
 
 ./popcon2db.pl                            >> $LOGPREFIX.log 2>> $LOGPREFIX.err
 ./fill_statistic.pl                       >> $LOGPREFIX.log 2>> $LOGPREFIX.err
-
-#cp -a /home/grisu/public_html/ddtp/* /var/www/ddtp/
 
 echo -n "Rotating (/srv/ddtp.debian.org/logrotate.config)" ... >> $LOGPREFIX.log
 /usr/sbin/logrotate --state /srv/ddtp.debian.org/lib/logrotate.state /srv/ddtp.debian.org/logrotate.config
