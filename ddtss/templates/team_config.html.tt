@@ -3,8 +3,8 @@
 
 <head>
     <title>DDTSS ([% lang %]): Team configuration</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css" />
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 </head>
 
 <body>
@@ -13,25 +13,25 @@
         id="teamconfigform">
         <label for="minuntrans">Minimum number of pending translations (between 0 and [% maxmu %]):
             <input type="number" name="minuntranslated" value="[% minuntranslated %]" min=0 max=[% maxmu %] step=1
-                size=3 id="minuntrans" required />
+                size=3 id="minuntrans" required>
         </label>
-        <br />
+        <br>
         <label for="numreviewers">Minimum number of reviewers to accept a translation (between 0 and [% maxnr %]):
             <input type="number" name="numreviewers" value="[% numreviewers %]" min=0 max=[% maxnr %] step=1 size=3
-                id="numreviewers" required />
+                id="numreviewers" required>
         </label>
-        <br />
+        <br>
         <p>Who should be able to update and review translations:</p>
         <input type="radio" class="requireloginform" name="requirelogin" [% IF requirelogin==1 %] checked [% END %]
-            id="dorequirelogin" value="dorequirelogin" />
-        <label for="dorequirelogin">Registered users only</label><br />
+            id="dorequirelogin" value="dorequirelogin">
+        <label for="dorequirelogin">Registered users only</label><br>
         <input type="radio" class="requireloginform" name="requirelogin" [% IF requirelogin==0 %] checked [% END %]
-            id="donotrequirelogin" value="donotrequirelogin" />
+            id="donotrequirelogin" value="donotrequirelogin">
         <label for="donotrequirelogin">Anybody</label>
-        <br />
+        <br>
         <div id="teamconfigbuttons">
-            <input type="submit" name="cancel" value="Cancel" />
-            <input type="submit" name="update" value="Update configuration" />
+            <input type="submit" name="cancel" value="Cancel">
+            <input type="submit" name="update" value="Update configuration">
         </div>
     </form>
 </body>
