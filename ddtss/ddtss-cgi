@@ -17,6 +17,11 @@ use Digest::MD5 qw(md5_hex);
 use Data::Validate::IP;
 use Template;
 
+use constant {
+  MINUNTRANSLATED_MAX_VALUE => 100, # Maximum allowed value for 'minuntranslated' in the language team config screen
+  NUMREVIEWERS_MAX_VALUE =>  5, # Maximum allowed value for 'numreviewers' in the language team config screen
+};
+
 binmode(STDOUT, ":utf8");
 $ENV{TZ} = "Europe/Amsterdam";
 my $stylesheet = "/ddtss/ddtss.css";
@@ -2092,8 +2097,6 @@ sub display_userlist
 
 sub display_teamconfig {
   my $langsel = shift;
-  my $max_mu = 100; # Maximum allowed value for 'minuntranslated'
-  my $max_nr = 5; # Maximum allowed value for 'numreviewers'
 
   if(defined $q->param('cancel')) {
     goto_main_display("Team configuration unchanged");
@@ -2119,13 +2122,13 @@ sub display_teamconfig {
     my $minuntranslated = $q->param('minuntranslated');
     my $numreviewers = $q->param('numreviewers');
     my $requirelogin = ($q->param('requirelogin') eq 'dorequirelogin')? 1:0;
-    if ($minuntranslated =~ /\D/ or $minuntranslated > $max_mu) {
+    if ($minuntranslated =~ /\D/ or $minuntranslated > MINUNTRANSLATED_MAX_VALUE) {
       DDTSS_Close($db);
-      display_error("$minuntranslated is not a valid value, please enter an integer between 0 and $max_mu.");
+      display_error("$minuntranslated is not a valid value, please enter an integer between 0 and ".MINUNTRANSLATED_MAX_VALUE.".");
     }
-    if ($numreviewers =~ /\D/ or $numreviewers > $max_nr) {
+    if ($numreviewers =~ /\D/ or $numreviewers > NUMREVIEWERS_MAX_VALUE) {
       DDTSS_Close($db);
-      display_error("$numreviewers is not a valid value, please enter an integer between 0 and $max_nr.");
+      display_error("$numreviewers is not a valid value, please enter an integer between 0 and ".NUMREVIEWERS_MAX_VALUE.".");
     }
 
     DDTSS_Set_Language_Team_Config($db, $langsel, $minuntranslated, $numreviewers, $requirelogin);
@@ -2147,8 +2150,8 @@ sub display_teamconfig {
       'minuntranslated' => $minuntranslated,
       'numreviewers' => $numreviewers,
       'requirelogin' => $requirelogin,
-      'maxmu' => $max_mu,
-      'maxnr' => $max_nr
+      'maxmu' => MINUNTRANSLATED_MAX_VALUE,
+      'maxnr' => NUMREVIEWERS_MAX_VALUE
     },
     \$out
   ) or die $tt->error;
