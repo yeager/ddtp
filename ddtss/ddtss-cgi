@@ -15,6 +15,12 @@ use CGI qw/escapeHTML -utf8/;
 use Encode;
 use Digest::MD5 qw(md5_hex);
 use Data::Validate::IP;
+use Template;
+
+use constant {
+  MINUNTRANSLATED_MAX_VALUE => 100, # Maximum allowed value for 'minuntranslated' in the language team config screen
+  NUMREVIEWERS_MAX_VALUE =>  5, # Maximum allowed value for 'numreviewers' in the language team config screen
+};
 
 binmode(STDOUT, ":utf8");
 $ENV{TZ} = "Europe/Amsterdam";
@@ -29,6 +35,9 @@ END
 my @html_headers = ( -encoding => "UTF-8", -style => {-src => $stylesheet}, -script =>$JSCRIPT);
 
 my $q = new CGI;
+my $tt  = Template->new({
+    INCLUDE_PATH => "./templates",
+});
 
 my $user = $q->cookie("id");
 my $lang = "";
@@ -148,6 +157,10 @@ elsif( $path eq "/createlogin" )
 elsif( $path =~ m,^/userlist(/([\w]+))?$, )
 {
   display_userlist($2);
+}
+elsif( $path =~ m,^/teamconfig(/([\w]+))?$, )
+{
+  display_teamconfig($2);
 }
 elsif( $path eq "/verifylogin" )
 {
@@ -770,8 +783,7 @@ sub main_display
     print $q->p( "Note: this language requires a login to do edits. Please sign up to the language mailing list to learn the procedures before doing anything." );
   }
   my $extra = "";
-  if( $minuntranslated > 0 )
-  {
+  if ((not $requirelogin or $logged_in) and $minuntranslated > 0) {
     $extra = $q->br().$q->a( {href=>"fetch"}, "Fetch new description" );
   }
   print $q->start_table(),
@@ -787,11 +799,13 @@ sub main_display
           : "None"),
         $extra,
         "</div>\n";
-  print $q->h4("Fetch specific description",help("Get a specific description to translate.\nNormally it won't fetch descriptions already translated, use force to override.")),
-        $q->start_form( { -method => 'post', -action => "$self/fetch" } ),
-        $q->input( { -type => 'text', -name => 'package' } ),
-        $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
-        $q->end_form();
+  if (not $requirelogin or $logged_in) {
+    print $q->h4("Fetch specific description",help("Get a specific description to translate.\nNormally it won't fetch descriptions already translated, use force to override.")),
+          $q->start_form( { -method => 'post', -action => "$self/fetch" } ),
+          $q->input( { -type => 'text', -name => 'package' } ),
+          $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
+          $q->end_form();
+  }
   print "<div class='forreview'>\n",
         $q->h2("Pending review (".scalar(@$forreview).") ", help("List of translations that need review.\nNote: it may ask you review something you already reviewed.\nThis is because someone has changed it.")),
         (scalar(@$forreview)
@@ -813,6 +827,7 @@ sub main_display
   print	$q->li( "Status: logged in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
   print	$q->li( "Status: not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
   print	$q->li( $q->a({-href => "$realself/userlist/$lang"}, "Teamlist") ) if ($is_admin);
+  print	$q->li( $q->a({-href => "$realself/teamconfig/$lang"}, "Team configuration") ) if ($is_admin);
   print	$q->li( "Translations: $counttranslations");
   print	$q->li( "Reviews: $countreviews");
   print	"</ul>\n",
@@ -2077,6 +2092,71 @@ sub display_userlist
   print $q->a( {-href => $self}, "Goto main screen" ),
         $q->end_html;
   
+  return;
+}
+
+sub display_teamconfig {
+  my $langsel = shift;
+
+  if(defined $q->param('cancel')) {
+    goto_main_display("Team configuration unchanged");
+  }
+
+  if (not $logged_in) {
+    display_error("You must be logged in for this action!");
+  }
+  
+  if (not $is_admin) {
+    display_error("You must be an admin for this action!");
+  }
+
+  my $db = DDTSS_Open_Write();
+
+  if (not DDTSS_Check_Valid_Language($db, $langsel)) {
+    DDTSS_Close($db);
+    display_langlist(); 
+    return;
+  }
+
+  if (defined $q->param('update')){
+    my $minuntranslated = $q->param('minuntranslated');
+    my $numreviewers = $q->param('numreviewers');
+    my $requirelogin = ($q->param('requirelogin') eq 'dorequirelogin')? 1:0;
+    if ($minuntranslated =~ /\D/ or $minuntranslated > MINUNTRANSLATED_MAX_VALUE) {
+      DDTSS_Close($db);
+      display_error("$minuntranslated is not a valid value, please enter an integer between 0 and ".MINUNTRANSLATED_MAX_VALUE.".");
+    }
+    if ($numreviewers =~ /\D/ or $numreviewers > NUMREVIEWERS_MAX_VALUE) {
+      DDTSS_Close($db);
+      display_error("$numreviewers is not a valid value, please enter an integer between 0 and ".NUMREVIEWERS_MAX_VALUE.".");
+    }
+
+    DDTSS_Set_Language_Team_Config($db, $langsel, $minuntranslated, $numreviewers, $requirelogin);
+    DDTSS_Close($db);
+    goto_main_display("Team configuration updated");
+  }
+
+  (my $minuntranslated, my $numreviewers, my $requirelogin) = DDTSS_Get_Language_Team_Config($db, $langsel);
+  DDTSS_Close($db);
+
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'utf-8',
+  );
+  $tt->process(
+    "team_config.html.tt",
+    {
+      'lang' => $langsel,
+      'minuntranslated' => $minuntranslated,
+      'numreviewers' => $numreviewers,
+      'requirelogin' => $requirelogin,
+      'maxmu' => MINUNTRANSLATED_MAX_VALUE,
+      'maxnr' => NUMREVIEWERS_MAX_VALUE
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
   return;
 }
 

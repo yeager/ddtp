@@ -67,3 +67,10 @@ table.langlist {
   background: #d0d0d0;
 }
 
+.requireloginform {
+  margin-left: 30px;
+}
+
+#teamconfigbuttons {
+  margin-top: 1em;
+}

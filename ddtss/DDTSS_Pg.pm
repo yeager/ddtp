@@ -992,5 +992,30 @@ sub DDTSS_Get_commonpackages
   return @commonpackages;
 }
 
+sub DDTSS_Get_Language_Team_Config {
+  my $db = shift;
+  my $lang = shift;
+
+  my $minuntranslated;
+  my $numreviewers;
+  my $requirelogin;
+  $db->get("$lang/config/minuntranslated", $minuntranslated);
+  $db->get("$lang/config/numreviewers", $numreviewers);
+  $db->get("$lang/config/requirelogin", $requirelogin);
+  return ($minuntranslated, $numreviewers, $requirelogin);
+}
+
+sub DDTSS_Set_Language_Team_Config {
+  my $db = shift;
+  my $lang = shift;
+  my $minuntranslated = shift;
+  my $numreviewers = shift;
+  my $requirelogin = shift;
+
+  $db->put("$lang/config/minuntranslated", $minuntranslated);
+  $db->put("$lang/config/numreviewers", $numreviewers);
+  $db->put("$lang/config/requirelogin", $requirelogin);
+}
+
 1;
 
