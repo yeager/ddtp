@@ -107,6 +107,7 @@ regular expressions	expressions rationnelles
 return code	code de retour. En revanche, une fonction renvoie une valeur.
 to rewind	rembobiner, recommencer, revenir (à l'état précédent d'un paquet)
 root	superutilisateur
+set	positionner
 selected	sélectionné (pour dpkg)
 support	assistance, gestion
 (un)supported	pris en charge, géré
@@ -132,6 +133,7 @@ upgrade	mise à niveau
 unable	impossible de, préférer « incapacité à » ou « je ne peux pas »
 unable seek	déplacement impossible, destination impossible
 uptime	durée de fonctionnement
+valid	valable
 warning	avertissement
 wildcard	joker
 Wrap (to), Wrapper	Encapsuler, Encapsulateur
