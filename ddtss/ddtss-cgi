@@ -220,8 +220,7 @@ else
 print "\n";
 exit;
 
-sub wordlist_display
-{
+sub wordlist_display {
   my $wordlist = DDTSS_Load_Wordlist($lang);
   
   print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -235,8 +234,7 @@ sub wordlist_display
         "There are no requirements for the list items and they are case insensitive." ),
         $q->a( {-href => $self}, "Back" );
   
-  if( not defined $wordlist )
-  {
+  if (not defined $wordlist) {
     print $q->p("No wordlist defined for $lang."),$q->p("Contact the ",
             $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ),
             " if you wish to have a wordlist setup for your language."),
@@ -245,15 +243,14 @@ sub wordlist_display
           $q->p("Send this as an attachment to the ", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ),
           "or open a Merge Request on the",
           $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp"}, "ddtp.git repository" ).".");
-    exit;
-  }
-  print $q->start_table( {-class => 'wordlist'} ),
-        $q->TR( $q->th("Word"), $q->th("Translation") );
-  my $counter = 0;
-  for my $word (sort { $a cmp $b }keys %$wordlist)
-  {
-    $counter++;
-    print $q->TR( { -class => ($counter&1)?"even":"odd" }, $q->td($word), $q->td($q->escapeHTML($wordlist->{$word})) ), "\n";
+  } else {
+    print $q->start_table( {-class => 'wordlist'} ),
+          $q->TR( $q->th("Word"), $q->th("Translation") );
+    my $counter = 0;
+    for my $word (sort { $a cmp $b }keys %$wordlist) {
+      $counter++;
+      print $q->TR( { -class => ($counter&1)?"even":"odd" }, $q->td($word), $q->td($q->escapeHTML($wordlist->{$word})) ), "\n";
+    }
   }
   print $q->end_table(),
         $q->end_html();
