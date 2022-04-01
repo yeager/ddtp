@@ -249,11 +249,14 @@ sub wordlist_display {
     my $counter = 0;
     for my $word (sort { $a cmp $b }keys %$wordlist) {
       $counter++;
-      print $q->TR( { -class => ($counter&1)?"even":"odd" }, $q->td($word), $q->td($q->escapeHTML($wordlist->{$word})) ), "\n";
+      print $q->TR( { -class => ($counter&1)?"even":"odd" },
+            $q->td($word),
+            $q->td($q->escapeHTML($wordlist->{$word})) ),
+            "\n";
     }
+    print $q->end_table();
   }
-  print $q->end_table(),
-        $q->end_html();
+  print $q->end_html();
 }
 
 sub delmessage_display 
