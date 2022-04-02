@@ -321,7 +321,7 @@ sub get_untrans
 	  }
 	  else
 	  {
-	    $sth = $dbh->prepare("SELECT description_id FROM package_version_tb ".
+	    $sth = $dbh->prepare("SELECT DISTINCT description_id FROM package_version_tb ".
 	                         "WHERE description_id in (SELECT description_id FROM active_tb) and package=?");
 	    $sth->execute($package);
 	  }
@@ -380,6 +380,9 @@ sub get_untrans
 		die "All descriptions for package $package already fetched by others\n";
 	} else {
 		status "WARNING: All found descriptions skipped (force=$force)";
+		foreach my $id (@all_descr) {
+			$id = qq(<a href="https://ddtp.debian.org/ddt.cgi?desc_id=$id&language=$lang_postfix">$id</a>);
+		}
 		die "All descriptions for package $package already translated (checked ".join(",",@all_descr).")\n";
 	}
 	return ($body);
