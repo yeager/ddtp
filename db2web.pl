@@ -4,6 +4,7 @@ use diagnostics;
 use strict;
 
 use DBI;
+use CGI qw(escape);
 
 my $start= shift(@ARGV);
 
@@ -38,7 +39,7 @@ sub output_tags {
 sub output_package {
 	my $package= shift(@_);
 
-	print "<h4><a href=\"ddt.cgi?package=$package\">$package</a></h4>\n";
+	print "<h4><a href=\"ddt.cgi?package=".escape($package)."\">$package</a></h4>\n";
 
 	my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE package='$package'");
 	$sth->execute;
