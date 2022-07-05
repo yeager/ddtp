@@ -1,71 +1,83 @@
 2d	двовимірний
 3d	тривимірний
-application	застосунок
+application	програма, застосунок
 backup	резервування, резервна копія
 binary	двійковий
-binding	оправа, зв’зування, прив’язка
-bug	вада
-bundle	клунок
+binding	привʼязка
+bug	недолік, вада
+bundle	вʼязка, клунок
 catalog	тека, каталог
+cli	інтерфейс командного рядка
 collection	набір, зібрання, збірка
-configuration	налаштування, склад обладнання
-common files	спільні файли
+common-files	спільні файли
+commonfiles	спільні файли
 compressed	стиснений
-cross-platform	мультиплатформовий
+configuration	налаштування, склад обладнання
+cross-platform	багатоплатформовий, мультиплатформовий
+crossplatform	багатоплатформовий, мультиплатформовий
+custom	власний, нетиповий
 customizable	налаштовуваний
-custom	нетиповий
-daemon	фонова служба
-debug	налагоджувати
-debugging symbols	символи налагодження
-default	типовий, стандартний
+daemon	демон, фонова служба
+debug	зневадження, налагодження
+debugging-symbols	символи налагодження
+debuggingsymbols	символи налагодження
+default	типовий, за замовчуванням, стандартний
 desktop	стільниця
-directory	тека, каталог
+directory	каталог
 dispatch	передавати керування, координувати, відправити, розпорядження
-display	екран, відображати, відтворювати, показувати
+display	відображати
 dummy	фіктивний
 dump	аварійне знімання, скинути
 enhanced	покращений, вдосконалений
 extension	розширення
+folder	тека
 framework	(інфра)структура, каркас
 frontend	зовнішній інтерфейс
-game	гра, іграшка, забавка,  цяцька, розвага, виграшка
-GUI	ГІК
+game	гра
+getting started	початок роботи
+gui	ГІК, ГІ
 implementation	реалізація
 lightweight	легкий
 log	журнал
+logging	журналювання
+manage	керувати, управляти
 meta-package	збірний пакунок
 metapackage	збірний пакунок
 multicast	групова/широкомовна трансляція/передача
 package	пакунок
 packet	пакет
-parse	аналіз, дослідження
-parser	аналізатор
+parse	розбір, аналіз
+parser	аналізатор, розбір
 patch	латка
-plugin	додаток
-pool	схованка
+plugin	втулка
+pool	злиття, схованка
 powerful	потужний
-provide	надавати
 privilege	привілей
+provide	надавати, забезпечувати
 pull	тягти
 purge	очистити
-puzzle	головоломка, загадка, морока. ребус, шарада
-raw	необроблений, неопрацьований
-render	відтворення, візуалізація, промальовка
-remote	віддалений, дистанційний
-repository	сховище, архів
-resolution	роздільна здатність
-resolve	розв’язати
-revision control	(система) керування версіями
-runtime	виконавчий
+puzzle	головоломка, загадка, ребус
 queue	черга
-script	сценарій
-service	служба
+raw	необроблений, неопрацьований
+remote	віддалений, дистанційний
+render	промальовка, візуалізація, відтворення
+repository	репозиторій(-ю)
+resolution	роздільність, роздільна здатність
+resolve	розвʼязувати
+revision-control	(система) керування версіями
+revisioncontrol	(система) керування версіями
+runtime	виконавчий
+screen	екран
+script	скрипт
+service	сервіс, служба
 shared	колективний
 shell	оболонка
-shooter	стрілялка
-source	вихідний, джерельний
+shooter	стрілянка
+source	сирці, вихідний код, джерело
 tag	мітка
+tool	засіб, інструмент
 transitional	перехідний
+useful	зручний
 utility	утиліта
-wraper	обгортка
 widget	візуальний компонент, віджет
+wraper	обгортка
