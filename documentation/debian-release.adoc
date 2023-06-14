@@ -1,0 +1,11 @@
+= What to do when a new version of Debian is released
+
+Two files need to be updated for DDTP to keep working after a new Debian release.
+
+== ddtp
+
+In link:../releases.sh[releases.sh], remove the oldest version from `DDTP_DISTS_SUPPORTED` with the codename of the new version and set `DDTP_DISTS_TESTING` with the new testing codename.
+
+== ddtp-dinstall
+
+In link:..ddtp-dinstall/checks/ddtp_i18n_check.sh[ddtp_i18n_check.sh], set `TESTING` with the new testing codename.
