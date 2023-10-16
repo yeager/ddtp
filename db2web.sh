@@ -50,7 +50,7 @@ echo "set xdata time" >> lib/all-stat.gnuplot
 echo "set format x \"%d.%m\\n%Y\"" >> lib/all-stat.gnuplot
 #echo "set logscale y" >> lib/all-stat.gnuplot
 echo "set output \"../gnuplot/ddts-stat.png\"" >> lib/all-stat.gnuplot
-echo "plot [ ] [1:27000] \\" >> lib/all-stat.gnuplot
+echo "plot [ ] [1:50000] \\" >> lib/all-stat.gnuplot
 
 echo "set terminal png small" > lib/sid-stat.gnuplot
 echo "set xdata time" >> lib/sid-stat.gnuplot
