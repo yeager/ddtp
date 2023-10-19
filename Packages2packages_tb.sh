@@ -77,6 +77,6 @@ do
 		bzip2 $file
 	done
 done
-# Regular vacuum to cut disk usage
-echo -n "`date`: "
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
+
+cd "${DDTP_BASE_DIR}"
+./scripts/vacuum.sh
