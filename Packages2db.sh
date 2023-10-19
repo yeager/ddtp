@@ -49,10 +49,9 @@ psql "${DDTP_PSQL_CONNECTION_STRING}" -c "TRUNCATE part_description_tb"
 
 load_distribution $DDTP_DISTS_UNSTABLE $PARTS
 
-# Regular vacuum to cut disk usage
-psql "${DDTP_PSQL_CONNECTION_STRING}" -c "VACUUM"
+cd "${DDTP_BASE_DIR}"
+./scripts/vacuum.sh
 
-#cd "${DDTP_BASE_DIR}"
 #pg_dump "${DDTP_PSQL_CONNECTION_STRING}" | grep -v 'md5password' |  gzip > pg_dump/pg_ddts.dump.gz
 #chmod 644 pg_dump/pg_ddts.dump.gz
 
