@@ -170,7 +170,7 @@ handler	gestore<br><br>Suggerimento non a glossario
 handshake	invariato<br><br>[fonte: http://tp.linux.it/glossario.html]
 hardcopies      copie fisiche<br><br>Suggerimento non a glossario
 hardcopy	copia fisica<br><br>Suggerimento non a glossario
-hash	invariato<br><br>Suggerimento non a glossario
+hash	invariato, maschile<br><br>Suggerimento non a glossario
 hash table	tabella hash<br><br>[fonte: http://tp.linux.it/glossario.html]
 header	intestazione, invariato)<br><br>Va lasciato invariato quando ci si riferisce a un protocollo di comunicazione.<br><br>[fonte: http://tp.linux.it/glossario.html]<br><br>Invariato anche per gli header di sviluppo nella convenzione DDTP
 headless	(riferito a macchine sprovviste di monitor e scheda video) invariato, senza display<br><br>Non a glossario
