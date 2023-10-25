@@ -44,6 +44,19 @@ my %longnames = (
     zh_CN => 'Simplified Chinese',
     zh_TW => 'Traditional Chinese',
     km_KH => 'Cambodian (Khmer)',
+    vi => 'Vietnamese',
+    hr => 'Croatian',
+    eu => 'Basque',
+    tr => 'Turkish',
+    km => 'Central Khmer',
+    id => 'Indonesian',
+    zh => 'Chinese',
+    el => 'Greek',
+    ro => 'Romanian',
+    nb => 'Norwegian Bokmål',
+    gl => 'Galician',
+    de_DE => 'German',
+    ml => 'Malayalam',
 );
 my $data = "/srv/ddtp.debian.org/Packages/";
 
