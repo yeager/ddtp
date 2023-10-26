@@ -259,15 +259,16 @@ sub scan_packages_file {
 	}
 
 	sub save_part_description_to_db {
-		my $description_id= shift(@_);
-		my $part_md5      = shift(@_);
+		my $description_id = shift(@_);
+		my $part_md5       = shift(@_);
+		my $package        = shift(@_);
 
 		eval {
 			$dbh->do("INSERT INTO part_description_tb (description_id,part_md5) VALUES (?,?);", undef, $description_id,$part_md5);
 			$dbh->commit;   # commit the changes if we get this far
 		};
 		if ($@) {
-			warn "Packages2db.pl: failed to INSERT description_id '$description_id', part_md5 '$part_md5' into part_description_tb: $@\n";
+			warn "Packages2db.pl: failed to INSERT description_id '$description_id' (package '$package'), part_md5 '$part_md5' into part_description_tb: $@\n";
 			$dbh->rollback; # undo the incomplete changes
 		}
 	}
@@ -358,7 +359,7 @@ sub scan_packages_file {
 
 					my $a=0;
 					while ($a <= $#parts_md5 ) {
-						&save_part_description_to_db($description_id,$parts_md5[$a]);
+						&save_part_description_to_db($description_id, $parts_md5[$a], $package);
 						$a++
 					}
 				}
