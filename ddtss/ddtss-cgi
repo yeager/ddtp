@@ -990,7 +990,7 @@ sub translate_display
     if( not defined $short )
     { 
       print STDERR "Error retrieving template for $package($lang)\n";
-      display_error("Internal error: Couldn't retrieve translation template [\n$data\n]") 
+      display_error("Internal error: Couldn't retrieve translation template", "[\n$data\n]\nHint: you may want to 'force fetch' this package again to fix this issue.")
     }
   }
   
@@ -1663,19 +1663,24 @@ sub submit_translation
 
 sub display_error
 {
+  my $error_title = shift;
   my $error_message = shift;
-  print $q->header('text/html'),
-        $q->start_html( -title => "DDTSS", @html_headers ),
-        $q->h1($error_message);
-  if( not $logged_in )
-  {
-       print $q->p($q->b("Please login... Only with a login, you can use all features! Go to " . 
-             $q->a({-href => "$realself/login"}, "Login")
-             ));
-  }
-  print $q->a( {-href => $self}, "Goto main screen" ),
-        $q->end_html;
-  exit;
+
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'utf-8',
+  );
+  $tt->process(
+    "error_message.html.tt",
+    {
+      'error_title' => $error_title,
+      'error_message' => $error_message
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
+  return;
 }
 
 sub markup_untranslated
