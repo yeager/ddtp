@@ -86,8 +86,9 @@ while(($lang) = $sth->fetchrow_array) {
 	$sth->execute;
 
 	($pa_count) = $sth->fetchrow_array ;
+	my $pa_count_and_link = join("", "<a href=\"ddt.cgi?allpreviouslytranslatedpackages=", $lang, "\">", $pa_count, "</a>");
 
-	print "lang $lang has $ta_count ($pa_count) active translations from $t_count translations;<br>\n";
+	print "lang $lang has $ta_count ($pa_count_and_link) active translations from $t_count translations;<br>\n";
 
 	open  (FILE, ">>$logdir/stat-$lang")            or die "Could not open $logdir/stat-$lang ($!)";
 	printf FILE "%s %5d\n", $time, $t_count;
