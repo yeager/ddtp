@@ -1626,20 +1626,31 @@ sub submit_translation
   my $cs = 'i';   # Set initial
   my $cl = 'i';
   
-  my ($oldshort,$oldlong);
-  $db->get( "$lang/packages/$package/short", $oldshort );
-  $db->get( "$lang/packages/$package/long",  $oldlong );
-  if( defined $oldshort and defined $oldlong )
+  my ($previousshort,$previouslong);
+  $db->get( "$lang/packages/$package/short", $previousshort );
+  $db->get( "$lang/packages/$package/long",  $previouslong );
+  if( defined $previousshort and defined $previouslong )
   {
     $cs = $cl = 'm';    # Set minor
     
     # If not minor edit, then major
-    if( not minor_edit($oldshort,$short) )
+    if( not minor_edit($previousshort,$short) )
     { $cs = 'M' };
-    if( not minor_edit($oldlong,$long) )
+    if( not minor_edit($previouslong,$long) )
     { $cl = 'M' };
   }
   
+  # Check if descriptions have to be saved for the diff
+  my ($oldshort, $oldlong);
+  $db->get( "$lang/packages/$package/oldshort", $oldshort );
+  $db->get( "$lang/packages/$package/oldlong",  $oldlong );
+  if ( !defined $oldshort) {
+    $db->put( "$lang/packages/$package/oldshort", $short );
+  }
+  if ( !defined $oldlong ) {
+    $db->put( "$lang/packages/$package/oldlong", $long );
+  }
+
   my $iter = 0;
   $db->get( "$lang/packages/$package/iter", $iter );
   $iter++;
