@@ -1631,13 +1631,13 @@ sub submit_translation
   $db->get( "$lang/packages/$package/long",  $oldlong );
   if( defined $oldshort and defined $oldlong )
   {
-    $cs = $cl = 'm';    # Set Minor
+    $cs = $cl = 'm';    # Set minor
     
-    # If not mior edit, then major
+    # If not minor edit, then major
     if( not minor_edit($oldshort,$short) )
-    { $db->put( "$lang/packages/$package/oldshort", $oldshort ); $cs = 'M' };
+    { $cs = 'M' };
     if( not minor_edit($oldlong,$long) )
-    { $db->put( "$lang/packages/$package/oldlong", $oldlong ); $cl = 'M' };
+    { $cl = 'M' };
   }
   
   my $iter = 0;
