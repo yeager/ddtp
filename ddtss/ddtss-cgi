@@ -408,8 +408,8 @@ sub suggestion_display
     {
       $data= get_untrans_file_from_db($suggestion{'language'},$user,($suggestion{'description_id'}));
     }
-    if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m )
-    { 
+    if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m ) {
+      DDTSS_Close($db);
       display_error( "Fetched description didn't contain package name -$data-$suggestion{'language'},$user,$suggestion{'description_id'}-" );
       exit;
     }
@@ -927,8 +927,11 @@ sub translate_display
     goto_main_display("Translation for $package abandoned");
     exit;
   }
-  if( DDTSS_TryLock( $db, "$lang/packages/$package", $user ) )
-  { display_error("Translation $package locked, sorry...\n" ) }
+  if( DDTSS_TryLock( $db, "$lang/packages/$package", $user ) ) {
+    DDTSS_Close($db);
+    display_error("Translation $package locked, sorry...\n" );
+    exit;
+  }
   
   my $state;
   # If we get here, we try to do the right thing and try to fetch it again
@@ -956,8 +959,11 @@ sub translate_display
   my $key = "$lang/packages/$package/data";
 
   # New fetch the raw data
-  if( $db->get($key, $data) )
-  { display_error("Package translation for $package gone, sorry...\n" ) }
+  if( $db->get($key, $data) ) {
+    DDTSS_Close($db);
+    display_error("Package translation for $package gone, sorry...\n" );
+    exit;
+  }
 #  print STDERR "line 374\n";
   print STDERR "$key => $data\n";
   my $msg;
@@ -990,7 +996,9 @@ sub translate_display
     if( not defined $short )
     { 
       print STDERR "Error retrieving template for $package($lang)\n";
-      display_error("Internal error: Couldn't retrieve translation template", "[\n$data\n]\nHint: you may want to 'force fetch' this package again to fix this issue.")
+      DDTSS_Close($db);
+      display_error("Internal error: Couldn't retrieve translation template", "[\n$data\n]\nHint: you may want to 'force fetch' this package again to fix this issue.");
+      exit;
     }
   }
   
@@ -1058,31 +1066,38 @@ sub forexternalreview_display
   };
   
   # Any error/warning produced, display it
-  if( $@ )
-  {
+  if( $@ ) {
+    DDTSS_Close($db);
     display_error($@);
+    exit;
   }
-  if( not defined $data )
-  {
+  if( not defined $data ) {
+    DDTSS_Close($db);
     display_error("Couldn't fetch an untranslated description: $lang, $package");
+    exit;
   }
 
-  if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/)
-  {
+  if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/) {
+    DDTSS_Close($db);
     display_error("Couldn't fetch package description");
+    exit;
   }
 
-  if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m )
-  { display_error( "Fetched description didn't contain package name" ) }
+  if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m ) {
+    DDTSS_Close($db);
+    display_error( "Fetched description didn't contain package name" );
+    exit;
+  }
   
   eval {
     my $str = get_utf8($data);
   };
-  if($@)
-  {
+  if($@) {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
+    DDTSS_Close($db);
     display_error("Encoding error retrieving data for package $package");
+    exit;
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
 
@@ -1185,6 +1200,7 @@ sub rosettaimport
 
   if (defined($return)) {
   	display_error($return);
+    exit;
   }
 
   goto_main_display("Add as suggestion, thanks for your contribution");
@@ -1220,7 +1236,8 @@ sub forreview_display
   {
     $db->del("$lang/packages/$package");
     DDTSS_Close($db);
-    display_error("Package $package no longer available for review"); 
+    display_error("Package $package no longer available for review");
+    exit;
   }
   
   # The timestamp is to identify if the translation changed during review
@@ -1543,6 +1560,7 @@ sub submit_externalreview
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
     display_error("Encoding error retreiving data for package $package");
+    exit;
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
 
@@ -1744,9 +1762,10 @@ sub fetch_translation
 
   my $requirelogin = 0;
   $db->get("$lang/config/requirelogin", $requirelogin );
-  if( $requirelogin and not $logged_in )
-  {
+  if( $requirelogin and not $logged_in ) {
+    DDTSS_Close($db);
     display_error("Must be logged in for this to work");
+    exit;
   }
   
   my $package = $q->param('package');
@@ -1788,22 +1807,24 @@ sub fetch_translation
   };
   
   # Any error/warning produced, display it
-  if( $@ )
-  {
+  if( $@ ) {
     display_error($@);
+    exit;
   }
-  if( not defined $data )
-  {
+  if( not defined $data ) {
     display_error("Couldn't fetch an untranslated description: $lang, $email, $package");
+    exit;
   }
 
-  if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/)
-  {
+  if( not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/) {
     display_error("Couldn't fetch package description");
+    exit;
   }
 
-  if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m )
-  { display_error( "Fetched description didn't contain package name" ) }
+  if( $data !~ /^# Package[^:]*: ([\w.+-]+)/m ) {
+    display_error( "Fetched description didn't contain package name" );
+    exit;
+  }
   my $fetch_package = $1;
   $package = $fetch_package;
   
@@ -1815,6 +1836,7 @@ sub fetch_translation
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
     display_error("Encoding error retrieving data for package $package");
+    exit;
   }
 
   $db = DDTSS_Open_Write();
@@ -1906,26 +1928,41 @@ sub display_createlogin
     my $alias = $q->param("alias");
     my $realname = $q->param("realname");
     
-    if( $email !~ /^[A-Z0-9._+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i )
-    { display_error( "Dodgy email address, try again" ) }
-    if( $alias !~ /^\w{2,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 2 characters long, thanks" ) }
-    if( $realname !~ /^[\w ']{4,}$/ )
-    { display_error( "Real names consist of alphanumeric characters, spaces and single quotes and are at least 4 characters long, thanks" ) }
-    if( $q->param("password1") ne $q->param("password2") )
-    { display_error( "Passwords don't match, try again" ) }
-    if( length $q->param("password1") < 8 )
-    { display_error( "Password must be at least 8 characters long, thanks" ) }
+    if( $email !~ /^[A-Z0-9._+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i ) {
+      display_error( "Dodgy email address, try again" );
+      exit;
+    }
+    if( $alias !~ /^\w{2,}$/ ) {
+      display_error( "Aliases are numbers, letters and underscore and at least 2 characters long, thanks" );
+      exit;
+    }
+    if( $realname !~ /^[\w ']{4,}$/ ) {
+      display_error( "Real names consist of alphanumeric characters, spaces and single quotes and are at least 4 characters long, thanks" );
+      exit;
+    }
+    if( $q->param("password1") ne $q->param("password2") ) {
+      display_error( "Passwords don't match, try again" );
+    }
+    if( length $q->param("password1") < 8 ) {
+      display_error( "Password must be at least 8 characters long, thanks" );
+      exit;
+    }
     
     my $password = $q->param("password1");
     
     my $db = DDTSS_Open_Write();
     
     my $temp;
-    if( $db->get( "users/$email", $temp ) == 0 )
-    { display_error( "This email already registered" ) }
-    if( $db->get( "aliases/$alias", $temp ) == 0 )
-    { display_error( "This alias already registered" ) }
+    if( $db->get( "users/$email", $temp ) == 0 ) {
+      DDTSS_Close($db);
+      display_error( "This email already registered" );
+      exit;
+    }
+    if( $db->get( "aliases/$alias", $temp ) == 0 ) {
+      DDTSS_Close($db);
+      display_error( "This alias already registered" );
+      exit;
+    }
     
     my $key = generate_random_string(16);
     $db->put( "users/$email", $alias );
@@ -1998,14 +2035,19 @@ sub display_verifylogin
   my $alias = $q->param('a');
   my $key = $q->param('k');
   
-  if( not defined $alias or not defined $key or $alias !~ /^\w+$/ or $key !~ /^\w{16}$/ )
-  { display_error("Verification failure") }
+  if( not defined $alias or not defined $key or $alias !~ /^\w+$/ or $key !~ /^\w{16}$/ ) {
+    display_error("Verification failure");
+    exit;
+  }
   
   my $db = DDTSS_Open_Write();
   
   my $checkkey;
-  if( $db->get( "aliases/$alias/key", $checkkey ) or $checkkey ne $key )
-  { display_error("Verification failure") }
+  if( $db->get( "aliases/$alias/key", $checkkey ) or $checkkey ne $key ) {
+    DDTSS_Close($db);
+    display_error("Verification failure");
+    exit;
+  }
   
   # Now verified
   
@@ -2120,10 +2162,12 @@ sub display_teamconfig {
 
   if (not $logged_in) {
     display_error("You must be logged in for this action!");
+    exit;
   }
   
   if (not $is_admin) {
     display_error("You must be an admin for this action!");
+    exit;
   }
 
   my $db = DDTSS_Open_Write();
@@ -2141,10 +2185,12 @@ sub display_teamconfig {
     if ($minuntranslated =~ /\D/ or $minuntranslated > MINUNTRANSLATED_MAX_VALUE) {
       DDTSS_Close($db);
       display_error("$minuntranslated is not a valid value, please enter an integer between 0 and ".MINUNTRANSLATED_MAX_VALUE.".");
+      exit;
     }
     if ($numreviewers =~ /\D/ or $numreviewers > NUMREVIEWERS_MAX_VALUE) {
       DDTSS_Close($db);
       display_error("$numreviewers is not a valid value, please enter an integer between 0 and ".NUMREVIEWERS_MAX_VALUE.".");
+      exit;
     }
 
     DDTSS_Set_Language_Team_Config($db, $langsel, $minuntranslated, $numreviewers, $requirelogin);
@@ -2202,26 +2248,38 @@ sub display_login
     my $alias = $q->param("alias");
     my $password = $q->param("password");
     
-    if( $alias !~ /^\w{2,}$/ )
-    { display_error( "Aliases are numbers, letters and underscore and at least 2 characters long, thanks" ) }
-    if( length $q->param("password") < 5 )
-    { display_error( "Password must be at least 5 characters long, thanks" ) }
+    if( $alias !~ /^\w{2,}$/ ) {
+      display_error( "Aliases are numbers, letters and underscore and at least 2 characters long, thanks" );
+      exit;
+    }
+    if( length $q->param("password") < 5 ) {
+      display_error( "Password must be at least 5 characters long, thanks" );
+      exit;
+    }
     
     my $db = DDTSS_Open_Write();
     
     my $key;
     my $md5pwd;
-    if( $db->get( "aliases/$alias/md5password", $md5pwd ) or $db->get( "aliases/$alias/key", $key ) )
-    { display_error( "Invalid username/password" ) }
+    if( $db->get( "aliases/$alias/md5password", $md5pwd ) or $db->get( "aliases/$alias/key", $key ) ) {
+      DDTSS_Close($db);
+      display_error( "Invalid username/password" );
+      exit;
+    }
 
     # Use key as salt for md5 hash    
-    if( get_md5_hex($key.$password) ne $md5pwd )
-    { display_error( "Invalid username/password" ) }
+    if( get_md5_hex($key.$password) ne $md5pwd ) {
+      DDTSS_Close($db);
+      display_error( "Invalid username/password" );
+      exit;
+    }
     
     my $active;
-    if( $db->get( "aliases/$alias/active", $active) or not $active )
-    { display_error( "Account not active yet" ) }
-    
+    if( $db->get( "aliases/$alias/active", $active) or not $active ) {
+      DDTSS_Close($db);
+      display_error( "Account not active yet" );
+      exit;
+    }
     
     if( $user =~ /^(\d+\.\d+\.\d+\.\d+|local)$/ )
     {
