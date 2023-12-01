@@ -1653,10 +1653,10 @@ sub submit_translation
     
     # If not minor edit, then major
       if( $previousshort ne $short) {
-        $cs = not (minor_edit($previousshort,$short)) ? 'M' : 'm';
+        $cs = minor_edit($previousshort,$short) ? 'm' : 'M';
       }
       if( $previouslong ne $long) {
-        $cl = not (minor_edit($previouslong,$long)) ? 'M' : 'm';
+        $cl = minor_edit($previouslong,$long) ? 'm' : 'M';
       }
   }
   
