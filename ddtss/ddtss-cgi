@@ -1649,13 +1649,15 @@ sub submit_translation
   $db->get( "$lang/packages/$package/long",  $previouslong );
   if( defined $previousshort and defined $previouslong )
   {
-    $cs = $cl = 'm';    # Set minor
+    $cs = $cl = '-';    # Set default
     
     # If not minor edit, then major
-    if( not minor_edit($previousshort,$short) )
-    { $cs = 'M' };
-    if( not minor_edit($previouslong,$long) )
-    { $cl = 'M' };
+    if( $previousshort ne $short) {
+      $cs = minor_edit($previousshort,$short) ? 'm' : 'M';
+    }
+    if( $previouslong ne $long) {
+      $cl = minor_edit($previouslong,$long) ? 'm' : 'M';
+    }
   }
   
   # Check if descriptions have to be saved for the diff
@@ -2379,7 +2381,6 @@ sub minor_edit
 {
   my ($old,$new) = @_;
   
-  if( $old eq $new ) { return 1 }
   if( $old =~ /<trans>/ ) { return 0 }
 
   $old =~ s/[^\w]+//g;
