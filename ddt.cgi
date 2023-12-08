@@ -715,6 +715,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 		}
 	}
 	print "</ol>";
+	print "</BODY>\n";
 } elsif (param('alltranslatedpackages')) {
 
 	my $language=param('alltranslatedpackages');
@@ -742,6 +743,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 		print "</li>\n";
 	}
 	print "</ol>";
+	print "</BODY>\n";
 } elsif (param('alluntranslatedpackages')) {
 
 	my $language=param('alluntranslatedpackages');
@@ -769,6 +771,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 		print "</li>\n";
 	}
 	print "</ol>";
+	print "</BODY>\n";
 } elsif (param('package')) {
 
 	my $package=param('package');
@@ -864,6 +867,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 		print "\n";
 	}
 	print "</ol>";
+	print "</BODY>\n";
 } elsif (param('allpartiallytranslatedpackages')) {
 
 	my $language=param('allpartiallytranslatedpackages');
