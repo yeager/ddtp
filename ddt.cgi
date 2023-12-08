@@ -656,7 +656,6 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 
 	print "<br>\n";
 
-	print "</pre>";
 	print "<br><br>";
 	print "</BODY>\n";	
 	print "</HTML>\n";
