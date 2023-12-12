@@ -454,7 +454,7 @@ sub suggestion_display
         $q->TR( $q->td ($q->pre($suggestion{'translation'})), $q->td ($q->pre($suggestion{'suggestion'}))),
 	$q->end_table();
   print $q->start_form( { -method => 'post' } ),
-        "Comment field: (free form, for discussion about translation.<br>\n",
+        "Comment field: (free form, for discussion about translation.<br/>\n",
         $q->textarea(-name => "comment", -default => $comment, -columns => 75, -rows => 4),
 	$q->br,
         $q->submit(-name => "refuse", -label => "Refuse the suggestion"),
@@ -738,7 +738,7 @@ sub main_display
   #print $q->p({-style=>'color: #ff0000'}, "The DDTSS has been moved to real database to improve reliability. If you experience any problems please email the Debian-I18n mailing list &lt;debian-i18n\@lists.debian.org&gt;");
 
   print "<div class='messages'>\n",$q->h3("Project-Messages (".scalar(@projectmessages)."):", help("Messages for the DDTP"));
-  print $q->a( {href=>"$realself/messagetoproject", onclick=>"return popup(this.href)"}, "(Write a new project message)" ),'<br>' if ($is_admin);
+  print $q->a( {href=>"$realself/messagetoproject", onclick=>"return popup(this.href)"}, "(Write a new project message)" ),'<br/>' if ($is_admin);
   @projectmessages=reverse (@projectmessages);
   my $msg_count=scalar(@projectmessages);
   @projectmessages=(splice (@projectmessages,0,5));
@@ -746,7 +746,7 @@ sub main_display
           ? $q->ul(map { 
               my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
-              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin) ? $q->a( {href=>"$realself/delprojectmessage/$msg_count"}, "DEL" ) : "" ),"<br>",$q->b($message));
+              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin) ? $q->a( {href=>"$realself/delprojectmessage/$msg_count"}, "DEL" ) : "" ),"<br/>",$q->b($message));
             } (@projectmessages) )
           : "None",
         "</div>\n";
@@ -764,7 +764,7 @@ sub main_display
 
   print "<div class='messages'>\n",
         $q->h3("$lang-Team-Messages (".scalar(@teammessages)."):", help("Messages from your language team"));
-  print $q->a( {href=>"$realself/messagetoteam/$lang", onclick=>"return popup(this.href)"}, "(Write a new team message)" ),'<br>' if ($is_admin);
+  print $q->a( {href=>"$realself/messagetoteam/$lang", onclick=>"return popup(this.href)"}, "(Write a new team message)" ),'<br/>' if ($is_admin);
   @teammessages=reverse (@teammessages);
   $msg_count=scalar(@teammessages);
   @teammessages=(splice (@teammessages,0,5));
@@ -773,7 +773,7 @@ sub main_display
               my ($userfrom,$timestamp,$message) = ($_ =~ /\((\w+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
               $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin)
-	      ? $q->a( {href=>"$realself/delteammessage/$msg_count"}, "DEL" ) : "" ),"<br>",$q->b($message));
+	      ? $q->a( {href=>"$realself/delteammessage/$msg_count"}, "DEL" ) : "" ),"<br/>",$q->b($message));
             } (@teammessages) )
           : "None",
         "</div>\n";
@@ -793,7 +793,7 @@ sub main_display
   print "<tr><td valign='top' >\n";
   print "<div class='untranslated'>\n",
         $q->h2("Pending translation (".scalar(@$untranslated).") ", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
-        (scalar(@$forreview) > 15 ? $q->b("The number of translations pending review has gotten quite large.<br>Consider reviewing some translations first.") : ""),
+        (scalar(@$forreview) > 15 ? $q->b("The number of translations pending review has gotten quite large.<br/>Consider reviewing some translations first.") : ""),
         (scalar(@$untranslated) 
           ? $q->ol(map { $q->li( $q->a({href=>"translate/$_->[0]"}, $_->[0]), " (priority $_->[1]".($_->[2]?", busy":"").")") } @$untranslated)
           : "None"),
@@ -841,7 +841,7 @@ sub main_display
           ? $q->ul(map { 
 	      my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
 	      $msg_count--;
-              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ".$q->a( {href=>"$realself/delmessage/$msg_count"}, "DEL" )."<br>",$q->b($message));
+              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ".$q->a( {href=>"$realself/delmessage/$msg_count"}, "DEL" )."<br/>",$q->b($message));
 	    } @messages )
           : "None",
         "</div>\n";
@@ -1423,7 +1423,7 @@ sub display_translate_screen
                  $q->span( {-class => 'tooltip', -title => "Due to bugs in some browsers, non-breaking spaces are displayed as '·' (middot). You should also enter them that way to make sure they get sent to the server. You can generally get it by composing the caret (^) with the space." }, 'Non-breakspace note'),
                  $q->span( {-class => 'tooltip', -title => "Debian policy states that lines without leading spaces may be wrapped by user-agents. So for lists, make sure you include a leading space to avoid splattered text." }, 'Textwrapping note'), $q->br, 
                  $q->textarea(-name => "long", -default => $long_tr, -columns => 75, -rows => 10, -wrap => 'hard', -onchange => 'document.forms[0].submit.disabled=0')),
-          "Comment field: (free form, for discussion about translation. Saved even if you abandon.)<br>\n",
+          "Comment field: (free form, for discussion about translation. Saved even if you abandon.)<br/>\n",
           $q->textarea(-name => "comment", -default => $comment, -columns => 75, -rows => 4)
         ),
         $trailer,
@@ -1909,7 +1909,7 @@ sub make_colour_diff
       $res .= "<span class='new'>".$str."</span>";
     }
   }
-  $res = "<div class='diff'>Diff to previous revision <span class='old'>(Old Version)</span><span class='new'>(New Version)</span><br><pre>$res</pre></div>\n";
+  $res = "<div class='diff'>Diff to previous revision <span class='old'>(Old Version)</span><span class='new'>(New Version)</span><br/><pre>$res</pre></div>\n";
   return $res;
 }
 
@@ -2125,7 +2125,7 @@ sub display_userlist
   foreach my $item (@$users) {
     if( $item->[0] =~ /aliases\/([^\/]+)$/ ) { 
       if (not $1 eq $oldusername) {
-        #print "new user $1<br>";
+        #print "new user $1<br/>";
         output_userinfo();
         %userinfo=undef;
         $userinfo{'name'}=$1;
@@ -2135,7 +2135,7 @@ sub display_userlist
     }
     if( $item->[0] =~ /aliases\/([^\/]+)\/(.+)$/ ) { 
       if (not $1 eq $oldusername) {
-        #print "new user $1<br>";
+        #print "new user $1<br/>";
         output_userinfo();
         %userinfo=undef;
         $userinfo{'name'}=$1;
@@ -2143,7 +2143,7 @@ sub display_userlist
       $oldusername=$1;
       $userinfo{$2}=$item->[1];
     }
-    #print $item->[0].":".$item->[1]."<br>";
+    #print $item->[0].":".$item->[1]."<br/>";
   }
   print $q->TR( $q->th("IP-User"), $q->th($count_ip), $q->th($count_ip_trans), $q->th($count_ip_review), $q->th(), $q->th(), $q->th(), $q->th(), $q->th() );;
   print $q->TR( $q->th("login-User"), $q->th($count_login), $q->th($count_login_trans), $q->th($count_login_review), $q->th(), $q->th(), $q->th(), $q->th(), $q->th() );;
