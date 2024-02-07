@@ -40,23 +40,6 @@ sub ddtss_match
   
   $db->search($prefix, $sub, $regex);
 }
-  
-# Get list of suggestions packages
-sub DDTSS_Get_Suggestions
-{
-  my $db = shift;
-  my $lang = shift;
-  
-  my @suggestions;
-  
-  @suggestions=get_suggestions($lang);
-  # $id, $package, $md5, $importer, $importtime
-  return [ map { 
-      my $refuse = "";
-      $db->get("suggestion/$_->[0]/refuse", $refuse);
-      [ $_->[0], $_->[1], $_->[2], $_->[3], $_->[4], $refuse ] } sort { $b->[0] <=> $a->[0] } @suggestions ];
-  #return [@suggestions];
-}
 
 # Get list of suggestions packages
 sub DDTSS_Get_Suggestion_Infos
