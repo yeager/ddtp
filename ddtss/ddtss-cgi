@@ -689,7 +689,6 @@ sub main_display
   my $untranslated = DDTSS_Get_Untranslated($db,$lang,$user);
   my $forreview = DDTSS_Get_ForReview($db,$lang,$user);
   my $translated = DDTSS_Get_Translated($db,$lang);
-  my $suggestion = DDTSS_Get_Suggestions($db,$lang);
 
   my $counttranslations=0;
   $db->get("aliases/$user/counttranslations", $counttranslations );
@@ -812,12 +811,6 @@ sub main_display
           ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$forreview)
           : "None"),
         "</div>\n";
-#  print "<div class='suggestion'>\n",
-#        $q->h2("Suggestions (".scalar(@$suggestion).") ", help("List of suggestions that need review.")),
-#        (scalar(@$suggestion)
-#          ? $q->ol(map { ( ($_->[5] < 4) ? $q->li( $q->a({href=>"$realself/suggestion/$_->[0]"}, $_->[1]), $_->[3], $_->[4]) : "" ) } @$suggestion)
-#          : "None"),
-#        "</div>\n";
   print "</td><td valign='top' >\n";
   print "<div class='infobox'>\n",
         $q->h2("About you", help("About your account, some stats,....")),
