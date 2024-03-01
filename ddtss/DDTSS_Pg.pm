@@ -324,27 +324,22 @@ sub DDTSS_Get_Team
   return \@team;  
 }
 
-sub DDTSS_Get_Translated
-{
+sub DDTSS_Get_Translated {
   my $db = shift;
   my $lang = shift;
 
-  my @trans;  
-  ddtss_match( $db, "$lang/logs/", sub {
-    my($key,$value) = @_;
-    my $state = ($value =~ /add the translation in the db/) ? "ok" : "check";
-    return unless $key =~ m,$lang/logs/(\d+)/([\w.+-]+)$,;
-    push @trans, [ $2, $state, strftime( "%a %b %e %H:%M:%S %Y", localtime $1), $key ];
-  }, "^$lang/logs/(\\d+)/([\\w.+-]+)\$" );
-  
-  # Should be ordered by time ascending
-  @trans = reverse @trans;   # Now descending
-  
-  if( scalar(@trans) > 20 )
-  { splice @trans, 20 }   # Keep only the last 10
+  my @trans;
+  my $state;
+  my $timestamp;
+  my $dbh = $db->{dbh};
+  my $sth = $dbh->prepare("SELECT EXTRACT(EPOCH FROM timestamp), package, log FROM completed_translation_logs WHERE lang = ? ORDER BY timestamp DESC LIMIT 20", {});
+  $sth->execute($lang);
 
-#  use Data::Dumper;
-#  print Dumper(\@trans);
+  while (my $row = $sth->fetchrow_arrayref) {
+    $state = ($row->[2] =~ /add the translation in the db/) ? "ok" : "check";
+    push @trans, [ $state, $row->[0], strftime( "%a %b %e %H:%M:%S %Y", localtime $row->[0]), $row->[1]];
+  }
+
   return \@trans;  
 }
 
@@ -887,13 +882,13 @@ sub process_log
   {
      -t STDERR and print STDERR "Cannot determine language\n[$data]\n";
      return;
-  }  
-  
+  }
+
   my $lang = $1;
-  
+
   -t STDERR and print STDERR "Moving '$key' to '$lang/logs/$timestamp/$package\n";
-  
-  $db->put("$lang/logs/$timestamp/$package", $data);
+
+  DDTSS_Put_Logs($db, $lang, $timestamp, $package, $data);
   $db->del($key);
 }
 
@@ -998,6 +993,24 @@ sub DDTSS_Set_Language_Team_Config {
   $db->put("$lang/config/minuntranslated", $minuntranslated);
   $db->put("$lang/config/numreviewers", $numreviewers);
   $db->put("$lang/config/requirelogin", $requirelogin);
+}
+
+sub DDTSS_Put_Logs($$$$$) {
+    my $db = shift;
+    my $lang = shift;
+    my $timestamp = shift;
+    my $package = shift;
+    my $log = shift;
+    $log = get_utf8($log);
+
+    my $dbh = $db->{dbh};
+    if ($db->{mode} eq "r") {
+        warn "readonly transaction";
+        return 1;
+    }
+    my $sth = $dbh->prepare("INSERT INTO completed_translation_logs (timestamp, package, lang, log) VALUES (to_timestamp(?),?,?,?)", {});
+    $sth->execute($timestamp, $package, $lang, $log) or die $dbh->errstr;
+    return undef;
 }
 
 1;
