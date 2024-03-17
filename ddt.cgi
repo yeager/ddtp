@@ -698,10 +698,10 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	print "<HTML>\n";	
 	print "<HEAD>\n";	
 	print "<meta http-equiv=\"content-type\" content=\"text/html;charset=UTF-8\">";
-	print "<TITLE>Debian Description Tracking  --- all aktive packages status for $language --- </TITLE>\n";	
+	print "<TITLE>Debian Description Tracking  --- all active packages status for $language --- </TITLE>\n";
 	print "</HEAD>\n";	
 	print "<BODY>\n";	
-	print "<h3>all aktive packages</h3>\n";	
+	print "<h3>all active packages</h3>\n";
 
 	my $sth = $dbh->prepare("SELECT A.description_id,A.package,B.description_id FROM (SELECT D.description_id,D.package FROM description_tb AS D WHERE D.package in (SELECT package FROM description_tb GROUP BY package) and D.description_id in (SELECT description_id FROM active_tb) ORDER BY D.package) AS A LEFT JOIN (SELECT description_id FROM translation_tb WHERE language=?) AS B ON A.description_id=B.description_id");
 	$sth->execute($language);
@@ -733,10 +733,10 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	print "<HTML>\n";	
 	print "<HEAD>\n";	
 	print "<meta http-equiv=\"content-type\" content=\"text/html;charset=UTF-8\">";
-	print "<TITLE>Debian Description Tracking  --- all aktive packages translated into $language --- </TITLE>\n";	
+	print "<TITLE>Debian Description Tracking  --- all active packages translated into $language --- </TITLE>\n";
 	print "</HEAD>\n";	
 	print "<BODY>\n";	
-	print "<h3>all aktive packages translated to $language</h3>\n";	
+	print "<h3>all active packages translated to $language</h3>\n";
 
 	my $sth = $dbh->prepare("SELECT description_id,package FROM description_tb WHERE package in (SELECT package FROM description_tb GROUP BY package) and description_id in (SELECT description_id FROM active_tb) and description_id in (SELECT description_id FROM translation_tb WHERE language=?) ORDER BY package");
 	$sth->execute($language);
@@ -762,10 +762,10 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	print "<HTML>\n";	
 	print "<HEAD>\n";	
 	print "<meta http-equiv=\"content-type\" content=\"text/html;charset=UTF-8\">";
-	print "<TITLE>Debian Description Tracking  --- all aktive packages not translated into $language --- </TITLE>\n";	
+	print "<TITLE>Debian Description Tracking  --- all active packages not translated into $language --- </TITLE>\n";
 	print "</HEAD>\n";	
 	print "<BODY>\n";	
-	print "<h3>all aktive packages not translated to $language</h3>\n";	
+	print "<h3>all active packages not translated to $language</h3>\n";
 
 	my $sth = $dbh->prepare("SELECT description_id,package FROM description_tb WHERE package in (SELECT package FROM description_tb GROUP BY package) and description_id in (SELECT description_id FROM active_tb) and description_id not in (SELECT description_id FROM translation_tb WHERE language=?) ORDER BY package");
 	$sth->execute($language);

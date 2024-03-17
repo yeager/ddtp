@@ -293,7 +293,7 @@ sub scan_packages_file {
 						$dbh->do("INSERT INTO description_tag_tb (description_id, tag, date_begin, date_end) VALUES (?,?,CURRENT_DATE,CURRENT_DATE);", undef, $description_id, $distribution);
 					}
 
-					# Fix previosly broken descriptions by a bug in import code
+					# Fix previously broken descriptions by a bug in import code
 					my $description_in_db;
 					$description_in_db = get_description_from_md5($descr_md5);
 					if ($description_in_db ne $description) {

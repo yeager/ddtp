@@ -12,7 +12,7 @@ db2Translation.sh - Drives the previous script for each language, and builds web
 db2web.pl - Generates the DDTP package webpages for a specific prefix (character)
 db2web.sh - Generates the DDTP website. Uses previous script and gnuplot for
             the graphs
-db_change_lang.pl - Fixes the DB for pt_PT -> pt coversion
+db_change_lang.pl - Fixes the DB for pt_PT -> pt conversion
 db_del_lang.pl - Deletes a language from the DB
 ddt.cgi - The actual CGI script for the dynamic output of DDTP
 Packages2db.pl - Takes a given package file and loads it into the DB
