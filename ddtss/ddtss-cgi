@@ -829,7 +829,6 @@ sub main_display
         $q->h2("Messages for you (".scalar(@messages).") ", help("Messages from other users for you"));
   @messages=reverse (@messages);
   $msg_count=scalar(@messages);
-  @messages=(splice (@messages,0,10));
   print scalar(@messages)
           ? $q->ul(map { 
 	      my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
