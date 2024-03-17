@@ -162,7 +162,7 @@ sub warning (@) {
 
 # get_utf8_bin
 #
-# return always binary represantation of utf8 string.
+# return always binary representation of utf8 string.
 #
 # input:
 #   utf8 string or octets

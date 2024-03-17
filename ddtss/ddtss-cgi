@@ -1559,7 +1559,7 @@ sub submit_externalreview
   {
     print STDERR "Encoding error ($@)\n";
     print STDERR "Data: [$data]\n";
-    display_error("Encoding error retreiving data for package $package");
+    display_error("Encoding error retrieving data for package $package");
     exit;
   }
   $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
