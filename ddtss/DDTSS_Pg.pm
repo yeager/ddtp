@@ -9,8 +9,6 @@ use Algorithm::Diff qw(compact_diff);
 
 use ddts_lib;
 
-my $COUNT = 0;
-
 # Open DB for write mode
 sub DDTSS_Open_Write
 {
@@ -704,10 +702,8 @@ sub submit_one_package
                  "Description: $newshort\n".
                  "Description-$lang: $short\n".
                  $status_text."\n$@----- end:\n";
-  if( not $@ )
-  {
-    $db->put( "todo/in-log/$$.".time().".$COUNT", $status_text );
-    $COUNT++;
+  if (not $@) {
+    DDTSS_Put_Logs($db, $lang, time(), $package, $status_text);
     $data = "# Creator: $owner\n# Reviewers: $reviewers\n".$data;
     -t STDERR and print STDERR "Sent updated description for $package ($lang)\n";
     # If worked, store result
@@ -726,17 +722,11 @@ sub submit_one_package
     $db->del("$lang/packages/$package/comment");
     $db->del("$lang/packages/$package/log");
   }                                                             
-  else
-  {
-    $db->put( "todo/in-log/$$.".time().".$COUNT", $status_text );
-    $COUNT++;
+  else {
     print STDERR "add to db failed ($@)\n";
   }
 
   DDTSS_Close($db);
-  
-  # Process the above generated TODO
-  process_todo();
 }
     
 #    print "===\n$data\n===\n";
