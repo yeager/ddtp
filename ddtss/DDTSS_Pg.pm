@@ -942,6 +942,26 @@ sub process_data
   DDTSS_Log( $db, "$lang/packages/$package/log", time()." processed from todo" );
 }
 
+sub DDTSS_Set_Data_For_Package {
+  my $db = shift;
+  my $lang = shift;
+  my $package = shift;
+  my $data = shift;
+
+  my ($prio) = ($data =~ /^# Prioritize: (\d+)$/m);
+  if (not defined $prio) {
+    $prio = 30;
+  }
+
+  my $timestamp = time();
+
+  $db->put("$lang/packages/$package/data", $data);
+  $db->put("$lang/packages/$package/age", $timestamp);
+  $db->put("$lang/packages/$package", "untranslated,$prio");
+
+  DDTSS_Log( $db, "$lang/packages/$package/log", $timestamp." processed from todo");
+}
+
 sub DDTSS_Get_commonpackages
 {
   #my $db = shift;
