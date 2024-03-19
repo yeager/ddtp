@@ -1,0 +1,86 @@
+= How to run a local instance of DDTSS
+
+== Install dependencies
+
+You will need `docker` and `docker-compose` to run DDTSS locally
+
+[source, shell]
+----
+apt install docker.io docker-compose
+----
+
+Also, you will need to clone this repository if you haven't already.
+
+[source, shell]
+----
+git clone git@salsa.debian.org:l10n-team/ddtp.git
+----
+
+== Get the latest DB volume
+
+Go to https://ddtp.debian.org/db-snapshots/ and get pg_volume_latest.tar.bzip2.
+Decompress the archive in the `docker` folder.
+
+[source, shell]
+----
+mv pg_volume_latest.tar.bzip2 <ddtp_project_location>/docker/
+cd <ddtp_project_location>/docker/
+tar -xf pg_volume_latest.tar.bzip2
+----
+
+`docker` should now contain a `pg` folder ready to be used by the docker image you will now create.
+
+NOTE: When the database will change (update or addition of tables, for instance), a new archive will be made available, as well as an update script in case you need to keep your current database.
+
+== Run DDTSS
+
+Go to the `docker/compose` directory and run ddtp:
+
+[source, shell]
+----
+cd docker/compose
+docker-compose up
+----
+
+== Access to DDTSS and log in
+
+You can now access your local DDTSS at http://localhost:8080/ddtss/index.cgi/xx in your browser, or http://localhost:8080/ddtss/index.cgi/<language-code> if you want to see a specific language.
+Credentials have been removed from the database, so you won't be able to log in using your regular credentials. You can use a dedicated account instead:
+
+- name: `ddtp_dev`
+- password: `iloveperl`
+
+The container uses your local ddtp code to run, so any change you make to the code will have an immediate effect to your local instance.
+
+Happy hacking!
+
+NOTE: As of now, the landing page with language graphs is not available on http://localhost:8080. This is because this page is regularly created by the daily update script of DDTP.
+
+== Tips
+
+=== Database
+
+The postgresql database is available at localhost:8432, with credentials `postgres`/`postgres`.
+
+=== Logs
+
+To access logs, you need to find the name of your container, then ssh into it.
+
+[source, shell]
+----
+docker ps
+docker exec -ti <CONTAINER_NAME> bash
+cd /var/log/apache2/ddtp.debian.org/
+tail -f error.log
+----
+
+=== New dependencies
+
+If the change you're making requires a new dependency, you can add it to the container by adding your new package to the `apt-get` command in `DDTP-Dockerfile`.
+You will then have to tell `docker-compose` to rebuild the container to take your change into account:
+
+[source, shell]
+----
+cd docker/compose
+docker-compose up --build
+----
