@@ -700,6 +700,7 @@ sub submit_one_package
 
   };
   $status_text = "Directly inserted into DB\n\n----- start:\n".
+                 "Package: $package\n".
                  "Description: $newshort\n".
                  "Description-$lang: $short\n".
                  $status_text."\n$@----- end:\n";
@@ -863,18 +864,10 @@ sub process_log
     $db->del($key);
     return;
   }
-  my ($descr) = ($data =~ /^Description: (.*)$/m);
-  
-  if( not defined $descr )
-  {
-    -t STDERR and print STDERR "Cannot find description in log\n";
-    return;
-  }
+  my ($package) = ($data =~ /^Package: (.*)$/m);
 
-  my $package;
-  if( $db->get("descrmatch/$descr",$package) )
-  {
-    -t STDERR and print STDERR "Cannot find package matching description '$descr'\n";
+  if (not defined $package) {
+    -t STDERR and print STDERR "Cannot find package name in log\n";
     return;
   }
   
