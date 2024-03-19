@@ -1,0 +1,50 @@
+FROM debian:bullseye
+
+ARG SERVER_NAME=ddtp.debian.org
+ARG INJECT_DIR=inject_on_first_run
+
+RUN apt-get update && apt-get upgrade -y
+RUN apt-get install -y git apache2 exim4 libalgorithm-diff-xs-perl libdbd-pg-perl libdbi-perl \
+      libmime-tools-perl libtext-diff-perl libtext-iconv-perl libwww-perl libmime-tools-perl \
+      gnuplot-nox tig postgresql-client libdata-validate-ip-perl libtemplate-perl libdigest-bcrypt-perl \
+      vim libcgi-pm-perl wget
+
+# ddtp setup
+RUN mkdir /srv/${SERVER_NAME}
+RUN useradd -ms /bin/bash ddtp
+RUN chown ddtp /srv/${SERVER_NAME}
+RUN mkdir /srv/${INJECT_DIR}
+RUN chown ddtp /srv/${INJECT_DIR}
+USER ddtp
+WORKDIR /srv/${SERVER_NAME}
+
+# ddtp config needs to be put in a separate dir to
+COPY --chown=ddtp to_copy/pg_service.conf /home/ddtp/.pg_service.conf
+COPY --chown=ddtp to_copy/pg_service.conf /srv/${INJECT_DIR}/.pg_service.conf
+RUN for dir in log gnuplot pg_dump www; do mkdir /srv/${INJECT_DIR}/$dir; chmod u=rwx,go=rx /srv/${INJECT_DIR}/$dir; done
+RUN for dir in stats source; do mkdir /srv/${INJECT_DIR}/www/$dir; chmod u=rwx,go=rx /srv/${INJECT_DIR}/www/$dir; done
+WORKDIR /srv/${INJECT_DIR}
+RUN ln -s /srv/${SERVER_NAME}/ddt.cgi www/ddt.cgi
+RUN mkdir /srv/${INJECT_DIR}/www/ddtss
+RUN ln -s /srv/${SERVER_NAME}/ddtss/ddtss-cgi /srv/${INJECT_DIR}/www/ddtss/index.cgi
+RUN ln -s /srv/${SERVER_NAME}/ddtss/ddtss.css /srv/${INJECT_DIR}/www/ddtss/ddtss.css
+RUN ln -s /srv/${SERVER_NAME}/ddtss/templates /srv/${INJECT_DIR}/www/ddtss/templates
+
+# ddtp dinstall
+USER root
+RUN mkdir /srv/ddtp-dinstall
+RUN chown ddtp /srv/ddtp-dinstall
+
+# ddtp webserver
+RUN rm /etc/apache2/sites-enabled/000-default.conf
+RUN mkdir /var/log/apache2/${SERVER_NAME}
+RUN chgrp adm /var/log/apache2/${SERVER_NAME}
+COPY to_copy/ddtp.debian.org.conf /etc/apache2/sites-available/${SERVER_NAME}.conf
+RUN chmod u=rw,go=rx /etc/apache2/sites-available/${SERVER_NAME}.conf
+RUN ln -s /etc/apache2/sites-available/${SERVER_NAME}.conf /etc/apache2/sites-enabled/${SERVER_NAME}.conf
+RUN for module in rewrite.load cgi.load socache_shmcb.load ssl.load ssl.conf; do ln -s /etc/apache2/mods-available/$module /etc/apache2/mods-enabled/$module; done
+
+COPY to_copy/run.sh /srv/${INJECT_DIR}/
+RUN chmod +x /srv/inject_on_first_run/run.sh
+ENV RUN_SCRIPT=/srv/${INJECT_DIR}/run.sh
+CMD ${RUN_SCRIPT}

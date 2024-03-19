@@ -17,3 +17,8 @@ lib/*.state
 www
 pg_dump*
 pg_ddts_current.dump.gz
+docker/pg*
+ddtp-prod.conf
+dinstall/
+run.sh
+!docker/compose/to_copy/run.sh

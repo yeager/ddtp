@@ -1,0 +1,34 @@
+version: '3'
+services:
+  db:
+    # build:
+    #   context: .
+    #   dockerfile: DB-Dockerfile
+    # to build this image, do
+    # * `docker run -e POSTGRES_USER=postgres -e POSTGRES_PASSWORD=postgres -p 8081:5432 ddtp-docker_db`
+    # * wait for the db import to be done
+    # * `docker ps` to get the container hash
+    # * `docker commit <hash> ddtp-docker_db:installed
+    # * `docker stop <hash>`
+    image: postgres:13
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "8432:5432"
+    volumes:
+      - ../pg:/var/lib/postgresql/data:rw
+      #- /home/thomas/Code/ddtp-docker/pg_new:/var/lib/postgresql/data:rw
+  ddtp:
+    build:
+      context: .
+      dockerfile: ./DDTP-Dockerfile
+    ports:
+      - "8080:80"
+    volumes:
+      - ../../:/srv/ddtp.debian.org:rw
+    tty: true
+    stdin_open: true
+    #command: /usr/sbin/apache2ctl -D FOREGROUND
+    #volumes:
+    #  - /home/thomas/Debian/l10n-team/ddtp/:/srv/ddtp.debian.org/:rw
