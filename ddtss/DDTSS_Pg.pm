@@ -947,7 +947,6 @@ sub process_data
   $db->put("$lang/packages/$package/data", $data);
   $db->put("$lang/packages/$package/age", time() );
   $db->put("$lang/packages/$package", "untranslated,$prio" );
-  $db->put("descrmatch/$descr",$package);
   $db->del($key);
 
   DDTSS_Log( $db, "$lang/packages/$package/log", time()." processed from todo" );
