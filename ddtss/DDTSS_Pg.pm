@@ -230,29 +230,6 @@ sub DDTSS_Unlock
   }
 }
 
-# When a new description comes in, we delete the oldest request
-sub DDTSS_Kill_Oldest_Request
-{
-  my $db = shift;
-  my $lang = shift;
-  my $oldest = 2**32;
-
-  my($key,$value);
-  
-  ddtss_match($db, "$lang/requests/", sub
-  {
-    # Found a sent request
-    if( $key =~ m,^$lang/requests/, )
-    {
-      if( $value < $oldest )
-      { $oldest = $value }
-    }
-  });
-  
-  $db->del( "$lang/requests/$oldest" );
-  return;
-}
-
 sub DDTSS_Load_Wordlist
 {
   my $lang = shift;
