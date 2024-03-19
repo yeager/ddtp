@@ -15,7 +15,6 @@ BEGIN {
 }
 use DDTSS_Pg;
 
-process_todo();
 process_reviewed();
 process_incoming();
 exit;
