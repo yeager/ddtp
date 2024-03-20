@@ -1452,22 +1452,13 @@ sub translated_display
   $db->get("$lang/config/requirelogin", $requirelogin );
   
   DDTSS_Close($db);
-  
-  if( defined $q->param("requeue") )
-  {
-    if( not $requirelogin or $logged_in )
-    {
+
+  if (defined $q->param("requeue")) {
+    if (not $requirelogin or $logged_in) {
       $db = DDTSS_Open_Write();
-      
-      $db->put("todo/in-data/$$.".time(), $data);
-      # Leave this here so "data sent to server works"
-  #    $db->del( "$lang/done/$package" );
-      
+      DDTSS_Set_Data_For_Package($db, $lang, $package, $data);
       DDTSS_Close($db);
-      
-      process_todo();
     }
-    
     goto_main_display("Requeued $package successfully");
     exit;
   }
@@ -1838,36 +1829,26 @@ sub fetch_translation
   my $path;
   # If we already have this package in the system, overwrite untranslated...
   # Checking for the root key added because it appeared to be missing sometimes, reason unknown
-  if( $db->get( "$lang/packages/$package", $temp ) == 0 and $db->get( "$lang/packages/$package/data", $temp ) == 0 )
-  {
+  if ($db->get( "$lang/packages/$package", $temp ) == 0 and $db->get( "$lang/packages/$package/data", $temp ) == 0) {
     $db->put( "$lang/packages/$package/data", $data );
-  }
-  else
-  {
-    $db->put("todo/in-data/$$.".time(), $data);
+  } else {
+    DDTSS_Set_Data_For_Package($db, $lang, $package, $data);
   }
 
-  if( $db->get( "$lang/packages/$package/owner", $temp ) == 0 )  
-  {
+  if ($db->get( "$lang/packages/$package/owner", $temp ) == 0) {
     $path = "forreview";
-  }
-  else
-  {
+  } else {
     $path = "translate";
   }
   DDTSS_Log( $db, "$lang/packages/$package/log", time()." fetched by $user" );
-  
+
   DDTSS_Close($db);
-        
-  process_todo();
-  
+
   print $q->header( -type =>'text/html', -refresh => "5; url=$self/$path/$package" ),
         $q->start_html( -title => "DDTSS", @html_headers ),
-        
         $q->h1("Fetched $package successfully"),
         $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
         $q->end_html();
-        
   exit;
 }
 

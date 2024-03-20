@@ -9,8 +9,6 @@ use Algorithm::Diff qw(compact_diff);
 
 use ddts_lib;
 
-my $COUNT = 0;
-
 # Open DB for write mode
 sub DDTSS_Open_Write
 {
@@ -230,29 +228,6 @@ sub DDTSS_Unlock
       $db->del( "lock/$key" );
     }
   }
-}
-
-# When a new description comes in, we delete the oldest request
-sub DDTSS_Kill_Oldest_Request
-{
-  my $db = shift;
-  my $lang = shift;
-  my $oldest = 2**32;
-
-  my($key,$value);
-  
-  ddtss_match($db, "$lang/requests/", sub
-  {
-    # Found a sent request
-    if( $key =~ m,^$lang/requests/, )
-    {
-      if( $value < $oldest )
-      { $oldest = $value }
-    }
-  });
-  
-  $db->del( "$lang/requests/$oldest" );
-  return;
 }
 
 sub DDTSS_Load_Wordlist
@@ -700,13 +675,12 @@ sub submit_one_package
 
   };
   $status_text = "Directly inserted into DB\n\n----- start:\n".
+                 "Package: $package\n".
                  "Description: $newshort\n".
                  "Description-$lang: $short\n".
                  $status_text."\n$@----- end:\n";
-  if( not $@ )
-  {
-    $db->put( "todo/in-log/$$.".time().".$COUNT", $status_text );
-    $COUNT++;
+  if (not $@) {
+    DDTSS_Put_Logs($db, $lang, time(), $package, $status_text);
     $data = "# Creator: $owner\n# Reviewers: $reviewers\n".$data;
     -t STDERR and print STDERR "Sent updated description for $package ($lang)\n";
     # If worked, store result
@@ -725,17 +699,11 @@ sub submit_one_package
     $db->del("$lang/packages/$package/comment");
     $db->del("$lang/packages/$package/log");
   }                                                             
-  else
-  {
-    $db->put( "todo/in-log/$$.".time().".$COUNT", $status_text );
-    $COUNT++;
+  else {
     print STDERR "add to db failed ($@)\n";
   }
 
   DDTSS_Close($db);
-  
-  # Process the above generated TODO
-  process_todo();
 }
     
 #    print "===\n$data\n===\n";
@@ -810,154 +778,24 @@ sub process_reviewed
   }
 }
 
-# Process stuff in the todo area
-sub process_todo
-{
-  my $db = DDTSS_Open_Read();
-
-  my @todo;
-
-  ddtss_match( $db, "todo/", sub {
-    my ($key, $value) = @_;
-    # $1 = type, $2 = timestamp
-    next if $key !~ m,^todo/([-\w]+)/\d+\.(\d+),;
-
-    push @todo, [$1,$key,$2];
-    
-    -t STDERR and print STDERR "TODO: $key\n";
-  } );
-
-  DDTSS_Close($db);
-
-  return if scalar(@todo) == 0;
-
-  $db = DDTSS_Open_Write();
-    
-  foreach my $todo (@todo)
-  {
-    my($type,$key,$ts) = @$todo;
-    
-    if( $type eq "in-log" )  # Incoming log
-    { process_log($db,$key,$ts) }
-    elsif( $type eq "in-data" )  # Incoming data
-    { process_data($db,$key,$ts) }
-    else
-    { -t STDERR and print STDERR "Warning: Will not process $key\n"; }
-  }
-
-  DDTSS_Close($db);
-}
-
-# Process a log file sent by the DDTS
-sub process_log
-{
+sub DDTSS_Set_Data_For_Package {
   my $db = shift;
-  my $key = shift;
-  my $data;
-  return if $db->get($key,$data);  # Someone maybe did it already
-  my $timestamp = shift;
-
-  if( $data !~ /start:/ )
-  {
-    -t STDERR and print STDERR "Not a translation log\n";
-    $db->del($key);
-    return;
-  }
-  my ($descr) = ($data =~ /^Description: (.*)$/m);
-  
-  if( not defined $descr )
-  {
-    -t STDERR and print STDERR "Cannot find description in log\n";
-    return;
-  }
-
-  my $package;
-  if( $db->get("descrmatch/$descr",$package) )
-  {
-    -t STDERR and print STDERR "Cannot find package matching description '$descr'\n";
-    return;
-  }
-  
-  unless( $data =~ /^Description-(\w+)/m and DDTSS_Check_Valid_Language($db,$1) )
-  {
-     -t STDERR and print STDERR "Cannot determine language\n[$data]\n";
-     return;
-  }
-
-  my $lang = $1;
-
-  -t STDERR and print STDERR "Moving '$key' to '$lang/logs/$timestamp/$package\n";
-
-  DDTSS_Put_Logs($db, $lang, $timestamp, $package, $data);
-  $db->del($key);
-}
-
-# Process new translation sent by DDTS
-sub process_data
-{
-  my $db = shift;
-  my $key = shift;
-  my $data;
-  return if $db->get($key,$data);  # Someone maybe did it already
-  my $timestamp = shift;
-
-  if( $data eq "" )
-  {
-    -t STDERR and print STDERR "Empty value: $key\n";
-    $db->del($key);
-    return;
-  }  
-  my ($package) = ($data =~ /^# Package[^:]*: ([\w.+-]+)$/m);
-
-  if( not defined $package )
-  {
-    -t STDERR and print STDERR "Cannot find package name in data\n";
-    return;
-  }
+  my $lang = shift;
+  my $package = shift;
+  my $data = shift;
 
   my ($prio) = ($data =~ /^# Prioritize: (\d+)$/m);
-  
-  if( not defined $prio ) { $prio = 30 }
-
-  my ($descr) = ($data =~ /^Description: (.*)$/m);
-
-  if( not defined $descr )
-  {
-    -t STDERR and print STDERR "Cannot find description in data\n";
-    return;
+  if (not defined $prio) {
+    $prio = 30;
   }
 
-  unless( $data =~ /^Description-(\w+)/m and DDTSS_Check_Valid_Language($db,$1) )
-  {
-     -t STDERR and print STDERR "Cannot determine language\n[$data]\n";
-#     $db->del($key);
-     return;
-  }  
-  
-  my $lang = $1;
-  
-  -t STDERR and print STDERR  "Moving '$key' to '$lang/packages/$package/data'\n";
-  
-  {
-    my $prios = "";
-    $db->get("$lang/scores", $prios);
-    my @prios = split /,/, $prios;
-    unshift @prios, $prio;
-    if( scalar(@prios) > 5 )
-    { splice @prios, 5 }
-    
-    $db->put("$lang/scores", join(",", @prios) );
-  }
-  
-  DDTSS_Kill_Oldest_Request($db,$lang);
-  
+  my $timestamp = time();
+
   $db->put("$lang/packages/$package/data", $data);
-  $db->put("$lang/packages/$package/age", time() );
-  $db->put("$lang/packages/$package", "untranslated,$prio" );
-  $db->put("descrmatch/$descr",$package);
-  $db->del($key);
+  $db->put("$lang/packages/$package/age", $timestamp);
+  $db->put("$lang/packages/$package", "untranslated,$prio");
 
-  DDTSS_Log( $db, "$lang/packages/$package/log", time()." processed from todo" );
+  DDTSS_Log( $db, "$lang/packages/$package/log", $timestamp." processed from todo");
 }
 
 sub DDTSS_Get_commonpackages
