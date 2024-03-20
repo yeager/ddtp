@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <title>DDTSS wordlist ([% lang %]) new</title>
+    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+
+<body>
+    <h1>DDTSS wordlist ([% lang %])</h1>
+    <p>The word list below is used to help you with consistent translation of the package descriptions.
+        Here is how: All words in a package description that are also in the word list are underlined,
+        and when you hover your mouse pointer over one of them, its listed translation is shown as a tooltip.
+    </p>
+    <p>If you want to update the word list, discuss this within your translation team first then post to the
+        <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a>
+        or better, contribute to the  <a href="https://salsa.debian.org/l10n-team/ddtp">ddtp git repository</a>.
+        There are no requirements for the list items and they are case insensitive.</p>
+    <a href="/ddtss/index.cgi/da">Back</a>
+    [% IF keys && keys.size %]
+    <table class="wordlist">
+        <tbody>
+            <tr><th>Word</th><th>Translation</th></tr>
+            [% FOREACH word IN keys %]
+            <tr><td>[% word %]</td><td>[% wordlist.$word %]</td></tr>
+            [% END %]
+        </tbody>
+    </table>
+    [% ELSE %]
+    <p>No wordlist defined for [% lang %].</p>
+    <p>Contact the <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a>
+        if you wish to have a wordlist setup for your language.
+    </p>
+    <p>To do this, create a file with two columns, separated by a tab.
+        The first column should contain the English word/phrase, the second column should contain the
+        description you would like to appear. It can be a single word, list of words or even a small paragraph.
+    </p>
+    <p>Send this as an attachment to the <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a>
+        or open a Merge Request on the <a href="https://salsa.debian.org/l10n-team/ddtp">ddtp git repository</a>.
+    </p>
+    [% END %]
+</body>
+</html>

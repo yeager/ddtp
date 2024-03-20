@@ -222,41 +222,24 @@ exit;
 
 sub wordlist_display {
   my $wordlist = DDTSS_Load_Wordlist($lang);
-  
-  print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
-        $q->start_html( -title => "DDTSS wordlist ($lang)", @html_headers ),
-        $q->h1("DDTSS wordlist ($lang)");
+  my @keys = (sort {$a cmp $b} keys %$wordlist);
 
-  print $q->p( "The word list below is used to help you with consistent translation of the package descriptions. Here is how: All words in a package description that are also in the word list are underlined, and when you hover your mouse pointer over one of them, its listed translation is shown as a tooltip."),
-        $q->p( "If you want to update the word list, discuss this within your translation team first then post to the ",
-            $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" )," or better, contribute to the ",
-            $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp"}, "ddtp.git repository" ).".",
-        "There are no requirements for the list items and they are case insensitive." ),
-        $q->a( {-href => $self}, "Back" );
-  
-  if (not defined $wordlist) {
-    print $q->p("No wordlist defined for $lang."),$q->p("Contact the ",
-            $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ),
-            " if you wish to have a wordlist setup for your language."),
-          $q->p("To do this, create a file with two columns, separated by a tab.
-          The first column should contain the English word/phrase, the second column should contain the description you would like to appear. It can be a single word, list of words or even a small paragraph."),
-          $q->p("Send this as an attachment to the ", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ),
-          "or open a Merge Request on the",
-          $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp"}, "ddtp.git repository" ).".");
-  } else {
-    print $q->start_table( {-class => 'wordlist'} ),
-          $q->TR( $q->th("Word"), $q->th("Translation") );
-    my $counter = 0;
-    for my $word (sort { $a cmp $b }keys %$wordlist) {
-      $counter++;
-      print $q->TR( { -class => ($counter&1)?"even":"odd" },
-            $q->td($word),
-            $q->td($q->escapeHTML($wordlist->{$word})) ),
-            "\n";
-    }
-    print $q->end_table();
-  }
-  print $q->end_html();
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'utf-8',
+  );
+  $tt->process(
+    "wordlist.html.tt",
+    {
+      'lang' => $lang,
+      'wordlist' => $wordlist,
+      'keys' => \@keys,
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
+  return;
 }
 
 sub delmessage_display 
