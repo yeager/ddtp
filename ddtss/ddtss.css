@@ -35,17 +35,16 @@
 table.wordlist {
   border: none;
   border-spacing: 0px;
-
 }
 .wordlist th {
   background: #f0f0f0;
   border-bottom: solid;
 }
 
-.wordlist tr.even td {
+.wordlist tr:nth-child(even) {
   background: #e0e0e0;
 }
-.wordlist tr.odd td {
+.wordlist tr:nth-child(odd) {
   background: #d0d0d0;
 }
 
