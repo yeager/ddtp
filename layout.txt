@@ -2,14 +2,12 @@ Stand: 2741 63ee4d31ebff54532058c0e989d321e0bddc93a0
 
 per cron:
  - update.sh
-    -> call Packages2packages_tb.sh
+    -> call downloadPackages.sh
        # read all Packages files per dists and write a collected one
-        - download all Packages-files from ftp server
-        - over all distribs (sid as lasted)
-             - Truncate packages_tb
-             -> call Packages2packages_tb.pl
-                 - import every package
-             -> call packages_tb2Packages.pl
+        - download all Translation-en and Packages files from ftp server
+        - over all distribs (sid as last)
+             -> call processPackages.pl
+                 - save every package to file
     -> call Packages2db.sh
        # import the collected Packages files
         -> call Packages2db.pl squeeze main contrib
@@ -40,7 +38,7 @@ per cron:
 
  - update0.5.sh is mostly the same:
     - don't update the ddt database with new Data
-      (don't call Packages2packages_tb.sh, Packages2db.sh, completeTranslations.sh)
+      (don't call downloadPackages.sh, Packages2db.sh, completeTranslations.sh)
     - update the web (call db2web.sh)
     - update Translation files (call file2Translation.sh)
     -> call file2Translation_udd.sh
@@ -95,10 +93,6 @@ Packages2db.pl           -> package_version_tb  -> Packages2db.pl
 # store the description_id from sid
 Packages2db.pl           -> active_tb           -> completeTranslations.pl
                                                 -> DTT (stat.pl)
-
-
-# a temp table (only for update-process)
-Packages2packages_tb.pl  -> packages_tb         -> packages_tb2Packages.pl
 
 ----------- DDTP Tables -----------
 # store the translation

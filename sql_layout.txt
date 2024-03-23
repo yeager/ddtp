@@ -1,8 +1,6 @@
 
 DROP TABLE suggestion_tb;
 
-DROP TABLE packages_tb;
-
 DROP TABLE package_version_tb;
 
 DROP TABLE owner_tb;
@@ -113,23 +111,6 @@ CREATE INDEX package_version_tb_2_IDX ON package_version_tb (package);
 CREATE UNIQUE INDEX package_version_tb_3_IDX ON package_version_tb (description_id,package,version);
 CREATE INDEX package_version_tb_4_IDX ON package_version_tb (package,version);
 CREATE INDEX package_version_tb_5_IDX ON package_version_tb (source);
-
-CREATE TABLE packages_tb
-(
-  packages_id serial PRIMARY KEY ,
-  package text NOT NULL,
-  source text NOT NULL,
-  version text NOT NULL,
-  tag text ,
-  priority text NOT NULL,
-  maintainer text NOT NULL,
-  task text ,
-  section text NOT NULL,
-  description text NOT NULL,
-  description_md5 text NOT NULL
-);
-CREATE INDEX package_tb_1_IDX ON packages_tb (package);
-CREATE UNIQUE INDEX package_tb_3_IDX ON packages_tb (package,version);
 
 CREATE TABLE suggestion_tb
 (
