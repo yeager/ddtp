@@ -7,15 +7,12 @@ use ddts_common;
 use DBI;
 use DBD::Pg qw(:pg_types);
 use Encode;
-#DBI->trace(1);
 my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my ($_dbh, $_inuse);
-sub _get_handle()
-{
+sub _get_handle() {
     # Only open connection once
-    if (not defined $_dbh)
-    {
+    if (not defined $_dbh) {
         $_dbh = DBI->connect(@DSN,
             { PrintError => 0,
               RaiseError => 1,
@@ -24,43 +21,39 @@ sub _get_handle()
 
         die $DBI::errstr unless $_dbh;
     }
-    
+
     die "Reuse of DB" if $_inuse;
-    
+
     $_inuse = 1;
     return $_dbh;
 }
 
-sub _release_handle()
-{
+sub _release_handle() {
     die "Release of DB without use" unless $_inuse;
     $_inuse = 0;
 }
-                    
-sub open_read()
-{
+
+sub open_read(){
     my $self = bless { mode => "r", dbh => _get_handle() }, 'Pg_BDB';
- 
+
     my $dbh = $self->{dbh};   
     $dbh->begin_work or die $dbh->errstr;
     $dbh->do("LOCK TABLE ddtss IN ACCESS SHARE MODE") or die $dbh->errstr;
-    
+
     return $self;
 }
 
-sub open_write()
-{
+sub open_write() {
     my $self = bless { mode => "w", dbh => _get_handle() }, 'Pg_BDB';
-    
+
     my $dbh = $self->{dbh};   
     $dbh->begin_work or die $dbh->errstr;
     $dbh->do("LOCK TABLE ddtss IN ACCESS EXCLUSIVE MODE") or die $dbh->errstr;
-    
+
     return $self;
 }
 
-sub close()
-{
+sub close() {
     my $self = shift;
     _release_handle();
     my $dbh = $self->{dbh};
@@ -69,76 +62,65 @@ sub close()
 }
 
 # These methods emulate the berkeley DB interface
-sub get($$)
-{
+sub get($$) {
     my $self = shift;
     my $key = shift;
     my $value = undef;
     my $res;
-    
+
     my $dbh = $self->{dbh};
-    
+
     my $sth = $dbh->prepare("SELECT value FROM ddtss WHERE key = ?", {});
     $sth->execute($key) or die $dbh->errstr;
-    if ($sth->rows)
-    {
+    if ($sth->rows) {
         ($value) = $sth->fetchrow_array;
         $res = 0;
-    }
-    else
-    {
+    } else {
         $res = 1;
     }
 
     $_[0] = $value;
-#    print STDERR "get($key) => [".(defined($value)?$value:'(undef)')."]\n";
-    
+
     return $res;
 }
 
-sub put($$)
-{
+sub put($$) {
     my $self = shift;
     my $key = shift;
     my $value = shift;
 
     if (Encode::is_utf8($value)) {
         warn "put($key) non-utf8 value|";
-	#warn "put($key) non-utf8 value: $value|";
     }
     $value=get_utf8($value);
     my $dbh = $self->{dbh};
-    
-    if( $self->{mode} eq "r" )
-    {
+
+    if ($self->{mode} eq "r") {
         warn "put($key) in readonly transaction";
         return 1;
     }
-    
+
     my $sth = $dbh->prepare("UPDATE ddtss SET value = ? WHERE key = ?", {});
     $sth->execute($value, $key) or die $dbh->errstr;
-    
-    if ($sth->rows == 0 )  # No rows updated, needs insert
-    {
+
+    if ($sth->rows == 0 ) {  # No rows updated, needs insert
         $sth = $dbh->prepare("INSERT INTO ddtss (key, value) VALUES (?,?)", {});
         $sth->execute($key, $value) or die $dbh->errstr;
     }
     return undef;
 }
 
-sub del($)
-{
+sub del($) {
     my $self = shift;
     my $key = shift;
-    
+
     my $dbh = $self->{dbh};
-    
-    if( $self->{mode} eq "r" )
-    {
+
+    if ($self->{mode} eq "r") {
         warn "del($key) in readonly transaction";
         return 1;
     }
-    
+
     my $sth = $dbh->prepare("DELETE FROM ddtss WHERE key = ?", {});
     $sth->execute($key) or die $dbh->errstr;
 
@@ -146,8 +128,7 @@ sub del($)
 }
 
 # And this is the search interface, to be used by the ddtss_match method
-sub search($&;$)
-{
+sub search($&;$) {
     my $self = shift;
     my $prefix = shift;
     my $callback = shift;
@@ -155,29 +136,24 @@ sub search($&;$)
 
     my $sth;
     my $dbh = $self->{dbh};
-        
+
     warn "prefix: $prefix\n";
     warn "regex: $regex\n";
-    if( defined $regex )
-    {
+    if (defined $regex) {
         $sth = $dbh->prepare("SELECT key, value FROM ddtss WHERE key LIKE ? AND key ~ ? ORDER BY key", {});
         $sth->execute($prefix."%", $regex);
-    }
-    else
-    {
+    } else {
         $sth = $dbh->prepare("SELECT key, value FROM ddtss WHERE key LIKE ? ORDER BY key", {});
         $sth->execute($prefix."%");
     }
-    while ( my $row = $sth->fetchrow_arrayref )
-    {
+    while (my $row = $sth->fetchrow_arrayref) {
         $callback->( $row->[0], $row->[1] );
     }
     return;
 }
 
 # Get statistics for a language
-sub get_stats($$)
-{
+sub get_stats($$) {
     my $self = shift;
     my $lang = shift;
     my $dbh = $self->{dbh};
@@ -188,23 +164,19 @@ sub get_stats($$)
 
     my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? ", {});
     $sth->execute($lang."/done/%") or die $dbh->errstr;
-    if ($sth->rows)
-    {
+    if ($sth->rows) {
         $sent= $sth->fetchrow_array;
     }
 
-
     my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND value LIKE 'untranslated%'", {});
     $sth->execute($lang."/packages/%") or die $dbh->errstr;
-    if ($sth->rows)
-    {
+    if ($sth->rows) {
         $pending = $sth->fetchrow_array;
     }
 
     my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND key NOT LIKE ? AND value NOT LIKE'untranslated%'", {});
     $sth->execute($lang."/packages/%", $lang."/packages/%/%") or die $dbh->errstr;
-    if ($sth->rows)
-    {
+    if ($sth->rows) {
         $review= $sth->fetchrow_array;
     }
 
