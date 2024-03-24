@@ -1,6 +1,4 @@
 use lib '/srv/ddtp.debian.org/ddts/bin/';
-#use diagnostics;
-#use strict;
 use ddts_config;
 use ddts_common;
 
@@ -12,8 +10,6 @@ use MIME::Parser;
 use MIME::Entity;
 use Text::Iconv;
 
-#my $start= shift(@ARGV);
-
 my @DSN = ("DBI:Pg:service=ddtp", "", "");
 
 my $dbh = DBI->connect(@DSN,
@@ -23,10 +19,6 @@ my $dbh = DBI->connect(@DSN,
     });
 
 die $DBI::errstr unless $dbh;
-
-#
-# define constants
-#
 
 # regex
 
@@ -41,21 +33,6 @@ my $mADDRwithUserName = qr/([ "\<\>\(\)\w+\.\@-]+)/;
 # Number of days before we ignore the owner when sending descriptions to translate
 # Must be greater than zero, otherwise we'll keep fetching the same description over and over
 my $OWNER_EXPIRE = 15;
-
-sub get_parttrans ($) {
-	my $milestone = shift;
-
-	my @packages=();
-
-	my $sth = $dbh->prepare("SELECT package from description_milestone_tb join active_tb on description_milestone_tb.description_id=active_tb.description_id join description_tb on description_milestone_tb.description_id=description_tb.description_id where milestone=? order by package");
-	$sth->execute("$milestone");
-
-	my $package;
-	while(($package) = $sth->fetchrow_array) {
-		push @packages,"$package";
-	}
-	return (@packages);
-}
 
 # This is _copied_ from /srv/ddtp.debian.org/ddts.cgi
 sub get_versions ($) {
@@ -76,30 +53,29 @@ sub get_versions ($) {
 
 # This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
 sub desc_to_parts ($) {
-        my $desc = shift;
+    my $desc = shift;
 
-        my @parts;
-        my $part;
-        my @lines=split(/\n/, $desc);
+    my @parts;
+    my $part;
+    my @lines=split(/\n/, $desc);
 
-        foreach (@lines) {
-                if (not @parts) {
-                        push @parts,$_;
-                        $part="";
-                        next;
-                }
-                if ($_ ne " .") {
-                        $part.=$_;
-                        $part.="\n";
-                } else {
-                        push @parts,$part if ($part ne "");
-                        $part="";
-                }
+    foreach (@lines) {
+        if (not @parts) {
+            push @parts,$_;
+            $part="";
+            next;
         }
-        push @parts,$part if ($part ne "");
+        if ($_ ne " .") {
+            $part.=$_;
+            $part.="\n";
+        } else {
+            push @parts,$part if ($part ne "");
+            $part="";
+        }
+    }
+    push @parts,$part if ($part ne "");
 
-        return @parts;
-
+    return @parts;
 }
 
 # This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
@@ -126,8 +102,7 @@ sub own_a_description ($$$) {
 }
 
 # This is _copied_ from /srv/ddtp.debian.org/ddts/bin/mailparser.pl
-sub add_description_to_db
-{
+sub add_description_to_db {
 	my $from_address= shift(@_);
 	my $description= shift(@_);
 	my $description_trans= shift(@_);
@@ -162,8 +137,6 @@ sub add_description_to_db
 	$md5sum_description_trans=get_md5_hex($description_trans);
 
 	debug "md5sum_description=$md5sum_description";
-
-
 
 	sub get_description_id {
 		my $md5sum= shift(@_);
@@ -279,7 +252,6 @@ sub add_description_to_db
 			my $a=0;
 			while ($a <= $#e_parts_md5 ) {
 				&save_parts_to_db($e_parts_md5[$a],$t_parts[$a],$lang_postfix);
-				#&add_pparts_to_db($parts[$a],$parts_trans[$a],$lang_postfix);
 				$a++
 			}
 		}
@@ -293,8 +265,7 @@ sub add_description_to_db
 }
 
 # Modified version from DDTS. Takes an optional package name.
-sub get_untrans
-{
+sub get_untrans {
 	my $lang_postfix= shift(@_);
 	my $from= shift(@_);
 	my $package= shift(@_) || undef;
@@ -309,7 +280,7 @@ sub get_untrans
 
 	my $sth;
 	# If the package is a number, we assume it's a description ID. If
-	# it's a defined string we readit as a package name. If it's
+	# it's a defined string we read it as a package name. If it's
 	# undefined we pick a random package
 	if( defined $package )
 	{
@@ -388,8 +359,7 @@ sub get_untrans
 	return ($body);
 }
 
-sub get_untrans_file_from_db
-{
+sub get_untrans_file_from_db {
 	my $lang_postfix= shift(@_);
 	my $from= shift(@_);
 	my $description_id= shift(@_); # was my $file= shift(@_);
@@ -465,26 +435,24 @@ sub get_untrans_file_from_db
 		if ($description_id2 ne $description_id) {
 			$body .= "# Description-id: $description_id2 https://ddtp.debian.org/ddt.cgi?desc_id=$description_id2\n";	
 			$body .= "# patch https://ddtp.debian.org/ddt.cgi?diff1=$description_id2&diff2=$description_id&language=$lang_postfix\n";	
-	
+
 			if ($active) {
 				$body .= "# This Description is active\n";
 			}
-	
+
 			my $sth2 = $dbh->prepare("SELECT tag,date_begin,date_end FROM description_tag_tb WHERE description_id=?");
 			$sth2->execute($description_id2);
-		
+
 			while(my($tag,$date_begin,$date_end) = $sth2->fetchrow_array) {
 				$body .= "# This Description was in $tag from $date_begin to $date_end;\n";
 			}
-	        	$body .= "# \n";
+	        $body .= "# \n";
 		}
 	}
 	return $body;
 }
 
-
-sub add_suggestion_to_db
-{
+sub add_suggestion_to_db {
 	my $package= shift(@_);
 	my $version= shift(@_);
 	my $description_md5= shift(@_);
@@ -507,7 +475,7 @@ sub add_suggestion_to_db
 
 	if ((defined($oldtranslation) and ($importer eq "rosetta"))) {
 		my $fh;
-        	open ($fh, ">>/tmp/ddts.log") or return undef;
+        open ($fh, ">>/tmp/ddts.log") or return undef;
 		print $fh "           md5: $description_md5\n";
 		print $fh "       package: $package\n";
 		print $fh "   translation: $translation\n";
@@ -531,7 +499,7 @@ sub add_suggestion_to_db
 	}
 
 	my $fh;
-        open ($fh, ">>/tmp/ddts.log") or return undef;
+    open ($fh, ">>/tmp/ddts.log") or return undef;
 	print $fh "           md5: $description_md5\n";
 	print $fh "       package: $package\n";
 	print $fh "   translation: $translation\n";
@@ -549,38 +517,33 @@ sub add_suggestion_to_db
 	}
 
 	return undef;
-
 }
 
-sub get_suggestions
-{
+sub get_suggestions {
 	my $language= shift(@_);
-	
-        my @suggestions=();
 
-        my $sth = $dbh->prepare("SELECT suggestion_id,package,description_md5,importer,importtime FROM suggestion_tb WHERE language=?");
-        $sth->execute($language);
+    my @suggestions=();
 
-        my ($id,$package,$md5,$importer,$importtime);
-        while(($id,$package,$md5,$importer,$importtime) = $sth->fetchrow_array) {
-                push @suggestions, [$id, $package, $md5, $importer, $importtime];
-        }
-        return (@suggestions);
+    my $sth = $dbh->prepare("SELECT suggestion_id,package,description_md5,importer,importtime FROM suggestion_tb WHERE language=?");
+    $sth->execute($language);
 
+    my ($id,$package,$md5,$importer,$importtime);
+    while(($id,$package,$md5,$importer,$importtime) = $sth->fetchrow_array) {
+        push @suggestions, [$id, $package, $md5, $importer, $importtime];
+    }
+    return (@suggestions);
 }
 
-sub get_suggestion_infos
-{
+sub get_suggestion_infos {
 	my $suggestion_id= shift(@_);
 
 	my %suggestion;
 
-        my $sth = $dbh->prepare("SELECT package,version,description_md5,translation,language,importer,importtime FROM suggestion_tb WHERE suggestion_id=?");
-        $sth->execute($suggestion_id);
+    my $sth = $dbh->prepare("SELECT package,version,description_md5,translation,language,importer,importtime FROM suggestion_tb WHERE suggestion_id=?");
+    $sth->execute($suggestion_id);
 
 	my ($package,$version,$description_md5,$translation,$language,$importer,$importtime);
-        while(($package,$version,$description_md5,$translation,$language,$importer,$importtime) = $sth->fetchrow_array) {
-
+    while(($package,$version,$description_md5,$translation,$language,$importer,$importtime) = $sth->fetchrow_array) {
 		$suggestion{'package'}=$package;
 		$suggestion{'version'}=$version;
 		$suggestion{'description_md5'}=$description_md5;
@@ -588,9 +551,7 @@ sub get_suggestion_infos
 		$suggestion{'language'}=$language;
 		$suggestion{'importer'}=$importer;
 		$suggestion{'importtime'}=$importtime;
-        }
-
-	# get more....
+    }
 
 	# get the description
 	$sth = $dbh->prepare("SELECT description_id,description,prioritize,package,source FROM description_tb WHERE description_md5=?");
@@ -607,10 +568,8 @@ sub get_suggestion_infos
 
 	my $body = get_untrans_file_from_db($suggestion{'language'},"",$suggestion{'description_id'});
 	if (not (defined($suggestion{'translation'}))) {
-                ($suggestion{'translation'}) = ($body =~ /^Description-[^:]+: (.*\n(?: .*\n)+)/m);
+        ($suggestion{'translation'}) = ($body =~ /^Description-[^:]+: (.*\n(?: .*\n)+)/m);
 	}
-
-
 	if ( $suggestion{'description'} !~ /^Description: / ) {
 		$suggestion{'description'}='Description: '.$suggestion{'description'};	
 	}
@@ -620,13 +579,10 @@ sub get_suggestion_infos
 	if ( $suggestion{'suggestion'} !~ /^Description/ ) {
 		$suggestion{'suggestion'}="Description-$suggestion{'language'}: ".$suggestion{'suggestion'};	
 	}
-
-	
-        return (%suggestion);
+    return (%suggestion);
 }
 
-sub get_translation_by_md5
-{
+sub get_translation_by_md5 {
 	my $description_md5= shift(@_);
 	my $language= shift(@_);
 
@@ -646,8 +602,7 @@ sub get_translation_by_md5
 	return $translation;
 }
 
-sub get_commonpackages_by_text
-{
+sub get_commonpackages_by_text {
 	my @commonpackages;
 
 	my $description=shift;
@@ -681,11 +636,11 @@ sub get_commonpackages_by_text
 			$count_common++;
 			$commonpackage.=join(", ",@versions) . "; ";
 		}
-                push @suggestions, [$id, $package, $md5, $importer, $importtime];
+        push @suggestions, [$id, $package, $md5, $importer, $importtime];
 		if ($commonpackage eq " $count : ") {
 			$commonpackage.=" no other package description; ";
 		}
-                push @commonpackages, [$count_common, $commonpackage];
+        push @commonpackages, [$count_common, $commonpackage];
 		$count++;
 	}
 
