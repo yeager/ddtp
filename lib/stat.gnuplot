@@ -61,6 +61,7 @@ plot [ ] [1:10000] \
 	'stat-da' using 1:2 title "da" with lines,\
 	'stat-uk' using 1:2 title "uk" with lines,\
 	'stat-ru' using 1:2 title "ru" with lines,\
+	'stat-ar' using 1:2 title "ar" with lines,\
 	'stat-sv_SE' using 1:2 title "sv_SE" with lines,\
 	'stat-zh_CN' using 1:2 title "zh_CN" with lines,\
 	'stat-zh_TW' using 1:2 title "zh_TW" with lines
@@ -262,6 +263,12 @@ plot\
 	'stat-trans-sid-fr' using 1:2 title "Descriptions" with lines,\
 	'stat-trans-sid-fr' using 1:3 title "fr full trans" with lines,\
 	'stat-trans-sid-fr' using 1:4 title "fr partly trans" with lines
+
+set output "../gnuplot/stat-trans-sid-ar.png"
+plot\
+	'stat-trans-sid-ar' using 1:2 title "Descriptions" with lines,\
+	'stat-trans-sid-ar' using 1:3 title "ar full trans" with lines,\
+	'stat-trans-sid-ar' using 1:4 title "ar partly trans" with lines
 
 #-# set output "../gnuplot/stat-trans-sarge-main-ja.png"
 #-# plot\

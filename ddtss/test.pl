@@ -64,7 +64,7 @@ foreach my $key (keys %hash)
     print STDERR "$key -> $new_key\n";
   }
 }
-my @langs = qw(da de es fi fr hu it ja km_KH nl pl sv zh_CN pt pt_AO pt_BR eo zh_TW ca cs vi ml ru sk);
+my @langs = qw(da de es fi fr hu it ja km_KH nl pl sv zh_CN pt pt_AO pt_BR eo zh_TW ca cs vi ml ru sk ar);
 $hash{'langs'} = join(",", @langs);
 
 untie %hash;
