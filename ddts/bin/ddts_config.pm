@@ -94,6 +94,7 @@ $coordinator_address{'fi'}="devnull\@ddtp.debian.org";
 $coordinator_address{'es'}="devnull\@ddtp.debian.org";
 $coordinator_address{'eo'}="devnull\@ddtp.debian.org";
 $coordinator_address{'he'}="devnull\@ddtp.debian.org";
+$coordinator_address{'ar'}="devnull\@ddtp.debian.org";
 
 $log_address{'de'}="devnull\@ddtp.debian.org";
 $log_address{'da'}="devnull\@ddtp.debian.org";
@@ -116,6 +117,7 @@ $log_address{'fi'}="devnull\@ddtp.debian.org";
 $log_address{'es'}="devnull\@ddtp.debian.org";
 $log_address{'eo'}="devnull\@ddtp.debian.org";
 $log_address{'he'}="devnull\@ddtp.debian.org";
+$log_address{'ar'}="devnull\@ddtp.debian.org";
 
 $charset{'de'}="ISO-8859-1";
 $charset{'da'}="ISO-8859-1";
@@ -137,6 +139,7 @@ $charset{'fi'}="ISO-8859-1";
 $charset{'es'}="ISO-8859-1";
 $charset{'eo'}="UTF-8";
 $charset{'he'}="ISO-8859-8";
+$charset{'ar'}="ISO-8859-6";
 
 $uni_sec=time();
 

@@ -57,6 +57,7 @@ my %longnames = (
     gl => 'Galician',
     de_DE => 'German',
     ml => 'Malayalam',
+    ar => 'Arabic',
 );
 my $data = "/srv/ddtp.debian.org/Packages/";
 
