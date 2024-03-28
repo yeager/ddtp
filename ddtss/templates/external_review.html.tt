@@ -14,6 +14,8 @@
         untranslated_long = untranslated_long
         translated_short = translated_short
         translated_long = translated_long
+        diff_short = diff_short
+        diff_long = diff_long
         comment = comment
     %]
     <h5>Name and EMail-Address</h5>
