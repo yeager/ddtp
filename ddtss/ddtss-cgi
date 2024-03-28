@@ -34,7 +34,7 @@ END
 my @html_headers = ( -encoding => "UTF-8", -style => {-src => $stylesheet}, -script =>$JSCRIPT);
 
 my $q = new CGI;
-my $tt  = Template->new({
+my $tt = Template->new({
     INCLUDE_PATH => "./templates",
 });
 
@@ -871,12 +871,21 @@ sub translate_display {
 
   if (not defined $msg) {
     $msg = "Note: If you decide not to go ahead with translating a description, please hit 'Abandon' below so others can have a go";
-  }  
-  display_translate_screen( $data, "Translating $package", $msg, $comment,
-      ((not $requirelogin or $logged_in) ? 
-         $q->submit(-name => "abandon", -label => "Abandon").$q->submit(-name => "submit", -label => "Submit") : '').
-      help("Abandon returns the description to the untranslated list\nSubmit puts translation forreview"),
-      $short, $long);
+  }
+  my $can_submit = (not $requirelogin or $logged_in);
+
+  my %screen_params = (
+    data => $data,
+    type => "translate",
+    pack => $package,
+    msg => $msg,
+    comment => $comment,
+    short_tr => $short,
+    long_tr => $long,
+    can_submit => $can_submit
+  );
+
+  display_translate_screen(%screen_params);
 }  
 
 # Display the screen that reviewers see
@@ -959,22 +968,20 @@ sub forexternalreview_display {
     $difflong = make_colour_diff( $oldlong, $long);
   }
 
-  my $trailer = $q->h5("Name and EMail-Address").
-		$q->ul(
-                  $q->input( { -type => 'text', -size => 52, -name => 'NameEMail' } ),
-                  $q->br(),
-		  ("With a email-Address the translator team can contact you, if they have questions.")
-		).
-                $q->br().
-                $q->submit(-name => "submit",  -label => "Send to team").
-                $q->br().
-                ("'Send to team' send the changes and the comments to the translator team.");
-
-  my $comment = "";
   DDTSS_Close($db);
 
-  display_translate_screen($data, "External Reviewing $package", $msg, $comment, $trailer,
-       $short, $long, $diffshort, $difflong);
+  my %screen_params = (
+    data => $data,
+    type => 'external-review',
+    pack => $package,
+    msg => $msg,
+    comment => "",
+    short_tr => $short,
+    long_tr => $long,
+    short_diff => $diffshort,
+    long_diff => $difflong,
+  );
+  display_translate_screen(%screen_params);
 }
 
 # Display the screen for the rosettaimport
@@ -1140,111 +1147,116 @@ sub forreview_display {
     $difflong = make_colour_diff($oldlong, $long);
   }
 
-  my $trailer = '';
-  if (not $requirelogin or $logged_in) {
-    $trailer = $q->submit(-name => "accept", -label => "Accept as is").$q->submit(-name => "submit",  -label => "Accept with changes").
-      $q->submit(-name => "nothing", -label => "Change comment only").
-      $q->input({-type => 'hidden', -name => 'timestamp', -value => $timestamp}).
-      $q->br().
-      ("'Accept as is' means you agree with this translation.\n'Accept with changes' means you made changes.\nIn that case the review process will start again.");
-  } else {
-    $trailer = "You must log in to update or review translations for $lang.";
-  }
+  $db->get("$lang/packages/$package/reviewers", $reviewers);
+  my @reviewerlist = split(/,/, $reviewers);
 
+  my $reason_cannot_review = undef;
   if ($owner eq $user) {
-    $trailer .= $q->br.$q->b("As owner you cannot review the description, only update it")
-  } else {
-    if ($db->get("$lang/packages/$package/reviewers", $reviewers) == 0) {
-      if (scalar(grep { $_ eq $user } split(/,/, $reviewers))) {
-        $trailer .= $q->br.$q->b("Note: You have already reviewed this description")
-      }
-    }
+    $reason_cannot_review = "is_owner";
+  } elsif (defined $reviewers and grep(/^$user$/, @reviewerlist)) {
+    $reason_cannot_review = "has_already_reviewed";
   } 
 
+  my $message_origin = undef;
   if ($logged_in) {
-    $trailer .= $q->br("Note: the owner is: ".$q->b("$owner").$q->a( {href=>"$realself/messageto/$owner", onclick=>"return popup(this.href)"}, "(Write a message)" ).", reviewer are: ") ;
-    my @reviewerlist = split(/,/, $reviewers);
-    $trailer .= join(" | ",map { $q->b($_).$q->a( {href=>"$realself/messageto/$_", onclick=>"return popup(this.href)"}, "(Write a message)" ) } @reviewerlist);
-  } else {
-    $trailer .= $q->br("Note: the owner is: ".$q->b("$owner").", reviewer are: ");
-    my @reviewerlist = split(/,/, $reviewers);
-    $trailer .= join(" | ",map { $q->b($_) } @reviewerlist);
+    $message_origin = $realself;
   }
 
-  my $log=0;
+  my $log = 0;
   $db->get("$lang/packages/$package/log", $log );
-  $trailer .= $q->br("Log: ".$q->pre("$log")) ;
 
   my $comment = "";
   $db->get("$lang/packages/$package/comment", $comment);
   DDTSS_Close($db);
+  my $can_submit = (not $requirelogin or $logged_in);
 
-  display_translate_screen( $data, "Reviewing $package", $msg, $comment, $trailer,
-       $short, $long, $diffshort, $difflong);
+  my %screen_params = (
+    data => $data,
+    type => 'review',
+    pack => $package,
+    msg => $msg,
+    comment => $comment,
+    log => $log,
+    short_tr => $short,
+    long_tr => $long,
+    short_diff => $diffshort,
+    long_diff => $difflong,
+    can_submit => $can_submit,
+    reason_cannot_review => $reason_cannot_review,
+    owner => $owner,
+    message_origin => $message_origin,
+    reviewerlist => @reviewerlist
+  );
+
+  display_translate_screen(%screen_params);
 }
 
-# Display the screen with the short and long description. This is shared
-# between the translate and review screens.
 sub display_translate_screen {
-  my ($data, $title, $msg, $comment, $trailer, $short_tr, $long_tr, $short_diff, $long_diff) = @_;
+  my (%params) = @_;
 
-  my ($h) = ($data =~ /^((?:(#.*|\s*)\n)+)/); # Match blank lines or comment lines at the beginning
+  my ($h) = ($params{data} =~ /^((?:(#.*|\s*)\n)+)/); # Match blank lines or comment lines at the beginning
   my @headings = grep { /:/ } split /\n/, $h;
-
+  
   my $wordlist = DDTSS_Load_Wordlist($lang);
+  
+  my($short_un, $long_un) = ($params{data} =~ /^Description: (.*)\n((?: .*\n)+)/m);
+  
+  $params{short_tr} =~ s/^ //mg;
+  $params{long_tr} =~ s/^ //mg;
+  $params{short_un} =~ s/^ //mg;
+  $params{long_un} =~ s/^ //mg;
+  
+  # Replace any non-breaking spaces with middle-dots, because browsers mess up and just send a space
+  $params{long_tr} =~ s/\x{00A0}/\x{00B7}/g;
+  $params{short_tr} =~ s/\x{00A0}/\x{00B7}/g;
 
-  my($short_un, $long_un) = ($data =~ /^Description: (.*)\n((?: .*\n)+)/m);
+  my ($patch) = ($params{data} =~ m,^# patch http[s]?://[^/]+(/[^\s]+),m);
 
-  $short_tr =~ s/^ //mg;
-  $long_tr =~ s/^ //mg;
-  $short_un =~ s/^ //mg;
-  $long_un =~ s/^ //mg;
+  my $title = "";
+  my $template_file = "";
+  if ($params{type} eq "review") {
+    $title = "Reviewing $params{pack}";
+    $template_file = "review.html.tt";
+  } elsif ($params{type} eq "translate") {
+    $title = "Translating $params{pack}";
+    $template_file = "translate.html.tt";
+  } else {
+    $title = "External Reviewing $params{pack}";
+    $template_file = "external_review.html.tt";
+  }
+  my @reviewerlist = $params{reviewerlist};
 
-  # Replace any non-breaking spaces with middle-dots, because browsers screw up and just send a space
-  $long_tr =~ s/\x{00A0}/\x{00B7}/g;
-  $short_tr =~ s/\x{00A0}/\x{00B7}/g;
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'utf-8',
+  );
+  $tt->process(
+    $template_file,
+    {
+      'lang' => $lang,
+      'title' => $title,
+      'package' => $params{pack},
+      'headings' => \@headings,
+      'msg' => $params{msg},
+      'untranslated_short' => markup_untranslated($q->escapeHTML($short_un), $wordlist),
+      'translated_short' => $params{short_tr},
+      'untranslated_long' => markup_untranslated($q->escapeHTML($long_un),$wordlist),
+      'translated_long' => $params{long_tr},
+      'comment' => $params{comment},
+      'log' => $params{log},
+      'patch' => $patch,
+      'raw_form' => $q->escapeHTML($params{data}),
+      'can_submit' => $params{can_submit},
+      'reason_cannot_review' => $params{reason_cannot_review},
+      'owner' => $params{owner},
+      'message_origin' => $params{message_origin},
+      'reviewerlist' => \@reviewerlist
+    },
+    \$out
+  ) or die $tt->error;
 
-  my ($patch) = ($data =~ m,^# patch http[s]?://[^/]+(/[^\s]+),m);
-
-  print $q->header(-type =>'text/html', -charset => "UTF-8");
-  print $q->start_html( -title => "DDTSS ($lang): $title", -onload => 'document.forms[0].submit.disabled=1', @html_headers ),
-        (defined $msg ? $q->h1($q->font({-color => 'red'}, escapeHTML $msg)) : ''),
-        $q->h1($title),
-        $q->ul(
-          map { $q->li( $q->tt( $_ ) ) } @headings
-        ),
-        $q->start_multipart_form(-method => 'post', "-accept-charset" => 'utf-8'),
-        $q->h5("Short description" ),
-        $q->ul(
-          $q->li("Untranslated: ", $q->tt(markup_untranslated($q->escapeHTML($short_un),$wordlist))),
-          defined($short_diff)?$short_diff:"",
-          $q->li("Translated ($lang): ", $q->textfield(-name => "short", -default => $short_tr, -size => 75, -onchange => 'document.forms[0].submit.disabled=0')),
-        ),
-        $q->h5("Long description" ),
-        " (Note: You must preserve the number of paragraphs)",
-        $q->ul(
-          $q->li("Untranslated: ", $q->pre(markup_untranslated($q->escapeHTML($long_un),$wordlist))),
-          defined($long_diff)?$long_diff:"",
-          $q->li("Translated ($lang):", 
-                 $q->span( {-class => 'tooltip', -title => "Due to bugs in some browsers, non-breaking spaces are displayed as '·' (middot). You should also enter them that way to make sure they get sent to the server. You can generally get it by composing the caret (^) with the space." }, 'Non-breakspace note'),
-                 $q->span( {-class => 'tooltip', -title => "Debian policy states that lines without leading spaces may be wrapped by user-agents. So for lists, make sure you include a leading space to avoid splattered text." }, 'Textwrapping note'), $q->br, 
-                 $q->textarea(-name => "long", -default => $long_tr, -columns => 75, -rows => 10, -wrap => 'hard', -onchange => 'document.forms[0].submit.disabled=0')),
-          "Comment field: (free form, for discussion about translation. Saved even if you abandon.)<br/>\n",
-          $q->textarea(-name => "comment", -default => $comment, -columns => 75, -rows => 4)
-        ),
-        $trailer,
-        # Magic that causes browser to tell us the encoding
-        # From: http://ppewww.ph.gla.ac.uk/~flavell/charset/form-i18n.html
-        $q->hidden(-name => '_charset_', value => ''),
-        $q->end_form(),
-        (defined($patch) ?
-          ($q->h5("Information about previous translation").
-          $q->iframe({-src => $patch, -width => '90%', -height => '400'}, "Sorry, your browser doesn't support iframes.")."</iframe>")
-          : ''),
-        $q->hr,
-        $q->h3("Raw form:"),
-        $q->pre($q->escapeHTML($data)),
-        $q->end_html;
+  print $out;
+  return;
 }
 
 sub translated_display {
