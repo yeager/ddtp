@@ -22,3 +22,7 @@ ddtp-prod.conf
 dinstall/
 run.sh
 !docker/compose/to_copy/run.sh
+Translation_udd/
+ddtp-local.conf
+pos.tar.gz
+pos/
