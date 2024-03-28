@@ -1,0 +1,35 @@
+[% INCLUDE partials/header.html.tt
+    lang = lang
+    title = title
+%]
+<body onload="document.forms[0].submit.disabled=1">
+[% INCLUDE partials/title_and_headings.html.tt
+    msg = msg
+    title = title
+    headings = headings
+%]
+<form method="post" enctype="multipart/form-data" accept-charset="utf-8">
+    [% INCLUDE partials/descriptions.html.tt
+        untranslated_short = untranslated_short
+        untranslated_long = untranslated_long
+        translated_short = translated_short
+        translated_long = translated_long
+        comment = comment
+    %]
+    <h5>Name and EMail-Address</h5>
+    <ul>
+        <input name="NameEMail" size="52" type="text" />
+        <br />
+        With a email-Address the translator team can contact you, if they have questions.
+    </ul>
+    <br />
+    <input type="submit" name="submit" value="Send to team" />
+    <br />
+    'Send to team' send the changes and the comments to the translator team.
+    <input type="hidden" name="_charset_" value=""/>
+</form>
+<hr/>
+<h3>Raw form:</h3>
+<pre>[% raw_form %]</pre>
+</body>
+</html>
