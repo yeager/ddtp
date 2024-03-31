@@ -837,6 +837,12 @@ sub translate_display {
       exit;
     }
   }
+  if (defined $q->param("unfetch")) {
+    DDTSS_Unfetch($db, $lang, $package);
+    DDTSS_Close($db);
+    goto_main_display("Package $package unfetched");
+    exit;
+  }
 
   # Look for existing translated data
   my($short,$long);
