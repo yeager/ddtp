@@ -449,6 +449,18 @@ sub DDTSS_Log {
   return;
 }
 
+sub DDTSS_Unfetch {
+  my ($db, $lang, $package) = @_;
+  my $dbh = $db->{dbh};
+
+  my $sth = $dbh->prepare("DELETE FROM ddtss WHERE key LIKE ? or key LIKE ?", {});
+  # "$lang/packages/$package" is to match the status of the package
+  # "$lang/packages/$package/%"" is to match all the metadata around the translation of the package, the "/" is important
+  $sth->execute("$lang/packages/$package", "$lang/packages/$package/%");
+
+  return;
+}
+
 ###################################################
 ## Processing stuff
 

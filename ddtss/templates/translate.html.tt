@@ -17,7 +17,7 @@
         comment = comment
     %]
     [% IF can_submit == 1 %]
-    <input type="submit" name="abandon" value="Abandon"><input type="submit" name="submit" value="Submit">
+    <input type="submit" name="abandon" value="Abandon"><input type="submit" name="submit" value="Submit"><input type="submit" name="unfetch" value="Unfetch">
     [% END %]
     <input type="hidden" name="_charset_" value=""/>
 </form>
