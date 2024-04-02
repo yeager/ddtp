@@ -960,7 +960,7 @@ sub forexternalreview_display {
     display_error("Encoding error retrieving data for package $package");
     exit;
   }
-  $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
+  $data =~ s/^# patch http*/#  patch http/m; # don't show patch-box
 
   ($short, $long) = ($data =~ /^Description-$lang: (.*)\n((?: .*\n)+)/m);
 
@@ -1271,13 +1271,13 @@ sub translated_display {
   my $key = shift;
   my $db = DDTSS_Open_Read();
 
-  my ($data, $log);
+  my $data;
+  return unless $key =~ m,^$lang/logs/(\d+)/([\w+.-]+),;
   
-  return unless $key =~ m,^$lang/logs/\d+/([\w+.-]+),;
+  my $timestamp = $1;
+  my $package = $2;
   
-  my $package = $1;
-  
-  $db->get($key, $log);
+  my $log = DDTSS_Get_Completed_Translation_Log($db, $lang, $package, $timestamp);
   $db->get("$lang/done/$package", $data);
   
   my $requirelogin = 0;
@@ -1297,18 +1297,22 @@ sub translated_display {
   $data =~ s/^# Creator: .*//mg;
   $data =~ s/^# Reviewers: .*//mg;
 
-  print $q->header( -type =>'text/html', -charset => "UTF-8"),
-        $q->start_html( -title => "DDTSS ($lang): Reviewing log", -encoding => "UTF-8", @html_headers ),
-        $q->h1("Log of translation submission"),
-        $q->pre($q->escapeHTML($log)),
-        $q->a({-href => $self}, 'Back'),
-        $q->h1("Data sent to server"),
-        $q->pre($q->escapeHTML($data)),
-        $q->start_form( {-method => 'post'} ),
-        $q->submit( { -name =>'requeue', -label => 'Requeue translation' } ),
-        $q->end_form(),
-        $q->a({-href => $self}, 'Back'),
-        $q->end_html;
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'utf-8',
+  );
+  $tt->process(
+    "translated.html.tt",
+    {
+      'lang' => $lang,
+      'log' => $log,
+      'data' => $data,
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
+  return;
 }
 
 sub submit_externalreview {
@@ -1370,7 +1374,7 @@ sub submit_externalreview {
     display_error("Encoding error retrieving data for package $package");
     exit;
   }
-  $data =~ s,^# patch http*,#  patch http,m; # don't show patch-box
+  $data =~ s/^# patch http*/#  patch http/m; # don't show patch-box
 
   ($oldshort, $oldlong) = ($data =~ /^Description-$lang: (.*)\n((?: .*\n)+)/m);
   ($engshort, $englong) = ($data =~ /^Description: (.*)\n((?: .*\n)+)/m);

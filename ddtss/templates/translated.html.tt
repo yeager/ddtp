@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en-US">
+
+<head>
+    <title>DDTSS ([% lang %]): Reviewing log</title>
+    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+</head>
+<body>
+    <h1>Log of translation submission</h1>
+    <pre>[% log %]</pre>
+    <a href="/ddtss/index.cgi/[% lang %]">Back</a>
+    <h1>Data sent to server</h1>
+    <pre>[% data %]</pre>
+    <form method="post" enctype="multipart/form-data">
+        <input type="submit" name="requeue" value="Requeue translation"/>
+    </form>
+    <a href="/ddtss/index.cgi/[% lang %]">Back</a>
+</body>
+</html>
