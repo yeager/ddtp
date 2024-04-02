@@ -461,6 +461,14 @@ sub DDTSS_Unfetch {
   return;
 }
 
+sub DDTSS_Get_Completed_Translation_Log {
+  my ($db, $lang, $package, $timestamp) = @_;
+  my $dbh = $db->{dbh};
+
+  my ($log) = $dbh->selectrow_array("SELECT log FROM completed_translation_logs WHERE lang = '$lang' AND package = '$package' and timestamp = (to_timestamp($timestamp))", {});
+  return $log;
+}
+
 ###################################################
 ## Processing stuff
 
