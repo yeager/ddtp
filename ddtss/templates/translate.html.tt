@@ -15,6 +15,7 @@
         translated_short = translated_short
         translated_long = translated_long
         comment = comment
+        languagedirection = languagedirection
     %]
     [% IF can_submit == 1 %]
     <input type="submit" name="abandon" value="Abandon"><input type="submit" name="submit" value="Submit"><input type="submit" name="unfetch" value="Unfetch">

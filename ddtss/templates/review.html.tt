@@ -17,6 +17,7 @@
         diff_short = diff_short
         diff_long = diff_long
         comment = comment
+        languagedirection = languagedirection
     %]
     [% IF can_submit == 1 %]
     <input type="submit" name="accept" value="Accept as is"><input type="submit" name="submit" value="Accept with changes"><input type="submit" name="nothing" value="Change comment only">

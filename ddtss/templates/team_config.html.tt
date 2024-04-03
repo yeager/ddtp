@@ -22,12 +22,20 @@
         </label>
         <br>
         <p>Who should be able to update and review translations:</p>
-        <input type="radio" class="requireloginform" name="requirelogin" [% IF requirelogin==1 %] checked [% END %]
+        <input type="radio" class="requireloginform" name="requirelogin" [% IF requirelogin == 1 %] checked [% END %]
             id="dorequirelogin" value="dorequirelogin">
         <label for="dorequirelogin">Registered users only</label><br>
-        <input type="radio" class="requireloginform" name="requirelogin" [% IF requirelogin==0 %] checked [% END %]
+        <input type="radio" class="requireloginform" name="requirelogin" [% IF requirelogin == 0 %] checked [% END %]
             id="donotrequirelogin" value="donotrequirelogin">
         <label for="donotrequirelogin">Anybody</label>
+        <br>
+        <p>Language should be written:</p>
+        <input type="radio" class="textdirectionform" name="languagedirection" [% IF languagedirection == 'ltr' %] checked [% END %]
+            id="lefttoright" value="ltr">
+        <label for="lefttoright">Left to Right</label><br>
+        <input type="radio" class="textdirectionform" name="languagedirection" [% IF languagedirection == 'rtl' %] checked [% END %]
+            id="righttoleft" value="rtl">
+        <label for="righttoleft">Right to Left</label>
         <br>
         <div id="teamconfigbuttons">
             <input type="submit" name="cancel" value="Cancel">
