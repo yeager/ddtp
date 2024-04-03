@@ -875,6 +875,12 @@ sub translate_display {
   $db->get("$lang/packages/$package/comment", $comment);
   DDTSS_Close($db);
 
+  # Retrieve form data in case something in the submission went wrong
+  if (defined $q->param("short")) {
+    $short = $q->param("short");
+    $long = $q->param("long");
+    $comment = $q->param("comment");
+  }
   if (not defined $msg) {
     $msg = "Note: If you decide not to go ahead with translating a description, please hit 'Abandon' below so others can have a go";
   }
@@ -1425,7 +1431,7 @@ sub submit_translation {
   $long =~ s/^/ /mg; # Insert leading space
 
   if ($short =~ /<trans>/ or $long =~ /<trans>/) {
-    return "Translation not complete, still <trans>";
+    return $q->escapeHTML("Translation not complete, still <trans>");
   }
 
   eval {
