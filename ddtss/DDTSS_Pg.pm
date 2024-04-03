@@ -713,10 +713,12 @@ sub DDTSS_Get_Language_Team_Config {
   my $minuntranslated;
   my $numreviewers;
   my $requirelogin;
+  my $languagedirection;
   $db->get("$lang/config/minuntranslated", $minuntranslated);
   $db->get("$lang/config/numreviewers", $numreviewers);
   $db->get("$lang/config/requirelogin", $requirelogin);
-  return ($minuntranslated, $numreviewers, $requirelogin);
+  $db->get("$lang/config/languagedirection", $languagedirection);
+  return ($minuntranslated, $numreviewers, $requirelogin, $languagedirection);
 }
 
 sub DDTSS_Set_Language_Team_Config {
@@ -725,10 +727,12 @@ sub DDTSS_Set_Language_Team_Config {
   my $minuntranslated = shift;
   my $numreviewers = shift;
   my $requirelogin = shift;
+  my $languagedirection = shift;
 
   $db->put("$lang/config/minuntranslated", $minuntranslated);
   $db->put("$lang/config/numreviewers", $numreviewers);
   $db->put("$lang/config/requirelogin", $requirelogin);
+  $db->put("$lang/config/languagedirection", $languagedirection);
 }
 
 sub DDTSS_Put_Logs($$$$$) {

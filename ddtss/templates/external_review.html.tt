@@ -17,6 +17,7 @@
         diff_short = diff_short
         diff_long = diff_long
         comment = comment
+        languagedirection = languagedirection
     %]
     <h5>Name and EMail-Address</h5>
     <ul>

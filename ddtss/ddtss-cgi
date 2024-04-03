@@ -873,6 +873,12 @@ sub translate_display {
 
   my $comment = "";
   $db->get("$lang/packages/$package/comment", $comment);
+
+  my $languagedirection;
+  if ($db->get("$lang/config/languagedirection", $languagedirection)) {
+    $languagedirection = 'ltr';
+  }
+
   DDTSS_Close($db);
 
   # Retrieve form data in case something in the submission went wrong
@@ -894,7 +900,8 @@ sub translate_display {
     comment => $comment,
     short_tr => $short,
     long_tr => $long,
-    can_submit => $can_submit
+    can_submit => $can_submit,
+    languagedirection => $languagedirection
   );
 
   display_translate_screen(%screen_params);
@@ -980,6 +987,11 @@ sub forexternalreview_display {
     $difflong = make_colour_diff( $oldlong, $long);
   }
 
+  my $languagedirection;
+  if ($db->get("$lang/config/languagedirection", $languagedirection)) {
+    $languagedirection = 'ltr';
+  }
+
   DDTSS_Close($db);
 
   my %screen_params = (
@@ -992,6 +1004,7 @@ sub forexternalreview_display {
     long_tr => $long,
     diff_short => $diffshort,
     diff_long => $difflong,
+    languagedirection => $languagedirection
   );
   display_translate_screen(%screen_params);
 }
@@ -1179,6 +1192,12 @@ sub forreview_display {
 
   my $comment = "";
   $db->get("$lang/packages/$package/comment", $comment);
+
+  my $languagedirection;
+  if ($db->get("$lang/config/languagedirection", $languagedirection)) {
+    $languagedirection = 'ltr';
+  }
+
   DDTSS_Close($db);
   my $can_submit = (not $requirelogin or $logged_in);
 
@@ -1197,6 +1216,7 @@ sub forreview_display {
     reason_cannot_review => $reason_cannot_review,
     owner => $owner,
     message_origin => $message_origin,
+    languagedirection => $languagedirection,
     reviewerlist => @reviewerlist
   );
 
@@ -1264,6 +1284,7 @@ sub display_translate_screen {
       'reason_cannot_review' => $params{reason_cannot_review},
       'owner' => $params{owner},
       'message_origin' => $params{message_origin},
+      'languagedirection' => $params{languagedirection},
       'reviewerlist' => \@reviewerlist
     },
     \$out
@@ -1939,7 +1960,8 @@ sub display_teamconfig {
   if (defined $q->param('update')) {
     my $minuntranslated = $q->param('minuntranslated');
     my $numreviewers = $q->param('numreviewers');
-    my $requirelogin = ($q->param('requirelogin') eq 'dorequirelogin')? 1:0;
+    my $requirelogin = ($q->param('requirelogin') eq 'dorequirelogin') ? 1 : 0;
+    my $languagedirection = $q->param('languagedirection');
     if ($minuntranslated =~ /\D/ or $minuntranslated > MINUNTRANSLATED_MAX_VALUE) {
       DDTSS_Close($db);
       display_error("$minuntranslated is not a valid value, please enter an integer between 0 and ".MINUNTRANSLATED_MAX_VALUE.".");
@@ -1951,13 +1973,17 @@ sub display_teamconfig {
       exit;
     }
 
-    DDTSS_Set_Language_Team_Config($db, $langsel, $minuntranslated, $numreviewers, $requirelogin);
+    DDTSS_Set_Language_Team_Config($db, $langsel, $minuntranslated, $numreviewers, $requirelogin, $languagedirection);
     DDTSS_Close($db);
     goto_main_display("Team configuration updated");
   }
 
-  (my $minuntranslated, my $numreviewers, my $requirelogin) = DDTSS_Get_Language_Team_Config($db, $langsel);
+  my ($minuntranslated, $numreviewers, $requirelogin, $languagedirection) = DDTSS_Get_Language_Team_Config($db, $langsel);
   DDTSS_Close($db);
+
+  if (not defined $languagedirection) {
+    $languagedirection = 'ltr';
+  }
 
   my $out = $q->header(
     -type    => 'text/html',
@@ -1970,6 +1996,7 @@ sub display_teamconfig {
       'minuntranslated' => $minuntranslated,
       'numreviewers' => $numreviewers,
       'requirelogin' => $requirelogin,
+      'languagedirection' => $languagedirection,
       'maxmu' => MINUNTRANSLATED_MAX_VALUE,
       'maxnr' => NUMREVIEWERS_MAX_VALUE
     },
