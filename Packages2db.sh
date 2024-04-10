@@ -27,15 +27,12 @@ load_distribution ()
 		bunzip2 -k -f $file.bz2
 		echo `date`: Packages bunzip2
 
-#		[ "$distribution" = "lliurex" ] && distribution="gaia"
 		$INPORT2DB $file $distribution $transfile
 		echo `date`: data in db
 
 		rm -f $file $transfile
 	done
 }
-
-#load_distribution lliurex gaia
 
 PARTS="main contrib"
 DISTS="$DDTP_DISTS_SUPPORTED $DDTP_DISTS_TESTING"
@@ -51,8 +48,3 @@ load_distribution $DDTP_DISTS_UNSTABLE $PARTS
 
 cd "${DDTP_BASE_DIR}"
 ./scripts/vacuum.sh
-
-#pg_dump "${DDTP_PSQL_CONNECTION_STRING}" | grep -v 'md5password' |  gzip > pg_dump/pg_ddts.dump.gz
-#chmod 644 pg_dump/pg_ddts.dump.gz
-
-# cp -a pg_dump/pg_ddts.dump.gz www/source/pg_ddts_current.dump.gz
