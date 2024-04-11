@@ -52,32 +52,128 @@ sub desc_to_parts ($) {
 
 }
 
+sub get_descriptions_from_db {
+	my $descriptions = $dbh->selectall_arrayref("SELECT description_id as id, description_md5 as md5, description from description_tb", { Slice => {} });
+	my %result;
+	for my $row (@$descriptions) {
+		$result{$row->{md5}} = $row;
+	}
+	return %result;
+}
+
+sub insert_into_description_milestone_tb {
+	my ($number_of_rows, @values) = @_;
+
+	my $sth = "INSERT INTO description_milestone_tb (description_id, milestone) VALUES ".join(", ", ("(?, ?)") x $number_of_rows)." ON CONFLICT DO NOTHING";
+	my $foo = $dbh->prepare($sth);
+	$foo->execute(@values);
+	$dbh->commit;
+}
+
+sub cleanup_milestone_tb {
+	my @ids = @_;
+	my $size = scalar @ids;
+
+	my $sth = $dbh->prepare("DELETE FROM description_milestone_tb WHERE description_id IN (".join(", ", ("?") x $size).") and 
+																				not milestone like 'rtrn:%' and 
+																				not milestone like 'popc:%' and 
+																				not milestone like 'part:%'");
+	$sth->execute(@ids);
+	$dbh->commit;
+}
+
+sub insert_into_part_description_tb {
+	my ($number_of_rows, @values) = @_;
+
+	my $sth = "INSERT INTO part_description_tb (description_id,part_md5) VALUES ".join(", ", ("(?, ?)") x $number_of_rows)." ON CONFLICT DO NOTHING";
+	my $foo = $dbh->prepare($sth);
+	$foo->execute(@values);
+	$dbh->commit;
+}
+
+sub insert_into_active_tb {
+	my @ids = @_;
+	my $size = scalar @ids;
+
+	my $sth = $dbh->prepare("INSERT INTO active_tb (description_id) VALUES ".join(", ", ("(?)") x $size)." ON CONFLICT DO NOTHING");
+	$sth->execute(@ids);
+	$dbh->commit;
+}
+
+sub insert_oldtranslang_into_description_milestone_tb {
+	my ($description_id, @oldtranslangs) = @_;
+	my $size = scalar @oldtranslangs;
+
+	print "     save_oldtranslang_milestone_to_db: $description_id task: " . join(" ", @oldtranslangs) . " #:$#oldtranslangs\n";
+
+	my $sth = $dbh->prepare("INSERT INTO description_milestone_tb (description_id,milestone) VALUES ".join(", ", ("($description_id, ?)") x $size)." ON CONFLICT DO NOTHING");
+	$sth->execute(@oldtranslangs);
+	$dbh->commit;
+}
+
+sub extract_milestones {
+	my ($description_id, $priority, $section, @task) = @_;
+
+	my @values = ();
+	my $number_of_rows = 0;
+
+	push (@values, $description_id);
+	push (@values, "prio:$priority");
+	$number_of_rows++;
+	push (@values, $description_id);
+	push (@values, "sect:$section");
+	$number_of_rows++;
+	foreach (@task) {
+		push (@values, $description_id);
+		push (@values, "task:$_");
+	$number_of_rows++;
+	}
+
+	return ($number_of_rows, @values);
+}
+
+sub extract_tag_milestones {
+	my ($description_id, @tags) = @_;
+
+	my @splittags;
+	my $number_of_rows = 0;
+
+	foreach my $in (@tags) {
+		if ($in =~ m/^([^{]*)\{([^}]*)\}(.*)$/) {
+			my $prefix  = $1;
+			my $postfix = $3;
+			my @list = split /,/,$2;
+			foreach my $o (@list) {
+				push (@splittags, $description_id);
+				push (@splittags, "tags:$prefix.$o.$postfix");
+				$number_of_rows++;
+			}
+		} else {
+			push (@splittags, $description_id);
+			push (@splittags, "tags:$in");
+			$number_of_rows++;
+		}
+	}
+
+	return ($number_of_rows, @splittags);
+}
+
 sub scan_packages_file {
-	my $filename= shift(@_);
-	my $distribution= shift(@_);
-	my $description_en= shift(@_);
+	my ($filename, $distribution, $description_en) = @_;
 
-	my $package;
-	my $prioritize;
-	my $description;
-
-	my $descr_md5;
-	my $tag;
-	my $source;
-	my $priority;
-	my $section;
-	my @task;
-	my @tag;
-	my $version;
+	my ($package, $prioritize, $description, $descr_md5, $tag, $source, $priority, $section, @task, @tag, $version);
+	my $number_of_milestone_rows = 0;
+	my @ids_for_milestones = ();
+	my @milestone_values = ();
+	my $number_of_parts_rows = 0;
+	my @parts_values = ();
+	my @active_ids = ();
 
 	sub get_old_description_id {
 		my $package= shift(@_);
 
 		my $old_description_id;
 
-		#my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE package=?");
-		#my $sth = $dbh->prepare("SELECT description_id from package_version_tb where package=?");
-		# better without LIMIT ?
 		my $sth = $dbh->prepare("SELECT description_id from package_version_tb where package=? order by description_id DESC LIMIT 1");
 		$sth->execute($package);
 		($old_description_id) = $sth->fetchrow_array;
@@ -116,30 +212,6 @@ sub scan_packages_file {
 		return $description_tag_id;
 	}
 
-	sub is_description_id_active {
-		my $description_id= shift(@_);
-
-		my $sth = $dbh->prepare("SELECT description_id FROM active_tb WHERE description_id=?");
-		$sth->execute($description_id);
-		if ($sth->fetchrow_array) {
-			return 1;
-		}
-		return 0;
-	}
-
-	sub save_active_to_db {
-		my $description_id= shift(@_);
-
-		eval {
-			$dbh->do("INSERT INTO active_tb (description_id) VALUES (?);", undef, $description_id);
-			$dbh->commit;   # commit the changes if we get this far
-		};
-		if ($@) {
-			warn "Packages2db.pl: failed to INSERT description_id '$description_id' into active_tb: $@\n";
-			$dbh->rollback; # undo the incomplete changes
-		}
-	}
-
 	sub save_version_to_db {
 		my $description_id= shift(@_);
 		my $version= shift(@_);
@@ -164,115 +236,7 @@ sub scan_packages_file {
 		}
 	}
 
-	sub save_milestone_to_db {
-		my $description_id= shift(@_);
-		my $priority= shift(@_);
-		my $section= shift(@_);
-		my @task= @_;
-
-		my $sth = $dbh->prepare("DELETE FROM description_milestone_tb WHERE description_id=?  and 
-                                                                                    not milestone like 'rtrn:%' and 
-                                                                                    not milestone like 'popc:%' and 
-                                                                                    not milestone like 'part:%'");
-		$sth->execute($description_id);
-
-		eval {
-			$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "prio:$priority");
-			$dbh->commit;   # commit the changes if we get this far
-		};
-		if ($@) {
-			warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'prio:$priority' into description_milestone_tb: $@\n";
-			$dbh->rollback; # undo the incomplete changes
-		}
-
-		eval {
-			$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "sect:$section");
-			$dbh->commit;   # commit the changes if we get this far
-		};
-		if ($@) {
-			warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'sect:$section' into description_milestone_tb: $@\n";
-			$dbh->rollback; # undo the incomplete changes
-		}
-
-		foreach (@task) {
-			eval {
-				$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "task:$_");
-				$dbh->commit;   # commit the changes if we get this far
-			};
-			if ($@) {
-				warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'task:$_' into description_milestone_tb: $@\n";
-				$dbh->rollback; # undo the incomplete changes
-			}
-		}
-	}
-
-	sub save_tag_milestone_to_db {
-		my $description_id= shift(@_);
-		my @tags= @_;
-
-		my @splittags;
-
-                foreach my $in (@tags) {
-			#print "  $description_id task: $in\n";
-	                if ($in =~ m/^([^{]*)\{([^}]*)\}(.*)$/) {
-		                my $prefix  = $1;
-		                my $postfix = $3;
-		                my @list = split /,/,$2;
-		                foreach my $o (@list) {
-			                push @splittags, $prefix.$o.$postfix;
-			                }
-	                } else {
-		                push @splittags, $in;
-	                }
-                }
-
-		#print "$description_id task: " . join(" ", @splittags) . "\n";
-
-		foreach (@splittags) {
-			eval {
-				$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "tags:$_");
-				$dbh->commit;   # commit the changes if we get this far
-			};
-			if ($@) {
-				warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'tags:$_' into description_milestone_tb: $@\n";
-				$dbh->rollback; # undo the incomplete changes
-			}
-		}
-	}
-
-	sub save_oldtranslang_milestone_to_db {
-		my $description_id= shift(@_);
-		my @oldtranslangs = @_;
-
-		print "     save_oldtranslang_milestone_to_db: $description_id task: " . join(" ", @oldtranslangs) . " #:$#oldtranslangs\n";
-
-		foreach (@oldtranslangs) {
-			eval {
-				$dbh->do("INSERT INTO description_milestone_tb (description_id,milestone) VALUES (?,?);", undef, $description_id, "rtrn:$_");
-				$dbh->commit;   # commit the changes if we get this far
-			};
-			if ($@) {
-				warn "Packages2db.pl: failed to INSERT Package '$description_id', milestone 'oldtranslangs:$_' into description_milestone_tb: $@\n";
-				$dbh->rollback; # undo the incomplete changes
-			}
-		}
-	}
-
-	sub save_part_description_to_db {
-		my $description_id = shift(@_);
-		my $part_md5       = shift(@_);
-		my $package        = shift(@_);
-
-		eval {
-			$dbh->do("INSERT INTO part_description_tb (description_id,part_md5) VALUES (?,?);", undef, $description_id,$part_md5);
-			$dbh->commit;   # commit the changes if we get this far
-		};
-		if ($@) {
-			warn "Packages2db.pl: failed to INSERT description_id '$description_id' (package '$package'), part_md5 '$part_md5' into part_description_tb: $@\n";
-			$dbh->rollback; # undo the incomplete changes
-		}
-	}
-
+	my %descriptions_from_db = get_descriptions_from_db();
 	open (PACKAGES, "$filename") or die "open packagefile failed";
 	my $in_descr = 0;
 	while (<PACKAGES>) {
@@ -284,7 +248,7 @@ sub scan_packages_file {
 				if (!defined($descr_md5)) {
 					$descr_md5 = get_md5_hex($description_orig);
 				}
-				$description_id=get_description_id_from_md5($descr_md5);
+				$description_id = $descriptions_from_db{$descr_md5}->{'id'};
 				if ($description_id) {
 					$description_tag_id=get_description_tag_id($description_id,$distribution);
 					if ($description_tag_id) {
@@ -294,8 +258,7 @@ sub scan_packages_file {
 					}
 
 					# Fix previously broken descriptions by a bug in import code
-					my $description_in_db;
-					$description_in_db = get_description_from_md5($descr_md5);
+					my $description_in_db = $descriptions_from_db{$descr_md5}->{'description'};
 					if ($description_in_db ne $description) {
 						print "Update description for $package ($description_id, $descr_md5)\n";
 						$dbh->do("UPDATE description_tb SET description = ? WHERE description_id = ? AND package = ? AND description <> ?", undef,
@@ -311,13 +274,11 @@ sub scan_packages_file {
 					my $old_description_id=get_old_description_id($package);
 					if ($old_description_id) {
 						print "   changed description from $package ($source)\n" ;
-                                                # search for translations of the old description:
-	                                        # SELECT language FROM translation_tb where description_id=
+                        # search for translations of the old description:
 						my $lang;
 						my $sth = $dbh->prepare("SELECT language FROM translation_tb where description_id=?");
 						$sth->execute($old_description_id);
 						while(($lang) = $sth->fetchrow_array) {
-							#print "       old description was translated in $lang\n" ;
 							push @oldtranslang,$lang;
 						}
 					}
@@ -340,31 +301,44 @@ sub scan_packages_file {
 				save_version_to_db($description_id,$version,$package,$source);
 			}
 			if (($description_id)) {
-				save_milestone_to_db($description_id,$priority, $section, @task);
-				save_tag_milestone_to_db($description_id,@tag);
-				if ($#oldtranslang>=0) {
-					save_oldtranslang_milestone_to_db($description_id,@oldtranslang);
+				push (@ids_for_milestones, $description_id);
+				my ($new_number, @new_values) = extract_milestones($description_id, $priority, $section, @task);
+				$number_of_milestone_rows += $new_number;
+				push (@milestone_values, @new_values);
+
+				my ($new_number2, @new_values2) = extract_tag_milestones($description_id, @tag);
+				$number_of_milestone_rows += $new_number2;
+				push (@milestone_values, @new_values2);
+				if ($number_of_milestone_rows > 1000) {
+					cleanup_milestone_tb(@ids_for_milestones);
+					insert_into_description_milestone_tb($number_of_milestone_rows, @milestone_values);
+					$number_of_milestone_rows = 0;
+					@milestone_values = ();
+					@ids_for_milestones = ();
+				}
+				if ($#oldtranslang >= 0) {
+					insert_oldtranslang_into_description_milestone_tb($description_id, @oldtranslang);
 				}
 			}
 			if (($description_id) and ($distribution eq 'sid')) {
-				if (! is_description_id_active($description_id)) {
-					save_active_to_db($description_id);
+				push (@active_ids, $description_id);
 
-					my @parts = desc_to_parts($description);
+				my @parts = desc_to_parts($description);
 
-					my @parts_md5;
-					foreach (@parts) {
-						push @parts_md5,get_md5_hex($_);
-					}
+				foreach (@parts) {
+					push (@parts_values, $description_id);
+					push (@parts_values, get_md5_hex($_));
+					$number_of_parts_rows++;
+				}
 
-					my $a=0;
-					while ($a <= $#parts_md5 ) {
-						&save_part_description_to_db($description_id, $parts_md5[$a], $package);
-						$a++
-					}
+				if ($number_of_parts_rows > 1000) {
+					insert_into_active_tb(@active_ids);
+					@active_ids = ();
+					insert_into_part_description_tb($number_of_parts_rows, @parts_values);
+					$number_of_parts_rows = 0;
+					@parts_values = ();
 				}
 			}
-
 
 		}
 		if (/^Package: ([\w.+-]+)/) { # new item
@@ -421,9 +395,6 @@ sub scan_packages_file {
 			if ($distribution  =~ /sid/i ) {
 				$prioritize+=2;
 			}
-			if ($distribution  =~ /lliurex/i ) {
-				$prioritize-=20;
-			}
 		}
 		if (/^Maintainer: (.*)/) { # new item
 		}
@@ -449,18 +420,26 @@ sub scan_packages_file {
 			$in_descr = 1;
 		}
 		if (/^ / and $in_descr) {
-		        # in_descr is because tag can also be multiple lines
+		    # in_descr is because tag can also be multiple lines
 			$description.=$_;
 		}
 		if (/^Description-md5: (.*)/) { # new item
-		        my $md5 = $1;
-		        $descr_md5 = $md5;
-		        if (defined $description_en->{$md5}) {
-		                $description = $description_en->{$md5}{'Description-en'} . "\n";
-                        }
+		    my $md5 = $1;
+		    $descr_md5 = $md5;
+		    if (defined $description_en->{$md5}) {
+		        $description = $description_en->{$md5}{'Description-en'} . "\n";
+            }
 		}
 	}
 	close PACKAGES or die "packagefile failed";
+	if ($number_of_milestone_rows > 0) {
+		cleanup_milestone_tb(@ids_for_milestones);
+		insert_into_description_milestone_tb($number_of_milestone_rows, @milestone_values);
+	}
+	if ($number_of_parts_rows > 1000) {
+		insert_into_active_tb(@active_ids);
+		insert_into_part_description_tb($number_of_parts_rows, @parts_values);
+	}
 }
 
 sub parse_header_format
@@ -517,4 +496,3 @@ if ( $description_en_file ) {
 if ( -r $packagefile ) {
 	scan_packages_file($packagefile,$distribution,$description_en)
 }
-
