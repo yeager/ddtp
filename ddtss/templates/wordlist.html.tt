@@ -17,7 +17,7 @@
         <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a>
         or better, contribute to the  <a href="https://salsa.debian.org/l10n-team/ddtp">ddtp git repository</a>.
         There are no requirements for the list items and they are case insensitive.</p>
-    <a href="/ddtss/index.cgi/da">Back</a>
+    <a href="/ddtss/index.cgi/[% lang %]">Back</a>
     [% IF keys && keys.size %]
     <table class="wordlist">
         <tbody>
