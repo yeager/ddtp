@@ -168,13 +168,13 @@ sub get_stats($$) {
         $sent= $sth->fetchrow_array;
     }
 
-    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND value LIKE 'untranslated%'", {});
+    $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND value LIKE 'untranslated%'", {});
     $sth->execute($lang."/packages/%") or die $dbh->errstr;
     if ($sth->rows) {
         $pending = $sth->fetchrow_array;
     }
 
-    my $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND key NOT LIKE ? AND value NOT LIKE'untranslated%'", {});
+    $sth = $dbh->prepare("SELECT COUNT(1) FROM ddtss WHERE key LIKE ? AND key NOT LIKE ? AND value NOT LIKE'untranslated%'", {});
     $sth->execute($lang."/packages/%", $lang."/packages/%/%") or die $dbh->errstr;
     if ($sth->rows) {
         $review= $sth->fetchrow_array;
