@@ -5,7 +5,7 @@ ARG INJECT_DIR=inject_on_first_run
 
 RUN apt-get update && apt-get upgrade -y
 RUN apt-get install -y git apache2 exim4 libalgorithm-diff-xs-perl libdbd-pg-perl libdbi-perl \
-      libmime-tools-perl libtext-diff-perl libtext-iconv-perl libwww-perl libmime-tools-perl \
+      libmime-tools-perl libtext-diff-perl libtext-iconv-perl libwww-perl \
       gnuplot-nox tig postgresql-client libdata-validate-ip-perl libtemplate-perl libdigest-bcrypt-perl \
       vim libcgi-pm-perl wget
 
@@ -45,6 +45,6 @@ RUN ln -s /etc/apache2/sites-available/${SERVER_NAME}.conf /etc/apache2/sites-en
 RUN for module in rewrite.load cgi.load socache_shmcb.load ssl.load ssl.conf; do ln -s /etc/apache2/mods-available/$module /etc/apache2/mods-enabled/$module; done
 
 COPY to_copy/run.sh /srv/${INJECT_DIR}/
-RUN chmod +x /srv/inject_on_first_run/run.sh
+RUN chmod +x /srv/${INJECT_DIR}/run.sh
 ENV RUN_SCRIPT=/srv/${INJECT_DIR}/run.sh
 CMD ${RUN_SCRIPT}
