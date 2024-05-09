@@ -1217,7 +1217,7 @@ sub forreview_display {
     owner => $owner,
     message_origin => $message_origin,
     languagedirection => $languagedirection,
-    reviewerlist => @reviewerlist
+    reviewerlist => \@reviewerlist
   );
 
   display_translate_screen(%screen_params);
@@ -1256,7 +1256,6 @@ sub display_translate_screen {
     $title = "External Reviewing $params{pack}";
     $template_file = "external_review.html.tt";
   }
-  my @reviewerlist = $params{reviewerlist};
 
   my $out = $q->header(
     -type    => 'text/html',
@@ -1285,7 +1284,7 @@ sub display_translate_screen {
       'owner' => $params{owner},
       'message_origin' => $params{message_origin},
       'languagedirection' => $params{languagedirection},
-      'reviewerlist' => \@reviewerlist
+      'reviewerlist' => $params{reviewerlist}
     },
     \$out
   ) or die $tt->error;
