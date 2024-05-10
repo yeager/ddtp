@@ -1606,6 +1606,7 @@ sub fetch_translation {
           $q->h1("$package was already in system"),
           $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
           $q->end_html();
+    DDTSS_Close($db);
     exit;
   }
 
