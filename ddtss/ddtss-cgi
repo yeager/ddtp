@@ -773,7 +773,8 @@ sub translate_display {
 
   my $requirelogin = 0;
   $db->get("$lang/config/requirelogin", $requirelogin);
-  if ($requirelogin and not $logged_in) {
+  my $can_submit = (not $requirelogin or $logged_in);
+  if (not $can_submit) {
     $q->delete('accept','submit','comment');
   }
 
@@ -787,7 +788,7 @@ sub translate_display {
     goto_main_display("Translation for $package abandoned");
     exit;
   }
-  if (DDTSS_TryLock( $db, "$lang/packages/$package", $user)) {
+  if ($can_submit and DDTSS_TryLock( $db, "$lang/packages/$package", $user)) {
     DDTSS_Close($db);
     display_error("Translation $package locked, sorry...\n");
     exit;
@@ -887,10 +888,9 @@ sub translate_display {
     $long = $q->param("long");
     $comment = $q->param("comment");
   }
-  if (not defined $msg) {
+  if ($can_submit and not defined $msg) {
     $msg = "Note: If you decide not to go ahead with translating a description, please hit 'Abandon' below so others can have a go";
   }
-  my $can_submit = (not $requirelogin or $logged_in);
 
   my %screen_params = (
     data => $data,
