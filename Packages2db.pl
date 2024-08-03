@@ -436,7 +436,7 @@ sub scan_packages_file {
 		cleanup_milestone_tb(@ids_for_milestones);
 		insert_into_description_milestone_tb($number_of_milestone_rows, @milestone_values);
 	}
-	if ($number_of_parts_rows > 1000) {
+	if ($number_of_parts_rows > 0) {
 		insert_into_active_tb(@active_ids);
 		insert_into_part_description_tb($number_of_parts_rows, @parts_values);
 	}
