@@ -450,8 +450,15 @@ sub DDTSS_Log {
 }
 
 sub DDTSS_Unfetch {
-  my ($db, $lang, $package) = @_;
+  my ($db, $lang, $package, $desc_id) = @_;
   my $dbh = $db->{dbh};
+
+  eval {
+    $dbh->do("DELETE FROM owner_tb WHERE description_id = ? AND language = ?", undef, $desc_id, $lang);
+  };
+  if ($@) {
+    $dbh->rollback;
+  }
 
   my $sth = $dbh->prepare("DELETE FROM ddtss WHERE key LIKE ? or key LIKE ?", {});
   # "$lang/packages/$package" is to match the status of the package
