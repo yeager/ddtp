@@ -383,7 +383,8 @@ sub get_untrans_file_from_db {
 		."# Source: $source\n"	
 		."# Package(s): $package\n"	
 		."# Prioritize: $prioritize\n"	
-		."# Versions: " . join(", ",@versions) . "\n";
+		."# Versions: " . join(", ",@versions) . "\n"
+		."# Description-id: $description_id\n";
 	if ($active) {
 		$body .= "# This Description is active\n";
 	}

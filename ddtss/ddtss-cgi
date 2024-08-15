@@ -839,7 +839,8 @@ sub translate_display {
     }
   }
   if (defined $q->param("unfetch")) {
-    DDTSS_Unfetch($db, $lang, $package);
+    my ($desc_id) = ($data =~ /^# Description-id: (\d+)$/m);
+    DDTSS_Unfetch($db, $lang, $package, $desc_id);
     DDTSS_Close($db);
     goto_main_display("Package $package unfetched");
     exit;
