@@ -1332,8 +1332,8 @@ sub translated_display {
     "translated.html.tt",
     {
       'lang' => $lang,
-      'log' => $log,
-      'data' => $data,
+      'log' => $q->escapeHTML($log),
+      'data' => $q->escapeHTML($data)
     },
     \$out
   ) or die $tt->error;
