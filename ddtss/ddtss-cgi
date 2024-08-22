@@ -857,7 +857,7 @@ sub translate_display {
     if (not defined $short) { 
       print STDERR "Error retrieving template for $package($lang)\n";
       DDTSS_Close($db);
-      display_error("Internal error: Couldn't retrieve translation template", "[\n$data\n]\nHint: you may want to 'force fetch' this package again to fix this issue.");
+      display_error("Internal error: Couldn't retrieve translation template", "<pre>".$q->escapeHTML($data)."</pre><p>Hint: you may want to 'force fetch' this package again to fix this issue.");
       exit;
     }
   }
