@@ -384,7 +384,7 @@ sub messageto_display {
     $s_messages .= "~,~" if $s_messages;
     $user =~ s/:.*//;  
     my $new_message = get_utf8($q->param("message"));
-    $s_messages .= "($user,".time()."):".$new_message;
+    $s_messages .= "($user,".time()."):".$q->escapeHTML($new_message);
     $db->put("aliases/$to_user/messages", $s_messages );
 
     print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
@@ -433,7 +433,7 @@ sub messagetoteam_display {
     $s_messages.="~,~" if $s_messages;
     $user =~ s/:.*//;  
     my $new_message = get_utf8($q->param("message"));
-    $s_messages.="($user,".time()."):".$new_message;
+    $s_messages.="($user,".time()."):".$q->escapeHTML($new_message);
     $db->put("$to_team/messages", $s_messages );
 
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
@@ -480,7 +480,7 @@ sub messagetoproject_display {
     $s_messages .= "~,~" if $s_messages;
     $user =~ s/:.*//;  
     my $new_message = get_utf8($q->param("message"));
-    $s_messages .= "($user,".time()."):".$new_message;
+    $s_messages .= "($user,".time()."):".$q->escapeHTML($new_message);
     $db->put("messages", $s_messages );
 
     print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
