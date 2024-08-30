@@ -1924,6 +1924,9 @@ sub display_userlist {
       $userinfo{$2}=$item->[1];
     }
   }
+
+  output_userinfo(); # output information about the last user
+
   print $q->TR( $q->th("IP-User"), $q->th($count_ip), $q->th($count_ip_trans), $q->th($count_ip_review), $q->th(), $q->th(), $q->th(), $q->th(), $q->th() );;
   print $q->TR( $q->th("login-User"), $q->th($count_login), $q->th($count_login_trans), $q->th($count_login_review), $q->th(), $q->th(), $q->th(), $q->th(), $q->th() );;
   print $q->end_table();
