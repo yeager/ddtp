@@ -1876,9 +1876,17 @@ sub display_userlist {
   my %userinfo;
   my $oldusername = "";
 
-  print $q->header('text/html'),
-        $q->start_html(-title => "DDTSS -- userlist", @html_headers),
-        $q->h1("userlist for $langsel") ;
+  my $title = 'DDTSS: General user list';
+  my $heading = 'General user list';
+
+  if ($langsel) {
+    $title = "DDTSS ($langsel): User list";
+    $heading = "User list for $langsel";
+  }
+
+  print $q->header(-type => 'text/html', -charset => 'utf-8'),
+        $q->start_html(-title => $title, @html_headers),
+        $q->h1($heading);
 
   sub output_userinfo () {
     if ($userinfo{'name'}) {
