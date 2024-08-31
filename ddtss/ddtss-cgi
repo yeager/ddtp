@@ -389,8 +389,8 @@ sub messageto_display {
     $db->put("aliases/$to_user/messages", $s_messages );
 
     print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-          $q->start_html(-title => "Write a message to $to_user", @html_headers),
-          $q->h1("Message was sent to $to_user"),
+          $q->start_html(-title => "DDTSS: Message to $to_user", @html_headers),
+          $q->h1("The message was sent to $to_user"),
 	  "<form action=\"\">
 	  <input type=\"button\" value=\"close window\" onclick=\"self.close()\">
 	  </form>";
@@ -403,7 +403,7 @@ sub messageto_display {
   DDTSS_Close($db);
 
   print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-        $q->start_html( -title => "Write a message to $to_user", @html_headers),
+        $q->start_html( -title => "DDTSS: Message to $to_user", @html_headers),
         $q->h1("Message to $to_user");
 
   print $q->start_form( { -method => 'post' } ),
@@ -439,8 +439,8 @@ sub messagetoteam_display {
     $db->put("$to_team/messages", $s_messages );
 
     print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
-          $q->start_html( -title => "Write a message to team $to_team", @html_headers ),
-          $q->h1("Message was sent to team $to_team"),
+          $q->start_html( -title => "DDTSS: Message to the $to_team team", @html_headers ),
+          $q->h1("The message was sent to the $to_team team"),
 	  "<form action=\"\">
 	  <input type=\"button\" value=\"close window\" onclick=\"self.close()\">
 	  </form>";
@@ -453,8 +453,8 @@ sub messagetoteam_display {
   DDTSS_Close($db);
 
   print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
-        $q->start_html( -title => "Write a message to team $to_team", @html_headers ),
-        $q->h1("Message to team $to_team");
+        $q->start_html( -title => "DDTSS: Message to the $to_team team", @html_headers ),
+        $q->h1("Message to the $to_team team");
 
   print $q->start_form( { -method => 'post' } ),
         $q->textarea(-name => "message", -columns => 45, -rows => 4),
@@ -487,8 +487,8 @@ sub messagetoproject_display {
     $db->put("messages", $s_messages );
 
     print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-          $q->start_html(-title => "Write a message to the project", @html_headers),
-          $q->h1("Message to project"),
+          $q->start_html(-title => "DDTSS: Message to the project", @html_headers),
+          $q->h1("The message was sent to the project"),
 	  "<form action=\"\">
 	  <input type=\"button\" value=\"close window\" onclick=\"self.close()\">
 	  </form>";
@@ -501,8 +501,8 @@ sub messagetoproject_display {
   DDTSS_Close($db);
 
   print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-        $q->start_html(-title => "Write a message to project", @html_headers),
-        $q->h1("Message to project");
+        $q->start_html(-title => "DDTSS: Message to the project", @html_headers),
+        $q->h1("Message to the project");
 
   print $q->start_form( { -method => 'post' } ),
         $q->textarea(-name => "message", -columns => 45, -rows => 4),
