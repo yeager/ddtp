@@ -180,16 +180,6 @@ sub scan_packages_file {
 		return $old_description_id;
 	}
 
-	sub get_description_id_from_md5 {
-		my $description_md5= shift(@_);
-		my $description_id;
-
-		my $sth = $dbh->prepare("SELECT description_id FROM description_tb WHERE description_md5=?");
-		$sth->execute($description_md5);
-		($description_id) = $sth->fetchrow_array;
-		return $description_id;
-	}
-
 	sub get_description_from_md5 {
 		my $description_md5= shift(@_);
 		my $description;
@@ -286,9 +276,15 @@ sub scan_packages_file {
 					if( $descr_md5 ne get_md5_hex($description_orig) ) {
 						die "  skipped package $package ($source), description doesn't match md5 ($descr_md5)";
 					}
-					$dbh->do("INSERT INTO description_tb (description_md5, description, package, source, prioritize) VALUES (?,?,?,?,?);", undef, $descr_md5,$description,$package,$source,$prioritize);
-					$description_id=get_description_id_from_md5($descr_md5);
-					$dbh->do("INSERT INTO description_tag_tb (description_id, tag, date_begin, date_end) VALUES (?,?,CURRENT_DATE,CURRENT_DATE);", undef, $description_id,$distribution);
+					$dbh->do("
+						WITH t AS (
+							INSERT INTO description_tb (description_md5, description, package, source, prioritize)
+							VALUES (?,?,?,?,?)
+							RETURNING description_id
+						)
+						INSERT INTO description_tag_tb (description_id, tag, date_begin, date_end)
+						SELECT description_id, ?, CURRENT_DATE, CURRENT_DATE FROM t;",
+						undef, $descr_md5, $description, $package, $source, $prioritize, $distribution);
 					print "   add new description from $package ($source) with prio $prioritize\n" ;
 				}
 				$dbh->commit;   # commit the changes if we get this far
