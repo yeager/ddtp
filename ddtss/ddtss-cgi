@@ -1736,6 +1736,7 @@ sub display_createlogin {
     }
     if ($q->param("password1") ne $q->param("password2")) {
       display_error("Passwords don't match, try again");
+      exit;
     }
     if (length $q->param("password1") < 8) {
       display_error("Password must be at least 8 characters long, thanks");
