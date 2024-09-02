@@ -372,10 +372,18 @@ sub suggestion_display {
 sub messageto_display {
   my $to_user = $1;
 
+  if (not $logged_in) {
+    display_error("Message to $to_user", "You must be logged in for this action!");
+    exit;
+  }
+
   my $db = DDTSS_Open_Write();
 
-  if (not $logged_in) {
-    $q->delete('submit','message');
+  my $temp;
+  if ($db->get("aliases/$to_user", $temp)) {
+    DDTSS_Close($db);
+    display_error("Message to $to_user", "There is no user with this name.");
+    exit;
   }
 
   if (defined $q->param("submit") and defined $q->param("message")) {
@@ -418,14 +426,22 @@ sub messageto_display {
 sub messagetoteam_display {
   my $to_team = $1;
 
-  my $db = DDTSS_Open_Write();
-
   if (not $logged_in) {
-    $q->delete('submit','message');
+    display_error("Message to the $to_team team", "You must be logged in for this action!");
+    exit;
   }
 
   if (not $is_admin) {
-    $q->delete('submit','message');
+    display_error("Message to the $to_team team", "You must be an admin for this action!");
+    exit;
+  }
+
+  my $db = DDTSS_Open_Write();
+
+  if (not DDTSS_Check_Valid_Language($db, $to_team)) {
+    DDTSS_Close($db);
+    display_error("Message to the $to_team team", "There is no language team with this name.");
+    exit;
   }
 
   if (defined $q->param("submit") and defined $q->param("message")) {
@@ -466,17 +482,18 @@ sub messagetoteam_display {
 }
 
 sub messagetoproject_display {
-  my $db = DDTSS_Open_Write();
-  
   if (not $logged_in) {
-    $q->delete('submit','message');
+    display_error("Message to the project", "You must be logged in for this action!");
+    exit;
   }
   
   if (not $is_admin) {
-    $q->delete('submit','message');
+    display_error("Message to the project", "You must be an admin for this action!");
+    exit;
   }
   
   if (defined $q->param("submit") and defined $q->param("message")) {
+    my $db = DDTSS_Open_Write();
     my $s_messages = "";
     $db->get("messages", $s_messages );
     $s_messages .= "~,~" if $s_messages;
@@ -497,8 +514,6 @@ sub messagetoproject_display {
     DDTSS_Close($db);
     exit;
   }
-
-  DDTSS_Close($db);
 
   print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
         $q->start_html(-title => "DDTSS: Message to the project", @html_headers),
