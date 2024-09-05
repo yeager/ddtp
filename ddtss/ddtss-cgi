@@ -120,7 +120,7 @@ if ($path eq "/") {
 } elsif ($path =~ m:^/(\w{2,5})(/.*)?$:) {
   $lang = $1;
   $path = $2 || '/';
-  $usercookie = [$q->cookie( -name => 'id', -value => "$user,$lang", -expires => '+70d', -path => $cookiepath )];  
+  $usercookie = $q->cookie(-name => 'id', -value => "$user,$lang", -expires => '+70d', -path => $cookiepath, -httponly => 1, -secure => 1);
   $self = $self."/".$lang;
 
   if ($logged_in) {
@@ -2101,7 +2101,7 @@ sub display_login {
     }
     $user = "$alias:$key";
     $lang ||= 'xx';
-    my $usercookie = $q->cookie(-name => 'id', -value => "$user,$lang", -expires => '+70d', -path => $cookiepath);
+    my $usercookie = $q->cookie(-name => 'id', -value => "$user,$lang", -expires => '+70d', -path => $cookiepath, -httponly => 1, -secure => 1);
 
     DDTSS_Close($db);
     print $q->header(-type =>'text/html', -charset => "UTF-8", -refresh => "5; url=$self", -expires => '+10s', 
