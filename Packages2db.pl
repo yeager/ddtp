@@ -293,10 +293,9 @@ sub scan_packages_file {
 				warn "Packages2db.pl: Transaction aborted because $@";
 				$dbh->rollback; # undo the incomplete changes
 			}
-			if (($description_id)) {
-				save_version_to_db($description_id,$version,$package,$source);
-			}
-			if (($description_id)) {
+			if ($description_id) {
+				save_version_to_db($description_id, $version, $package, $source);
+
 				push (@ids_for_milestones, $description_id);
 				my ($new_number, @new_values) = extract_milestones($description_id, $priority, $section, @task);
 				$number_of_milestone_rows += $new_number;
