@@ -180,16 +180,6 @@ sub scan_packages_file {
 		return $old_description_id;
 	}
 
-	sub get_description_from_md5 {
-		my $description_md5= shift(@_);
-		my $description;
-
-		my $sth = $dbh->prepare("SELECT description FROM description_tb WHERE description_md5=?");
-		$sth->execute($description_md5);
-		($description) = $sth->fetchrow_array;
-		return $description;
-	}
-
 	sub get_description_tag_id {
 		my $description_id= shift(@_);
 		my $distribution= shift(@_);
