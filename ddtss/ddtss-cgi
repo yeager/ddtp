@@ -1264,7 +1264,7 @@ sub display_translate_screen {
   $params{long_tr} =~ s/\x{00A0}/\x{00B7}/g;
   $params{short_tr} =~ s/\x{00A0}/\x{00B7}/g;
 
-  my ($patch) = ($params{data} =~ m,^# patch http[s]?://[^/]+(/[^\s]+),m);
+  my ($patch) = ($params{data} =~ m|^# patch http[s]?://[^/]+(/ddt\.cgi\?diff1=\d+&diff2=\d+&language=[[:alpha:]_]{2,5})|am);
 
   my $title = "";
   my $template_file = "";
