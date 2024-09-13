@@ -36,14 +36,19 @@ table.wordlist {
   border: none;
   border-spacing: 0px;
 }
+
+.langlist th,
 .wordlist th {
   background: #f0f0f0;
   border-bottom: solid;
 }
 
+.langlist tr:nth-child(even),
 .wordlist tr:nth-child(even) {
   background: #e0e0e0;
 }
+
+.langlist tr:nth-child(odd),
 .wordlist tr:nth-child(odd) {
   background: #d0d0d0;
 }
@@ -55,15 +60,11 @@ table.langlist {
 }
 
 .langlist th {
-  background: #f0f0f0;
-  border-bottom: solid;
+  width: 150px;
 }
 
-.langlist tr.even td {
-  background: #e0e0e0;
-}
-.langlist tr.odd td {
-  background: #d0d0d0;
+.langlist .number {
+  text-align: right;
 }
 
 .requireloginform, .textdirectionform {
