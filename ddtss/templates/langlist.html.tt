@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>DDTSS</title>
+    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>DDTSS</h1>
+    <p>The DDTSS (DDTS Satellite or Debian Distributed Translation Server Satellite)
+       is a web frontend to the DDTS email server. It provides facilities to request
+       translations, enter a translation and review other peoples translations.
+       Afterwards the updated translation can be sent via email to the DDTS server.</p>
+    <p>The DDTSS was created by Martijn van Oosterhout &lt;kleptog (at) svana.org&gt;,
+       and released under the terms of the
+       <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0">GNU GPL version 2</a>
+       or any later version. The source code is available in the
+       <a href="https://salsa.debian.org/l10n-team/ddtp">ddtp.git repository</a>.</p>
+    <p>More information about the DDTP and the DDTSS can be found
+       <a href="https://www.debian.org/international/l10n/ddtp">here</a>.</p>
+    <p>You are welcome to submit your feedback to the
+       <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a> or
+       <a href="https://salsa.debian.org/l10n-team/ddtp/-/issues">issue tracker</a>.</p>
+    <h2>Languages</h2>
+    <p>These stats only count what is done via the DDTSS.
+       Anything sent directly to the email server is not counted.
+       For other stats, see the <a href="/">DDTP website</a>.</p>
+    <table class="langlist">
+        <tbody>
+            <tr><th>Language</th><th>Pending translation</th><th>Pending review</th><th>Sent</th></tr>
+            [%- FOREACH lang IN langs %]
+            <tr>
+                <td><a href="/ddtss/index.cgi/[% lang %]">[% lang %]</a></td>
+                <td class="number">[% stats.$lang.untranslated %]</td>
+                <td class="number">[% stats.$lang.forreview %]</td>
+                <td class="number">[% stats.$lang.done %]</td>
+            </tr>
+            [%- END %]
+            <tr><th colspan="3">Total</th><th class="number">[% total %]</th></tr>
+        </tbody>
+    </table>
+    <p>The following languages are accepted by the DDTS but are disabled here
+       because they have not requested it be activated. If you would like to use
+       the DDTSS to translate for these languages, contact the
+       <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a> or
+       <a href="https://salsa.debian.org/l10n-team/ddtp/-/issues">open an issue</a> to enable
+       the language. They are of course still available via the email system (the DDTS).</p>
+    [%- FOREACH lang IN disabled_langs %]
+    [% "<ul>" IF loop.first %]
+        <li>[% lang %]</li>
+    [% "</ul>" IF loop.last %]
+    [%- END %]
+</body>
+</html>
