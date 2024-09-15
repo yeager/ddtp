@@ -173,7 +173,7 @@ sub wordlist_display {
 }
 
 sub delmessage_display {
-  my $msg_count = $1;
+  my $msg_count = shift;
 
   if (not $logged_in) {
     display_error("You must be logged in for this action!");
@@ -196,7 +196,7 @@ sub delmessage_display {
 }
 
 sub delteammessage_display {
-  my $msg_count = $1;
+  my $msg_count = shift;
 
   if (not $logged_in) {
     display_error("You must be logged in for this action!");
@@ -223,7 +223,7 @@ sub delteammessage_display {
 }
 
 sub delprojectmessage_display {
-  my $msg_count = $1;
+  my $msg_count = shift;
   
   if( not $logged_in )
   {
@@ -252,7 +252,7 @@ sub delprojectmessage_display {
 }
 
 sub suggestion_display {
-  my $suggestion_id = $1;
+  my $suggestion_id = shift;
 
   my $db = DDTSS_Open_Write();
 
@@ -370,7 +370,7 @@ sub suggestion_display {
 }
 
 sub messageto_display {
-  my $to_user = $1;
+  my $to_user = shift;
 
   if (not $logged_in) {
     display_error("Message to $to_user", "You must be logged in for this action!");
@@ -424,7 +424,7 @@ sub messageto_display {
 }
 
 sub messagetoteam_display {
-  my $to_team = $1;
+  my $to_team = shift;
 
   if (not $logged_in) {
     display_error("Message to the $to_team team", "You must be logged in for this action!");
