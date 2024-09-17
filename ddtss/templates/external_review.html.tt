@@ -1,24 +1,8 @@
-[% INCLUDE partials/header.html.tt
-    lang = lang
-    title = title
-%]
+[% INCLUDE partials/header.html.tt %]
 <body onload="document.forms[0].submit.disabled=1">
-[% INCLUDE partials/title_and_headings.html.tt
-    msg = msg
-    title = title
-    headings = headings
-%]
+[% INCLUDE partials/title_and_headings.html.tt %]
 <form method="post" enctype="multipart/form-data" accept-charset="utf-8">
-    [% INCLUDE partials/descriptions.html.tt
-        untranslated_short = untranslated_short
-        untranslated_long = untranslated_long
-        translated_short = translated_short
-        translated_long = translated_long
-        diff_short = diff_short
-        diff_long = diff_long
-        comment = comment
-        languagedirection = languagedirection
-    %]
+    [% INCLUDE partials/descriptions.html.tt %]
     <h5>Name and EMail-Address</h5>
     <ul>
         <input name="NameEMail" size="52" type="text" />
