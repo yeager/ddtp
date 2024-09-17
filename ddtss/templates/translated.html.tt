@@ -13,7 +13,7 @@
     <h1>Data sent to server</h1>
     <pre>[% data %]</pre>
     <form method="post" enctype="multipart/form-data">
-        <input type="submit" name="requeue" value="Requeue translation"/>
+        <input type="submit" name="requeue" value="Requeue translation">
     </form>
     <a href="/ddtss/index.cgi/[% lang %]">Back</a>
 </body>

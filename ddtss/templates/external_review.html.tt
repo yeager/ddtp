@@ -5,17 +5,17 @@
     [% INCLUDE partials/descriptions.html.tt %]
     <h5>Name and EMail-Address</h5>
     <ul>
-        <input name="NameEMail" size="52" type="text" />
-        <br />
+        <input name="NameEMail" size="52" type="text">
+        <br>
         With a email-Address the translator team can contact you, if they have questions.
     </ul>
-    <br />
-    <input type="submit" name="submit" value="Send to team" />
-    <br />
+    <br>
+    <input type="submit" name="submit" value="Send to team">
+    <br>
     'Send to team' send the changes and the comments to the translator team.
-    <input type="hidden" name="_charset_" value=""/>
+    <input type="hidden" name="_charset_" value="">
 </form>
-<hr/>
+<hr>
 <h3>Raw form:</h3>
 <pre>[% raw_form %]</pre>
 </body>

@@ -36,13 +36,13 @@
     Log:
     <pre>[% log %]</pre>
     [% END %]
-    <input type="hidden" name="_charset_" value=""/>
+    <input type="hidden" name="_charset_" value="">
 </form>
 [% IF patch %]
 <h5>Information about previous translation</h5>
 <iframe src="[% patch %]" width="90%" height="400"></iframe>
 [% END %]
-<hr/>
+<hr>
 <h3>Raw form:</h3>
 <pre>[% raw_form %]</pre>
 </body>
