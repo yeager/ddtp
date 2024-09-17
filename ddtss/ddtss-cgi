@@ -17,6 +17,7 @@ use Data::Validate::IP;
 use Template;
 
 use constant {
+  MESSENGER_COMPOSE => 1,
   MINUNTRANSLATED_MAX_VALUE => 100, # Maximum allowed value for 'minuntranslated' in the language team config screen
   NUMREVIEWERS_MAX_VALUE =>  5, # Maximum allowed value for 'numreviewers' in the language team config screen
 };
@@ -395,32 +396,14 @@ sub messageto_display {
     $new_message =~ s/~,~/ /g;
     $s_messages .= "($user,".time()."):".$new_message;
     $db->put("aliases/$to_user/messages", $s_messages );
-
-    print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-          $q->start_html(-title => "DDTSS: Message to $to_user", @html_headers),
-          $q->h1("The message was sent to $to_user"),
-	  "<form action=\"\">
-	  <input type=\"button\" value=\"close window\" onclick=\"self.close()\">
-	  </form>";
-    print $q->end_html();
-
     DDTSS_Close($db);
+    display_messenger("The message was sent to $to_user");
     exit;
   }
 
   DDTSS_Close($db);
 
-  print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-        $q->start_html( -title => "DDTSS: Message to $to_user", @html_headers),
-        $q->h1("Message to $to_user");
-
-  print $q->start_form( { -method => 'post' } ),
-        $q->textarea(-name => "message", -columns => 45, -rows => 4),
-	$q->br,
-        $q->submit( {-name => "submit", -label => 'send message' } ),
-        $q->end_form();
-
-  print $q->end_html();
+  display_messenger("Message to $to_user", MESSENGER_COMPOSE);
 }
 
 sub messagetoteam_display {
@@ -453,32 +436,14 @@ sub messagetoteam_display {
     $new_message =~ s/~,~/ /g;
     $s_messages.="($user,".time()."):".$new_message;
     $db->put("$to_team/messages", $s_messages );
-
-    print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
-          $q->start_html( -title => "DDTSS: Message to the $to_team team", @html_headers ),
-          $q->h1("The message was sent to the $to_team team"),
-	  "<form action=\"\">
-	  <input type=\"button\" value=\"close window\" onclick=\"self.close()\">
-	  </form>";
-    print $q->end_html();
-
     DDTSS_Close($db);
+    display_messenger("The message was sent to the $to_team team");
     exit;
   }
 
   DDTSS_Close($db);
 
-  print $q->header( -type =>'text/html', -charset => "UTF-8", -expires => '+1h' ),
-        $q->start_html( -title => "DDTSS: Message to the $to_team team", @html_headers ),
-        $q->h1("Message to the $to_team team");
-
-  print $q->start_form( { -method => 'post' } ),
-        $q->textarea(-name => "message", -columns => 45, -rows => 4),
-	$q->br,
-        $q->submit( {-name => "submit", -label => 'send message' } ),
-        $q->end_form();
-
-  print $q->end_html();
+  display_messenger("Message to the $to_team team", MESSENGER_COMPOSE);
 }
 
 sub messagetoproject_display {
@@ -502,30 +467,34 @@ sub messagetoproject_display {
     $new_message =~ s/~,~/ /g;
     $s_messages .= "($user,".time()."):".$new_message;
     $db->put("messages", $s_messages );
-
-    print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-          $q->start_html(-title => "DDTSS: Message to the project", @html_headers),
-          $q->h1("The message was sent to the project"),
-	  "<form action=\"\">
-	  <input type=\"button\" value=\"close window\" onclick=\"self.close()\">
-	  </form>";
-    print $q->end_html();
-
     DDTSS_Close($db);
+    display_messenger("The message was sent to the project");
     exit;
   }
 
-  print $q->header(-type =>'text/html', -charset => "UTF-8", -expires => '+1h'),
-        $q->start_html(-title => "DDTSS: Message to the project", @html_headers),
-        $q->h1("Message to the project");
+  display_messenger("Message to the project", MESSENGER_COMPOSE);
+}
 
-  print $q->start_form( { -method => 'post' } ),
-        $q->textarea(-name => "message", -columns => 45, -rows => 4),
-	$q->br,
-        $q->submit( {-name => "submit", -label => 'send message' } ),
-        $q->end_form();
+sub display_messenger {
+  my $heading = shift;
+  my $compose = shift;
 
-  print $q->end_html();
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'UTF-8',
+    -expires => '+1h'
+  );
+
+  $tt->process(
+    'messenger.html.tt',
+    {
+      'heading' => $heading,
+      'compose' => $compose
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
 }
 
 sub display_langlist {
