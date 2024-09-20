@@ -141,7 +141,7 @@ if ($path eq "/") {
   } elsif ($path =~ m,^/wordlist$,) {
     wordlist_display();
   } elsif ($path eq "/fetch") {
-    fetch_translation();
+    fetch_description();
   } else {
     goto_main_display("Unknown path");
   }
@@ -1558,15 +1558,15 @@ sub markup_untranslated {
   return $out;
 }
 
-# Fetch a translation off the web and add it to the queue
-sub fetch_translation {
+# Fetch a description off the web and add it to the queue
+sub fetch_description {
   my $db = DDTSS_Open_Read();
 
   my $requirelogin = 0;
   $db->get("$lang/config/requirelogin", $requirelogin);
   if ($requirelogin and not $logged_in) {
     DDTSS_Close($db);
-    display_error("Must be logged in for this to work");
+    display_error("You must be logged in for this to work");
     exit;
   }
 
@@ -1580,70 +1580,61 @@ sub fetch_translation {
     $db->get("config/clientemail", $email);
   }
 
-  my $temp;
-  if (not $force and $db->get( "$lang/packages/$package", $temp) == 0) {
-    if ($db->get("$lang/packages/$package/owner", $temp) == 0) {
-      $path = "forreview";
-    } else {
-      $path = "translate";
-    }
-    print $q->header(-type =>'text/html', -refresh => "5; url=$self/$path/$package"),
-          $q->start_html(-title => "DDTSS", @html_headers),
-          $q->h1("$package was already in system"),
-          $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
-          $q->end_html();
-    DDTSS_Close($db);
-    exit;
-  }
-
-  DDTSS_Close($db);
-
-  my $data;
-  eval {
-    $data = get_untrans( $lang, $email, $package, $force );
-  };
-  
-  # Any error/warning produced, display it
-  if ($@) {
-    display_error($@);
-    exit;
-  }
-  if (not defined $data) {
-    display_error("Couldn't fetch an untranslated description: $lang, $email, $package");
-    exit;
-  }
-
-  if (not defined $data or $data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/) {
-    display_error("Couldn't fetch package description");
-    exit;
-  }
-
-  if ($data !~ /^# Package[^:]*: ([\w.+-]+)/m) {
-    display_error( "Fetched description didn't contain package name" );
-    exit;
-  }
-  my $fetch_package = $1;
-  $package = $fetch_package;
-
-  eval {
-    my $str = get_utf8($data);
-  };
-  if ($@) {
-    print STDERR "Encoding error ($@)\n";
-    print STDERR "Data: [$data]\n";
-    display_error("Encoding error retrieving data for package $package");
-    exit;
-  }
-
-  $db = DDTSS_Open_Write();
-
-  my $path;
-  # If we already have this package in the system, overwrite untranslated...
-  # Checking for the root key added because it appeared to be missing sometimes, reason unknown
-  if ($db->get("$lang/packages/$package", $temp ) == 0 and $db->get( "$lang/packages/$package/data", $temp) == 0) {
-    $db->put("$lang/packages/$package/data", $data);
+  my ($heading, $path, $temp);
+  if (not $force and $db->get("$lang/packages/$package", $temp) == 0) {
+    $heading = "$package was already in system";
   } else {
-    DDTSS_Set_Data_For_Package($db, $lang, $package, $data);
+    DDTSS_Close($db);
+
+    my $data;
+    eval {
+      $data = get_untrans($lang, $email, $package, $force);
+    };
+
+    # Any error/warning produced, display it
+    if ($@) {
+      display_error($@);
+      exit;
+    }
+
+    if (not defined $data) {
+      display_error("Couldn't fetch an untranslated description: $lang, $email, $package");
+      exit;
+    }
+
+    if ($data !~ /Description:/ or $data !~ /Description-[a-z_A-Z]+:/) {
+      display_error("Couldn't fetch package description");
+      exit;
+    }
+
+    if ($data !~ /^# Package[^:]*: ([\w.+-]+)/m) {
+      display_error("Fetched description didn't contain package name");
+      exit;
+    }
+    $package = $1;
+
+    eval {
+      my $str = get_utf8($data);
+    };
+    if ($@) {
+      print STDERR "Encoding error ($@)\n";
+      print STDERR "Data: [$data]\n";
+      display_error("Encoding error retrieving data for package $package");
+      exit;
+    }
+
+    $db = DDTSS_Open_Write();
+
+    # If we already have this package in the system, overwrite untranslated...
+    # Checking for the root key added because it appeared to be missing sometimes, reason unknown
+    if ($db->get("$lang/packages/$package", $temp) == 0 and $db->get("$lang/packages/$package/data", $temp) == 0) {
+      $db->put("$lang/packages/$package/data", $data);
+    } else {
+      DDTSS_Set_Data_For_Package($db, $lang, $package, $data);
+    }
+
+    DDTSS_Log($db, "$lang/packages/$package/log", time()." fetched by $user");
+    $heading = "Fetched $package successfully";
   }
 
   if ($db->get("$lang/packages/$package/owner", $temp) == 0) {
@@ -1651,16 +1642,25 @@ sub fetch_translation {
   } else {
     $path = "translate";
   }
-  DDTSS_Log($db, "$lang/packages/$package/log", time()." fetched by $user");
 
   DDTSS_Close($db);
 
-  print $q->header(-type =>'text/html', -refresh => "5; url=$self/$path/$package"),
-        $q->start_html(-title => "DDTSS", @html_headers),
-        $q->h1("Fetched $package successfully"),
-        $q->a({-href => "$self/$path/$package"}, 'Goto translation screen'),
-        $q->end_html();
-  exit;
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'UTF-8',
+    -refresh => "5; url=$self/$path/$package"
+  );
+
+  $tt->process(
+    'fetch_description.html.tt',
+    {
+      'heading' => $heading,
+      'url' => "$self/$path/$package"
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
 }
 
 sub make_colour_diff {
