@@ -1,0 +1,49 @@
+[% USE date(format = '%Y %b %e %H:%M:%S') -%]
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <title>[% title %]</title>
+    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h1>[% heading %]</h1>
+    <table>
+        <tbody>
+            <tr><th>name</th><th>email</th><th>#trans</th><th>#reviews</th><th>lastlang</th>
+                <th>realname</th><th>isadmin</th><th>active</th><th>timestamp</th></tr>
+[%- FOREACH userinfo %]
+  [%- IF not langsel or value.lastlanguage == langsel %]
+    [%- CALL count_total(key) %]
+            <tr>
+                <td>[% key %]</td>
+                <td>[% value.email %]</td>
+                <td>[% value.counttranslations %]</td>
+                <td>[% value.countreviews %]</td>
+                <td>[% value.lastlanguage %]</td>
+                <td>[% value.realname %]</td>
+                <td>[% value.isadmin %]</td>
+                <td>[% value.active %]</td>
+                <td>[% date.format(value.timestamp) %]</td>
+            </tr>
+  [%- END %]
+[%- END %]
+            <tr>
+                <th>IP-User</th>
+                <th>[% total.ip %]</th>
+                <th>[% total.ip_trans %]</th>
+                <th>[% total.ip_review %]</th>
+                <th colspan="5"></th>
+            </tr>
+            <tr>
+                <th>login-User</th>
+                <th>[% total.login %]</th>
+                <th>[% total.login_trans %]</th>
+                <th>[% total.login_review %]</th>
+                <th colspan="5"></th>
+            </tr>
+        </tbody>
+    </table>
+    <p><a href="/ddtss/index.cgi/[% langsel %]">Go to the main screen</a></p>
+</body>
+</html>
