@@ -1,10 +1,5 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-    <title>DDTSS</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-    <meta charset="UTF-8">
-</head>
+[% title = 'DDTSS' -%]
+[% INCLUDE partials/header.html.tt %]
 <body>
     <h1>DDTSS</h1>
     <p>The DDTSS (DDTS Satellite or Debian Distributed Translation Server Satellite)

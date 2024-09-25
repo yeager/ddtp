@@ -880,7 +880,7 @@ sub translate_display {
 
   my %screen_params = (
     data => $data,
-    type => "translate",
+    template_file => 'translate.html.tt',
     pack => $package,
     msg => $msg,
     comment => $comment,
@@ -982,7 +982,7 @@ sub forexternalreview_display {
 
   my %screen_params = (
     data => $data,
-    type => 'external-review',
+    template_file => 'external_review.html.tt',
     pack => $package,
     msg => $msg,
     comment => "",
@@ -1189,7 +1189,7 @@ sub forreview_display {
 
   my %screen_params = (
     data => $data,
-    type => 'review',
+    template_file => 'review.html.tt',
     pack => $package,
     msg => $msg,
     comment => $comment,
@@ -1230,28 +1230,14 @@ sub display_translate_screen {
 
   my ($patch) = ($params{data} =~ m|^# patch http[s]?://[^/]+(/ddt\.cgi\?diff1=\d+&diff2=\d+&language=[[:alpha:]_]{2,5})|am);
 
-  my $title = "";
-  my $template_file = "";
-  if ($params{type} eq "review") {
-    $title = "Reviewing $params{pack}";
-    $template_file = "review.html.tt";
-  } elsif ($params{type} eq "translate") {
-    $title = "Translating $params{pack}";
-    $template_file = "translate.html.tt";
-  } else {
-    $title = "External Reviewing $params{pack}";
-    $template_file = "external_review.html.tt";
-  }
-
   my $out = $q->header(
     -type    => 'text/html',
     -charset => 'utf-8',
   );
   $tt->process(
-    $template_file,
+    $params{template_file},
     {
       'lang' => $lang,
-      'title' => $title,
       'package' => $params{pack},
       'headings' => \@headings,
       'msg' => $params{msg},
@@ -1850,14 +1836,6 @@ sub display_userlist {
   my $users = DDTSS_Get_Users($db);
   DDTSS_Close($db);
 
-  my $title = 'DDTSS: General user list';
-  my $heading = 'General user list';
-
-  if ($langsel) {
-    $title = "DDTSS ($langsel): User list";
-    $heading = "User list for $langsel";
-  }
-
   my %userinfo;
   my %total = (
     'ip' => 0,
@@ -1899,8 +1877,6 @@ sub display_userlist {
   $tt->process(
     'userlist.html.tt',
     {
-      'title' => $title,
-      'heading' => $heading,
       'langsel' => $langsel,
       'userinfo' => \%userinfo,
       'total' => \%total,

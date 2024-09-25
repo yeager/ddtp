@@ -1,12 +1,5 @@
-<!DOCTYPE html>
-<html lang="en-US">
-
-<head>
-    <title>DDTSS wordlist ([% lang %]) new</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-</head>
-
+[% title = "DDTSS ($lang): Wordlist" -%]
+[% INCLUDE partials/header.html.tt %]
 <body>
     <h1>DDTSS wordlist ([% lang %])</h1>
     <p>The word list below is used to help you with consistent translation of the package descriptions.

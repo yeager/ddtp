@@ -1,0 +1,7 @@
+<h1><font color="red">[% msg %]</font></h1>
+<h1>[% heading %]</h1>
+<ul>
+    [%- FOREACH h IN headings %]
+    <li><tt>[% h %]</tt></li>
+    [%- END %]
+</ul>

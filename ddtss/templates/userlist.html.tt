@@ -1,11 +1,13 @@
 [% USE date(format = '%Y %b %e %H:%M:%S') -%]
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-    <title>[% title %]</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-    <meta charset="UTF-8">
-</head>
+[% IF langsel;
+      title = "DDTSS ($langsel): User list";
+      heading = "User list for $langsel";
+   ELSE;
+      title = 'DDTSS: General user list';
+      heading = 'General user list';
+   END
+-%]
+[% INCLUDE partials/header.html.tt %]
 <body>
     <h1>[% heading %]</h1>
     <table>

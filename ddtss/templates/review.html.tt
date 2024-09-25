@@ -1,6 +1,10 @@
+[% title = "DDTSS ($lang): Reviewing $package"
+   heading = "Reviewing $package"
+   add_popup_script = 1
+-%]
 [% INCLUDE partials/header.html.tt %]
 <body onload="document.forms[0].submit.disabled=1">
-[% INCLUDE partials/title_and_headings.html.tt %]
+[% INCLUDE partials/headings.html.tt %]
 <form method="post" enctype="multipart/form-data" accept-charset="utf-8">
     [% INCLUDE partials/descriptions.html.tt %]
     [% IF can_submit == 1 %]

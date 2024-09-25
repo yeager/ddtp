@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en-US">
 <head>
-<title>DDTSS ([% lang %]): [% title %]</title>
-<link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-<script type="text/javascript">//<![CDATA[
-function popup (url) {
- fenster = window.open(url, "Popupfenster", "width=400,height=300,resizable=yes");
- fenster.focus();
- return false;
-}
-
-//]]></script>
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta charset="UTF-8">
+    <title>[% title %]</title>
+    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
+[% IF add_popup_script -%]
+    <script>
+    function popup(url) {
+      fenster = window.open(url, "Popupfenster", "width=400,height=300,resizable=yes");
+      fenster.focus();
+      return false;
+    }
+    </script>
+[% END -%]
 </head>
