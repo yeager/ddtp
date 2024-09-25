@@ -68,18 +68,18 @@ sub DDTSS_Get_Untranslated {
   return [ map { [ $_->[1], $_->[0], $_->[2] ] } sort { $b->[0] <=> $a->[0] } @todo ];
 }
 
-# Get list of untranslated packages
+# Get information about users
 sub DDTSS_Get_Users {
   my $db = shift;
   
-  my ($key,$value);
-  my @todo;
+  my @userinfo;
   
-  ddtss_match( $db, "aliases/", sub {
-    my ($key,$value) = @_;
-    push @todo, [$key, $value];
-  }, "^aliases/" );
-  return [ map { [ $_->[0], $_->[1] ] } sort { $b->[0] <=> $a->[0] } @todo ];
+  ddtss_match($db, "aliases/", sub {
+    my ($key, $value) = @_;
+    push @userinfo, [$key, $value];
+  });
+  
+  return \@userinfo;
 }
 
 # Get list of packages for review
