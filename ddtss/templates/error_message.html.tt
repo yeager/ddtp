@@ -1,16 +1,8 @@
-<!DOCTYPE html>
-<html lang="en-US">
-
-<head>
-    <title>DDTSS Error</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-</head>
-
+[% title = 'DDTSS Error' -%]
+[% INCLUDE partials/header.html.tt %]
 <body>
     <h1>[% error_title %]</h1>
     <p>[% error_message %]</p>
     <p><a href="../">Go back to the main screen</a></p>
 </body>
-
 </html>

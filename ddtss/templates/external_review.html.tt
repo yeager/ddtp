@@ -1,6 +1,9 @@
+[% title = "DDTSS ($lang): External Reviewing $package"
+   heading = "External Reviewing $package"
+-%]
 [% INCLUDE partials/header.html.tt %]
 <body onload="document.forms[0].submit.disabled=1">
-[% INCLUDE partials/title_and_headings.html.tt %]
+[% INCLUDE partials/headings.html.tt %]
 <form method="post" enctype="multipart/form-data" accept-charset="utf-8">
     [% INCLUDE partials/descriptions.html.tt %]
     <h5>Name and EMail-Address</h5>

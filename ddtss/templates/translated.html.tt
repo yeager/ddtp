@@ -1,11 +1,5 @@
-<!DOCTYPE html>
-<html lang="en-US">
-
-<head>
-    <title>DDTSS ([% lang %]): Reviewing log</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-</head>
+[% title = "DDTSS ($lang): Reviewing log" -%]
+[% INCLUDE partials/header.html.tt %]
 <body>
     <h1>Log of translation submission</h1>
     <pre>[% log %]</pre>

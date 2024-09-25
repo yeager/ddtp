@@ -1,10 +1,5 @@
-<!DOCTYPE html>
-<html lang="en-US">
-<head>
-    <title>DDTSS: Messenger</title>
-    <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
-    <meta charset="UTF-8">
-</head>
+[% title = 'DDTSS: Messenger' -%]
+[% INCLUDE partials/header.html.tt %]
 <body>
     <h1>[% heading %]</h1>
     [% IF compose %]
