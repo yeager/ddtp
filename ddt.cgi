@@ -244,7 +244,7 @@ if (param('desc_id') and not param('language') and not param('getuntrans') and n
 	while(($description_id2,$active) = $sth->fetchrow_array) {
 		if ($description_id2 ne $description_id) {
 			print "Description: <a href=\"ddt.cgi?desc_id=$description_id2\">$description_id2</a> \n";	
-			print "<a href=\"ddt.cgi?diff1=$description_id&diff2=$description_id2\">patch</a><br>\n";
+			print "<a href=\"ddt.cgi?diff1=$description_id2&diff2=$description_id\">patch</a><br>\n";
 
 			if ($active) {
 				print "This Description is active<br>";
