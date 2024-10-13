@@ -158,6 +158,95 @@ sub extract_tag_milestones {
 	return ($number_of_rows, @splittags);
 }
 
+# Determines whether description changes are insignificant,
+# in which case a translation of the previous version of the description can be used.
+sub is_minor_changes {
+	my ($old, $new) = @_;
+	my ($stripped_old, $stripped_new, $indent_old, $indent_new, $text_old, $text_new, @par_sep_old, @par_sep_new);
+
+	$stripped_old = $old =~ s/\s+//gr;
+	$stripped_new = $new =~ s/\s+//gr;
+
+	if (lc($stripped_old) ne lc($stripped_new)) { return 0 };
+
+	# compare lists
+	# here content means a lowercase version without whitespace characters
+	# possible cases:
+	# * indentation is the same, content of indented lines is the same — minor changes
+	# * indentation is the same, content of indented lines is different — major changes
+	#   this is possible, for example, when a line was indented without adding a list
+	#   item marker, and an indent of another line without a list item marker was removed
+	# * indentation is different, content of indented lines is different — major changes
+	# * indentation is different, content of indented lines is the same — major changes
+	#   this could mean that the indentation level or line breaks or both were changed,
+	#   and it is difficult to determine whether only line breaks were changed or also
+	#   the indentation level, so both types of changes are considered significant
+	while ($old =~ /^( {2,})(.+)/gm) {
+		$indent_old .= "$1*";
+		$text_old .= $2 =~ s/\s+//gr;
+	}
+
+	while ($new =~ /^( {2,})(.+)/gm) {
+		$indent_new .= "$1*";
+		$text_new .= $2 =~ s/\s+//gr;
+	}
+
+	if (($indent_old ne $indent_new) or (lc($text_old) ne lc($text_new))) { return 0 };
+
+	# compare the number of paragraph separators
+	# even if the previous tests are passed,
+	# descriptions may have different numbers of paragraphs,
+	# so check that too
+	@par_sep_old = $old =~ /^ \.$/gm;
+	@par_sep_new = $new =~ /^ \.$/gm;
+
+	if (scalar(@par_sep_old) != scalar(@par_sep_new)) { return 0 };
+
+	return 1;
+}
+
+# Copies a translation of one description to another.
+sub copy_translation {
+	my ($old_description_id, $description_id, $old_description, $description) = @_;
+
+	eval {
+		$dbh->do("
+			INSERT INTO translation_tb (description_id, translation, language)
+			SELECT ?, translation, language FROM translation_tb
+			WHERE description_id = ?",
+			undef, $description_id, $old_description_id);
+		# is_minor_changes() compares the number of paragraphs,
+		# so it is unnecessary to compare the size of parts_md5 arrays
+		my (@old_parts_md5, @new_parts_md5);
+		my @parts = desc_to_parts($old_description);
+		foreach (@parts) {
+			push @old_parts_md5, get_md5_hex($_);
+		}
+		@parts = desc_to_parts($description);
+		foreach (@parts) {
+			push @new_parts_md5, get_md5_hex($_);
+		}
+		foreach (0..$#old_parts_md5) {
+			# this check is not enough
+			# there is a possibility that a translation of a new part is already
+			# in the database, so the SQL statement has "ON CONFLICT DO NOTHING"
+			if ($old_parts_md5[$_] ne $new_parts_md5[$_]) {
+				$dbh->do("
+					INSERT INTO part_tb (part_md5, part, language)
+					SELECT ?, part, language FROM part_tb
+					WHERE part_md5 = ?
+					ON CONFLICT DO NOTHING",
+					undef, $new_parts_md5[$_], $old_parts_md5[$_]);
+			}
+		}
+		$dbh->commit;
+	};
+	if ($@) {
+		warn "Packages2db.pl: failed to copy a translation of the description with ID $old_description_id to the description with ID $description_id: $@";
+		$dbh->rollback;
+	}
+}
+
 sub scan_packages_file {
 	my ($filename, $distribution, $description_en) = @_;
 
@@ -169,15 +258,17 @@ sub scan_packages_file {
 	my @parts_values = ();
 	my @active_ids = ();
 
-	sub get_old_description_id {
-		my $package= shift(@_);
+	sub get_old_description {
+		my $package = shift;
 
-		my $old_description_id;
-
-		my $sth = $dbh->prepare("SELECT description_id from package_version_tb where package=? order by description_id DESC LIMIT 1");
+		my $sth = $dbh->prepare("
+			SELECT description_id, description
+			FROM package_version_tb JOIN description_tb USING (description_id)
+			WHERE package_version_tb.package = ?
+			ORDER BY description_id DESC LIMIT 1");
 		$sth->execute($package);
-		($old_description_id) = $sth->fetchrow_array;
-		return $old_description_id;
+		my ($old_description_id, $old_description) = $sth->fetchrow_array;
+		return $old_description_id, $old_description;
 	}
 
 	sub get_description_tag_id {
@@ -222,7 +313,7 @@ sub scan_packages_file {
 	while (<PACKAGES>) {
 		if ($_=~/^$/) {
 			my $description_orig=$description;
-			my @oldtranslang;
+			my ($old_description_id, $old_description, @oldtranslang);
 			undef $description_id;
 			eval {
 				if (!defined($descr_md5)) {
@@ -251,7 +342,7 @@ sub scan_packages_file {
 					$dbh->do("UPDATE description_tb SET prioritize = ?, package = ?, source = ? WHERE description_id = ? AND CASE WHEN package = ? THEN prioritize <> ? ELSE prioritize < ? END", undef,
 								$prioritize, $package, $source, $description_id, $package, $prioritize, $prioritize );
 				} else {
-					my $old_description_id=get_old_description_id($package);
+					($old_description_id, $old_description) = get_old_description($package);
 					if ($old_description_id) {
 						print "   changed description from $package ($source)\n" ;
                         # search for translations of the old description:
@@ -266,15 +357,17 @@ sub scan_packages_file {
 					if( $descr_md5 ne get_md5_hex($description_orig) ) {
 						die "  skipped package $package ($source), description doesn't match md5 ($descr_md5)";
 					}
-					$dbh->do("
+					my $sth = $dbh->prepare("
 						WITH t AS (
 							INSERT INTO description_tb (description_md5, description, package, source, prioritize)
 							VALUES (?,?,?,?,?)
 							RETURNING description_id
 						)
 						INSERT INTO description_tag_tb (description_id, tag, date_begin, date_end)
-						SELECT description_id, ?, CURRENT_DATE, CURRENT_DATE FROM t;",
-						undef, $descr_md5, $description, $package, $source, $prioritize, $distribution);
+						SELECT description_id, ?, CURRENT_DATE, CURRENT_DATE FROM t
+						RETURNING description_id");
+					$sth->execute($descr_md5, $description, $package, $source, $prioritize, $distribution);
+					$description_id = $sth->fetch()->[0];
 					print "   add new description from $package ($source) with prio $prioritize\n" ;
 				}
 				$dbh->commit;   # commit the changes if we get this far
@@ -303,6 +396,9 @@ sub scan_packages_file {
 				}
 				if ($#oldtranslang >= 0) {
 					insert_oldtranslang_into_description_milestone_tb($description_id, @oldtranslang);
+					if (is_minor_changes($old_description, $description)) {
+						copy_translation($old_description_id, $description_id, $old_description, $description);
+					}
 				}
 			}
 			if (($description_id) and ($distribution eq 'sid')) {
