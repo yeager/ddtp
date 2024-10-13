@@ -1,0 +1,182 @@
+[% USE date(format = '%e %b %Y %H:%M:%S') -%]
+[% title = "DDTSS ($lang)"
+   add_popup_script = 1
+-%]
+[% INCLUDE partials/header.html.tt %]
+<body>
+    <h1>DDTSS for [% lang %]</h1>
+    <p>The DDTSS is a queue-based system. New translations are automatically fetched only
+       when there are only a few pending translation. Translations will only be sent off
+       after they have received a certain amount of review. New translations will be fetched
+       in priority order, so the goal is to get your priority numbers as low as possible!</p>
+    <p>The rate of getting new descriptions to translate is not automatic.
+       If you find you keep running low on things to translate, contact the
+       <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a> or
+       <a href="https://salsa.debian.org/l10n-team/ddtp/-/issues">open an issue</a> to increase it.</p>
+    <p><a href="https://www.debian.org/international/l10n/ddtp#rules">Common translation rules</a></p>
+    <div class="messages">
+        <h3>Project-Messages ([% total_project_messages %]): <span class="help" title="Messages for the DDTP">?</span></h3>
+[% IF is_admin -%]
+        <a href="[% realself %]/messagetoproject" onclick="return popup(this.href)">(Write a new project message)</a><br>
+[% END -%]
+[% IF project_messages.empty -%]
+        None
+[% ELSE -%]
+        <ul>
+  [%- FOREACH msg IN project_messages %]
+            <li>(<a href="[% realself %]/messageto/[% msg.userfrom %]" onclick="return popup(this.href)">[% msg.userfrom %]</a>):
+                [% date.format(msg.timestamp) %]
+                [% IF is_admin %]<a href="[% realself %]/delprojectmessage/[% total_project_messages - loop.count %]">DEL</a>[% END %]<br>
+                <b>[% msg.message %]</b></li>
+  [%- END %]
+        </ul>
+[% END -%]
+    </div>
+    <div class="messages">
+        <h3>[% lang %]-Team-Messages ([% total_team_messages %]): <span class="help" title="Messages from your language team">?</span></h3>
+[% IF is_admin -%]
+        <a href="[% realself %]/messagetoteam/[% lang %]" onclick="return popup(this.href)">(Write a new team message)</a><br>
+[% END -%]
+[% IF team_messages.empty -%]
+        None
+[% ELSE -%]
+        <ul>
+  [%- FOREACH msg IN team_messages %]
+            <li>(<a href="[% realself %]/messageto/[% msg.userfrom %]" onclick="return popup(this.href)">[% msg.userfrom %]</a>):
+                [% date.format(msg.timestamp) %]
+                [% IF is_admin %]<a href="[% realself %]/delteammessage/[% total_team_messages - loop.count %]">DEL</a>[% END %]<br>
+                <b>[% msg.message %]</b></li>
+  [%- END %]
+        </ul>
+[% END -%]
+    </div>
+[% IF requirelogin -%]
+    <p>Note: this language requires a login to do edits. Please sign up to the
+       language mailing list to learn the procedures before doing anything.</p>
+[% END -%]
+    <table>
+        <tr>
+            <td class="left_col">
+                <div class="untranslated">
+                    <h2>Pending translation ([% untranslated.size %]) <span class="help" title="List of descriptions needing translation.
+When you select a description, it will be locked for you for 15 minutes.">?</span></h2>
+[% IF can_translate and forreview.size > 15 -%]
+                    <p><b>The number of translations pending review has gotten quite large.<br>
+                       Consider reviewing some translations first.</b></p>
+[% END -%]
+[% IF untranslated.empty -%]
+                    <p>None</p>
+[% ELSE -%]
+                    <ol>
+  [%- FOREACH pkg IN untranslated %]
+                        <li><a href="translate/[% pkg.name %]">[% pkg.name %]</a> (priority [% pkg.priority; ", busy" IF pkg.is_busy %])</li>
+  [%- END %]
+                    </ol>
+[% END -%]
+[% IF can_translate %]
+  [%- IF minuntranslated > 0 -%]
+                    <p><a href="fetch">Fetch new description</a></p>
+  [%- END %]
+                    <h4>Fetch specific description <span class="help" title="Get a specific description to translate.
+Normally it won't fetch descriptions already translated, use force to override.">?</span></h4>
+                    <form method="post" action="fetch">
+                        <input type="text" name="package">
+                        <input type="checkbox" id="force" name="force" value="yes">
+                        <label for="force">Force fetching even if not untranslated</label>
+                    </form>
+[% END -%]
+                </div>
+                <div class="forreview">
+                    <h2>Pending review ([% forreview.size %]) <span class="help" title="List of translations that need review.
+Note: it may ask you review something you already reviewed.
+This is because someone has changed it.">?</span></h2>
+[% IF forreview.empty -%]
+                    <p>None</p>
+[% ELSE -%]
+                    <ol>
+  [%- FOREACH pkg IN forreview %]
+                        <li><a href="forreview/[% pkg.name %]?[% pkg.timestamp %]">[% pkg.name %]</a>[% pkg.review_info %]</li>
+  [%- END %]
+                    </ol>
+[% END -%]
+                </div>
+            </td>
+            <td class="right_col">
+                <div class="infobox">
+                    <h2>About you <span class="help" title="About your account, some stats,....">?</span></h2>
+                    <ul>
+                        <li>Real name: [% realname %]</li>
+                        <li>Account: [% user %]</li>
+[% IF logged_in -%]
+                        <li>Status: logged in (<a href="[% realself %]/logout">Logout</a>)</li>
+[% ELSE -%]
+                        <li>Status: not logged in (<a href="[% realself %]/login">Login</a>)</li>
+[% END -%]
+[% IF is_admin -%]
+                        <li><a href="[% realself %]/userlist/[% lang %]">Teamlist</a></li>
+                        <li><a href="[% realself %]/teamconfig/[% lang %]">Team configuration</a></li>
+[% END -%]
+                        <li>Translations: [% counttranslations %]</li>
+                        <li>Reviews: [% countreviews %]</li>
+                    </ul>
+                </div>
+                <div class="messages">
+                    <h2>Messages for you ([% total_private_messages %]) <span class="help" title="Messages from other users for you">?</span></h2>
+[% IF private_messages.empty -%]
+                    None
+[% ELSE -%]
+                    <ul>
+  [%- FOREACH msg IN private_messages %]
+                        <li>(<a href="[% realself %]/messageto/[% msg.userfrom %]" onclick="return popup(this.href)">[% msg.userfrom %]</a>):
+                            [% date.format(msg.timestamp) %]
+                            <a href="[% realself %]/delmessage/[% total_private_messages - loop.count %]">DEL</a><br>
+                            <b>[% msg.message %]</b></li>
+  [%- END %]
+                    </ul>
+[% END -%]
+                </div>
+                <div class="reviewed">
+                    <h2>Reviewed by you ([% reviewed.size %]) <span class="help" title="List of translations you have already reviewed.
+You can still make changes though.">?</span></h2>
+[% IF reviewed.empty -%]
+                    None
+[% ELSE -%]
+                    <ol>
+  [%- FOREACH pkg IN reviewed %]
+                        <li><a href="forreview/[% pkg.name %]?[% pkg.timestamp %]">[% pkg.name %]</a>[% pkg.review_info %]</li>
+  [%- END %]
+                    </ol>
+[% END -%]
+                </div>
+                <div class="translated">
+                    <h2>Recently translated ([% translated.size %]) <span class="help" title="Logs from the DDTS of translation recently sent.
+If it says (check) review the log and resend if necessary">?</span></h2>
+[% IF translated.empty -%]
+                    None
+[% ELSE -%]
+                    <ol>
+  [%- FOREACH pkg IN translated %]
+                        <li><a href="translated/[% lang %]/logs/[% pkg.timestamp %]/[% pkg.name %]">[% pkg.name %]</a>
+                            ([% pkg.state %]) [% date.format(pkg.timestamp) %]</li>
+  [%- END %]
+                    </ol>
+[% END -%]
+                </div>
+            </td>
+        </tr>
+    </table>
+    <p>
+       <a href="[% realself %]/[% lang %]">Refresh</a>
+       <a href="[% realself %]/xx">Another language</a>[%# Illegal language triggers selection page %]
+       <a href="/ddt.cgi?allpreviouslytranslatedpackages=[% lang %]">Previously translated packages</a>
+       <a href="wordlist">Wordlist</a>
+       <a href="https://www.debian.org/international/l10n/ddtp">DDTP documentation</a>
+[% IF logged_in -%]
+       Logged in as [% user %]
+[% ELSE -%]
+       <a href="[% realself %]/login">Login</a>
+       <a href="[% realself %]/createlogin">Create Login</a>
+[% END -%]
+    </p>
+</body>
+</html>

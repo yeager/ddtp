@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <title>[% title %]</title>
+[% IF base_url -%]
+    <base href="[% base_url %]">
+[% END -%]
     <link rel="stylesheet" type="text/css" href="/ddtss/ddtss.css">
 [% IF add_popup_script -%]
     <script>

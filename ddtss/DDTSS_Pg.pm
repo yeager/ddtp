@@ -1,5 +1,4 @@
 #use strict;
-use POSIX qw(strftime);
 use Pg_BDB;
 use open ':encoding(UTF-8)';
 use Data::Dumper;
@@ -51,21 +50,25 @@ sub DDTSS_Get_Untranslated {
   my $db = shift;
   my $lang = shift;
   my $user = shift;
-  
-  my ($key,$value);
-  my @todo;
-  
-  ddtss_match( $db, "$lang/packages/", sub {
-    my ($key,$value) = @_;
+
+  my @untranslated;
+
+  ddtss_match($db, "$lang/packages/", sub {
+    my ($key, $value) = @_;
     return unless $key =~ m,^$lang/packages/([\w.+-]+)$,;
     my $package = $1;
     return unless $value =~ /^untranslated,(\d+)/;
     my $prio = $1;
-    
-    my $lock = DDTSS_IsLocked( $db, "$lang/packages/$package", $user );
-    push @todo, [$prio, $package, $lock];
-  }, "^$lang/packages/([\\w.+-]+)\$" );
-  return [ map { [ $_->[1], $_->[0], $_->[2] ] } sort { $b->[0] <=> $a->[0] } @todo ];
+
+    my $lock = DDTSS_IsLocked($db, "$lang/packages/$package", $user);
+    push @untranslated, [$prio, $package, $lock];
+  }, "^$lang/packages/([\\w.+-]+)\$");
+
+  @untranslated = map {
+    { 'priority' => $_->[0], 'name' => $_->[1], 'is_busy' => $_->[2] }
+  } sort { $b->[0] <=> $a->[0] } @untranslated;
+
+  return \@untranslated;
 }
 
 # Get information about users
@@ -87,8 +90,8 @@ sub DDTSS_Get_ForReview {
   my $db = shift;
   my $lang = shift;
   my $user = shift;
-  
-  my @todo;
+
+  my @for_review;
   ddtss_match( $db, "$lang/packages/", sub {
     return unless $_[0] =~ m,^$lang/packages/([\w.+-]+)$,;
     my $package = $1;
@@ -123,9 +126,14 @@ sub DDTSS_Get_ForReview {
         $reviewable = 1;
       }
     }
-    push @todo, [$package,$str,$reviewable,$timestamp];
+    push @for_review, [$package, $str, $reviewable, $timestamp];
   }, "^$lang/packages/([\\w.+-]+)\$" );
-  return [ sort { $a->[3] cmp $b->[3] } @todo ];
+
+  @for_review = map {
+    { 'name' => $_->[0], 'review_info' => $_->[1], 'is_reviewable' => $_->[2], 'timestamp' => $_->[3] }
+  } sort { $a->[3] cmp $b->[3] } @for_review;
+
+  return \@for_review;
 }
 
 # Given a package name, find the key in the database that represents the untranslated description
@@ -260,21 +268,49 @@ sub DDTSS_Get_Translated {
   my $db = shift;
   my $lang = shift;
 
-  my @trans;
+  my @translated;
   my $state;
-  my $timestamp;
   my $dbh = $db->{dbh};
   my $sth = $dbh->prepare("SELECT EXTRACT(EPOCH FROM timestamp), package, log FROM completed_translation_logs WHERE lang = ? ORDER BY timestamp DESC LIMIT 20", {});
   $sth->execute($lang);
 
   while (my $row = $sth->fetchrow_arrayref) {
     $state = ($row->[2] =~ /add the translation in the db/) ? "ok" : "check";
-    push @trans, [ $state, $row->[0], strftime( "%a %b %e %H:%M:%S %Y", localtime $row->[0]), $row->[1]];
+    push @translated, { 'timestamp' => $row->[0], 'name' => $row->[1], 'state' => $state };
   }
 
-  return \@trans;  
+  return \@translated;
 }
 
+sub DDTSS_Get_Messages {
+  my $db = shift;
+  my $key = shift;
+  my $num_messages = shift; # number of recent messages to get, if omitted, get all messages
+
+  my $s_messages;
+  $db->get($key, $s_messages);
+  $s_messages ||= '';
+  for ($s_messages) {
+    s/&/&amp;/g;
+    s/</&lt;/g;
+    s/>/&gt;/g;
+    s/"/&quot;/g;
+    s/'/&#39;/g;
+    s/(\r?\n)/<br>$1/g;
+  }
+  my @messages = split(/~,~/, $s_messages);
+  my $total_messages = scalar(@messages);
+  @messages = reverse(@messages);
+  if ($num_messages) {
+    @messages = splice(@messages, 0, $num_messages);
+  }
+  @messages = map {
+    my ($userfrom, $timestamp, $message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/s);
+    {'userfrom' => $userfrom, 'timestamp' => $timestamp, 'message' => $message};
+  } @messages;
+
+  return \@messages, $total_messages;
+}
 
 # Looks for Description-<lang>.<encoding>: and recodes that to utf8
 sub DDTSS_Recode {

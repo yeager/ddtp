@@ -545,191 +545,88 @@ sub help {
 sub main_display {
   my $db = DDTSS_Open_Read();
 
-  if (not DDTSS_Check_Valid_Language($db,$lang)) {
+  if (not DDTSS_Check_Valid_Language($db, $lang)) {
     DDTSS_Close($db);
-    display_langlist(); 
+    display_langlist();
     return;
   }
 
-  my $untranslated = DDTSS_Get_Untranslated($db,$lang,$user);
-  my $forreview = DDTSS_Get_ForReview($db,$lang,$user);
-  my $translated = DDTSS_Get_Translated($db,$lang);
-
-  my $counttranslations=0;
-  $db->get("aliases/$user/counttranslations", $counttranslations);
-  my $countreviews=0;
-  $db->get("aliases/$user/countreviews", $countreviews);
-  my $realname="";
-  $db->get("aliases/$user/realname", $realname);
+  my $untranslated = DDTSS_Get_Untranslated($db, $lang, $user);
+  my $forreview = DDTSS_Get_ForReview($db, $lang, $user);
+  my $translated = DDTSS_Get_Translated($db, $lang);
 
   # Split into reviewed and unreviewed (by the user ofcourse)
-  my $reviewed = [ grep { not $_->[2] } @$forreview ];
-  $forreview = [ grep { $_->[2] } @$forreview ];
+  my $reviewed = [ grep { not $_->{'is_reviewable'} } @$forreview ];
+  $forreview = [ grep { $_->{'is_reviewable'} } @$forreview ];
 
-  my $s_messages = "";
-  $db->get("aliases/$user/messages", $s_messages);
-  $s_messages = $q->escapeHTML($s_messages);
-  $s_messages =~ s/\n/<br>/g;
-  my @messages = split (/~,~/, $s_messages);
+  my $counttranslations;
+  $db->get("aliases/$user/counttranslations", $counttranslations);
+  $counttranslations ||= 0;
+  my $countreviews;
+  $db->get("aliases/$user/countreviews", $countreviews);
+  $countreviews ||= 0;
+  my $realname;
+  $db->get("aliases/$user/realname", $realname);
+  $realname ||= '';
 
-  my $s_teammessages = "";
-  $db->get("$lang/messages", $s_teammessages);
-  $s_teammessages = $q->escapeHTML($s_teammessages);
-  $s_teammessages =~ s/\n/<br>/g;
-  my @teammessages = split (/~,~/, $s_teammessages);
+  my ($private_messages, $total_private_messages) = DDTSS_Get_Messages($db, "aliases/$user/messages");
+  my ($team_messages, $total_team_messages) = DDTSS_Get_Messages($db, "$lang/messages", 5);
+  my ($project_messages, $total_project_messages) = DDTSS_Get_Messages($db, "messages", 5);
 
-  my $s_projectmessages = "";
-  $db->get("messages", $s_projectmessages);
-  $s_projectmessages = $q->escapeHTML($s_projectmessages);
-  $s_projectmessages =~ s/\n/<br>/g;
-  my @projectmessages = split(/~,~/, $s_projectmessages);
-  
-  my $requirelogin = 0;
-  my $minuntranslated = 5;
+  my ($requirelogin, $minuntranslated);
   $db->get("$lang/config/requirelogin", $requirelogin);
+  $requirelogin ||= 0;
   $db->get("$lang/config/minuntranslated", $minuntranslated);
+  $minuntranslated ||= 5;
+  my $can_translate = (not $requirelogin or $logged_in);
 
   # We're looking at the untranslated packages. They're either busy, or not
   # busy. What we want to do is trigger an extra output if the number of
   # *not* busy translations is less than minuntranslated.
-  
+
   # So we test if "minuntranslated - not busy packages > 0"
-  $minuntranslated -= scalar(map { not $_->[2] } @$untranslated);
+  $minuntranslated -= scalar(grep { not $_->{'is_busy'} } @$untranslated);
+
   DDTSS_Close($db);
-  
-  print $q->header(-type =>'text/html', -charset => "UTF-8", -refresh => "240; url=$self", -expires => '+10s', -cookie => $usercookie),
-        $q->start_html(-title => "DDTSS ($lang)", @html_headers, -xbase => "$http_proto://$http_host$self/");
 
-  print $q->h1("DDTSS for $lang");
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'UTF-8',
+    -expires => '+10s',
+    -refresh => "240; url=$self",
+    -cookie  => $usercookie
+  );
 
-  print "<div class='messages'>\n",$q->h3("Project-Messages (".scalar(@projectmessages)."):", help("Messages for the DDTP"));
-  print $q->a({href=>"$realself/messagetoproject", onclick=>"return popup(this.href)"}, "(Write a new project message)" ),'<br/>' if ($is_admin);
-  @projectmessages=reverse (@projectmessages);
-  my $msg_count=scalar(@projectmessages);
-  @projectmessages=(splice (@projectmessages,0,5));
-  print scalar(@projectmessages)
-          ? $q->ul(map { 
-              my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
-	      $msg_count--;
-              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin) ? $q->a( {href=>"$realself/delprojectmessage/$msg_count"}, "DEL" ) : "" ),"<br/>",$q->b($message));
-            } (@projectmessages) )
-          : "None",
-        "</div>\n";
+  $tt->process(
+    'main.html.tt',
+    {
+      'base_url' => "$http_proto://$http_host$self/",
+      'realself' => $realself,
+      'lang' => $lang,
+      'logged_in' => $logged_in,
+      'requirelogin' => $requirelogin,
+      'can_translate' => $can_translate,
+      'is_admin' => $is_admin,
+      'realname' => $realname,
+      'user' => $user,
+      'counttranslations' => $counttranslations,
+      'countreviews' => $countreviews,
+      'private_messages' => $private_messages,
+      'team_messages' => $team_messages,
+      'project_messages' => $project_messages,
+      'total_private_messages' => $total_private_messages,
+      'total_team_messages' => $total_team_messages,
+      'total_project_messages' => $total_project_messages,
+      'minuntranslated' => $minuntranslated,
+      'untranslated' => $untranslated,
+      'forreview' => $forreview,
+      'reviewed' => $reviewed,
+      'translated' => $translated,
+    },
+    \$out
+  ) or die $tt->error;
 
-  if (not $logged_in) { 
-    print $q->p($q->b("Please login... Only with a login, you can use all features! Go to " . 
-             $q->a({-href => "$realself/login"}, "Login")
-	  ));
-  };
-  print $q->p("The DDTSS is a queue-based system. New translations are automatically fetched only when there are only a few pending translation. Translations will only be sent off after they have received a certain amount of review. New translations will be fetched in priority order, so the goal is to get your priority numbers as low as possible!");
-  print $q->p("The rate of getting new descriptions to translate is not automatic. If you find you keep running low on things to translate, contact the", $q->a( {-href => "mailto:debian-i18n\@lists.debian.org"}, "debian-i18n mailing list" ), " or ", $q->a( {-href => "https://salsa.debian.org/l10n-team/ddtp/-/issues"}, "open an issue" )." to increase it.");
-  print $q->p( $q->a({-href => 'http://www.debian.org/international/l10n/ddtp#rules'}, "Common translation rules") );
-
-  print "<div class='messages'>\n",
-        $q->h3("$lang-Team-Messages (".scalar(@teammessages)."):", help("Messages from your language team"));
-  print $q->a( {href=>"$realself/messagetoteam/$lang", onclick=>"return popup(this.href)"}, "(Write a new team message)" ),'<br/>' if ($is_admin);
-  @teammessages=reverse (@teammessages);
-  $msg_count=scalar(@teammessages);
-  @teammessages=(splice (@teammessages,0,5));
-  print scalar(@teammessages)
-          ? $q->ul(map { 
-              my ($userfrom,$timestamp,$message) = ($_ =~ /\((\w+)(?:,([0-9]+))?\):(.*)/); 
-	      $msg_count--;
-              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ",(($is_admin)
-	      ? $q->a( {href=>"$realself/delteammessage/$msg_count"}, "DEL" ) : "" ),"<br/>",$q->b($message));
-            } (@teammessages) )
-          : "None",
-        "</div>\n";
-
-  if ($requirelogin) {
-    print $q->p( "Note: this language requires a login to do edits. Please sign up to the language mailing list to learn the procedures before doing anything." );
-  }
-  my $extra = "";
-  if ((not $requirelogin or $logged_in) and $minuntranslated > 0) {
-    $extra = $q->br().$q->a( {href=>"fetch"}, "Fetch new description" );
-  }
-  print $q->start_table(),
-        $q->col( { -width => '60%' }) ,
-        $q->col( { -width => '40%' }) ;
-  print "<tr><td valign='top' >\n";
-  print "<div class='untranslated'>\n",
-        $q->h2("Pending translation (".scalar(@$untranslated).") ", help("List of descriptions needing translation.\nWhen you select a description, it will be locked for you for 15 minutes.")),
-        (scalar(@$forreview) > 15 ? $q->b("The number of translations pending review has gotten quite large.<br/>Consider reviewing some translations first.") : ""),
-        (scalar(@$untranslated) 
-          ? $q->ol(map { $q->li( $q->a({href=>"translate/$_->[0]"}, $_->[0]), " (priority $_->[1]".($_->[2]?", busy":"").")") } @$untranslated)
-          : "None"),
-        $extra,
-        "</div>\n";
-  if (not $requirelogin or $logged_in) {
-    print $q->h4("Fetch specific description",help("Get a specific description to translate.\nNormally it won't fetch descriptions already translated, use force to override.")),
-          $q->start_form( { -method => 'post', -action => "$self/fetch" } ),
-          $q->input( { -type => 'text', -name => 'package' } ),
-          $q->checkbox( -id => 'force', -name => 'force', -value => 'yes', -label => ''), $q->label( { "-for" => 'force' }, 'Force fetching even if not untranslated' ),
-          $q->end_form();
-  }
-  print "<div class='forreview'>\n",
-        $q->h2("Pending review (".scalar(@$forreview).") ", help("List of translations that need review.\nNote: it may ask you review something you already reviewed.\nThis is because someone has changed it.")),
-        (scalar(@$forreview)
-          ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$forreview)
-          : "None"),
-        "</div>\n";
-  print "</td><td valign='top' >\n";
-  print "<div class='infobox'>\n",
-        $q->h2("About you", help("About your account, some stats,....")),
-	"<ul>\n";
-  print	$q->li( "Real name: ".$realname);
-  print	$q->li( "Account: ".$user);
-  print	$q->li( "Status: logged in (" . $q->a({-href => "$realself/logout"}, "Logout") . ")") if ($logged_in);
-  print	$q->li( "Status: not logged in (" . $q->a({-href => "$realself/login"}, "Login") . ")") if (not $logged_in);
-  print	$q->li( $q->a({-href => "$realself/userlist/$lang"}, "Teamlist") ) if ($is_admin);
-  print	$q->li( $q->a({-href => "$realself/teamconfig/$lang"}, "Team configuration") ) if ($is_admin);
-  print	$q->li( "Translations: $counttranslations");
-  print	$q->li( "Reviews: $countreviews");
-  print	"</ul>\n",
-        "</div>\n";
-  print "<div class='messages'>\n",
-        $q->h2("Messages for you (".scalar(@messages).") ", help("Messages from other users for you"));
-  @messages=reverse (@messages);
-  $msg_count=scalar(@messages);
-  print scalar(@messages)
-          ? $q->ul(map { 
-	      my ($userfrom,$timestamp,$message) = ($_ =~ /\(([\w]+)(?:,([0-9]+))?\):(.*)/); 
-	      $msg_count--;
-              $q->li( "(".$q->a( {href=>"$realself/messageto/$userfrom", onclick=>"return popup(this.href)"}, "$userfrom" )."): ".localtime($timestamp)." ".$q->a( {href=>"$realself/delmessage/$msg_count"}, "DEL" )."<br/>",$q->b($message));
-	    } @messages )
-          : "None",
-        "</div>\n";
-  print "<div class='reviewed'>\n",
-        $q->h2("Reviewed by you (".scalar(@$reviewed).") ", help("List of translations you have already reviewed.\nYou can still make changes though.")),
-        (scalar(@$reviewed)
-          ? $q->ol(map { $q->li( $q->a({href=>"forreview/$_->[0]?$_->[3]"}, $_->[0]), $_->[1]) } @$reviewed)
-          : "None"),
-        "</div>\n";
-  print "<div class='translated'>\n",
-        $q->h2("Recently translated (".scalar(@$translated).") ", help("Logs from the DDTS of translation recently sent.\nIf it says (check) review the log and resend if necessary")),
-        (scalar(@$translated)
-          ? $q->ol(map { $q->li( $q->a({href=>"translated/$lang/logs/$_->[1]/$_->[3]"}, $_->[3]), "($_->[0]) $_->[2]") } @$translated)
-          : "None"),
-        "</div>\n";
-  print "</td></tr>\n";
-  print $q->end_table();
-  print $q->a({-href => $self}, 'Refresh'),
-        " ",
-        $q->a({-href => "$realself/xx"}, "Another language"),  # Illegal language triggers selection page
-        " ",
-        $q->a({-href => "$self/wordlist"}, "Wordlist"), 
-        " ",
-        $q->a({-href => 'http://www.debian.org/international/l10n/ddtp'}, "DDTP documentation");
-  if (not $logged_in) {
-    print " ".
-           $q->a({-href => "$realself/login"}, "Login").
-           " ".
-           $q->a({-href => "$realself/createlogin"}, "Create Login");
-  } else {
-    print " ".
-           "Logged in as $user";
-  }
-  print $q->end_html;
+  print $out;
 }
 
 sub goto_main_display {
