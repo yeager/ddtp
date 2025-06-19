@@ -13,7 +13,7 @@
     <table>
         <tbody>
             <tr><th>name</th><th>email</th><th>#trans</th><th>#reviews</th><th>lastlang</th>
-                <th>realname</th><th>isadmin</th><th>active</th><th>timestamp</th></tr>
+                <th>realname</th><th>isadmin</th><th>active</th><th>timestamp</th><th>Activate</th></tr>
 [%- FOREACH userinfo %]
   [%- IF not langsel or value.lastlanguage == langsel %]
     [%- CALL count_total(key) %]
@@ -27,6 +27,7 @@
                 <td>[% value.isadmin %]</td>
                 <td>[% value.active %]</td>
                 <td>[% date.format(value.timestamp) %]</td>
+                <td>[%- IF value.active == 0 %]<a href="../activate/[% key %]">Activate user</a>[%- END %]</td>
             </tr>
   [%- END %]
 [%- END %]

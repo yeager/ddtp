@@ -778,6 +778,13 @@ sub DDTSS_Set_Language_Team_Config {
   $db->put("$lang/config/languagedirection", $languagedirection);
 }
 
+sub DDTSS_Activate_User {
+  my $db = shift;
+  my $user = shift;
+
+  $db->put("aliases/$user/active", 1);
+}
+
 sub DDTSS_Put_Logs($$$$$) {
     my $db = shift;
     my $lang = shift;
