@@ -116,6 +116,8 @@ if ($path eq "/") {
   display_userlist($2);
 } elsif ($path =~ m,^/teamconfig(/([\w]+))?$,) {
   display_teamconfig($2);
+} elsif ($path =~ m,^/activate(/([\w]+))?$,) {
+  display_activate_user($2);
 } elsif ($path eq "/verifylogin") {
   display_verifylogin();
 } elsif ($path =~ m:^/(\w{2,5})(/.*)?$:) {
@@ -1858,6 +1860,26 @@ sub display_teamconfig {
 
   print $out;
   return;
+}
+
+sub display_activate_user {
+  my $user = shift;
+
+  if (not $logged_in) {
+    display_error("You must be logged in for this action!");
+    exit;
+  }
+
+  if (not $is_admin) {
+    display_error("You must be an admin for this action!");
+    exit;
+  }
+
+  my $db = DDTSS_Open_Write();
+  DDTSS_Activate_User($db, $user);
+  DDTSS_Close($db);
+
+  goto_main_display("User $user activated");
 }
 
 sub display_logout {
