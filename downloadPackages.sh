@@ -8,7 +8,7 @@ cd "${DDTP_BASE_DIR}"
 
 DISTRIBUTIONS="${DDTP_DISTS_SUPPORTED} ${DDTP_DISTS_TESTING} ${DDTP_DISTS_UNSTABLE}"
 PARTS="main contrib"
-ARCHITECTURES="amd64 armel i386 mips64el mips mipsel armhf arm64 ppc64el s390x"
+ARCHITECTURES="amd64 armel i386 mips64el mipsel armhf arm64 ppc64el s390x riscv64"
 MIRROR=http://ftp.de.debian.org/debian/dists
 
 for distribution in $DISTRIBUTIONS
