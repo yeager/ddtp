@@ -271,7 +271,7 @@ sub DDTSS_Get_Translated {
   my @translated;
   my $state;
   my $dbh = $db->{dbh};
-  my $sth = $dbh->prepare("SELECT EXTRACT(EPOCH FROM timestamp), package, log FROM completed_translation_logs WHERE lang = ? ORDER BY timestamp DESC LIMIT 20", {});
+  my $sth = $dbh->prepare("SELECT EXTRACT(EPOCH FROM timestamp)::integer, package, log FROM completed_translation_logs WHERE lang = ? ORDER BY timestamp DESC LIMIT 20", {});
   $sth->execute($lang);
 
   while (my $row = $sth->fetchrow_arrayref) {
