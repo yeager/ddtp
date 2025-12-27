@@ -34,12 +34,14 @@
 /* table on the main page */
 .left_col {
   width: 60%;
-  vertical-align: top;
 }
 
 .right_col {
   width: 40%;
-  vertical-align: top;
+}
+
+.footer {
+  clear: both;
 }
 
 table.wordlist {

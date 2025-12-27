@@ -54,9 +54,7 @@
     <p>Note: this language requires a login to do edits. Please sign up to the
        language mailing list to learn the procedures before doing anything.</p>
 [% END -%]
-    <table>
-        <tr>
-            <td class="left_col">
+            <div class="left_col">
                 <div class="untranslated">
                     <h2>Pending translation ([% untranslated.size %]) <span class="help" title="List of descriptions needing translation.
 When you select a description, it will be locked for you for 15 minutes.">?</span></h2>
@@ -100,8 +98,8 @@ This is because someone has changed it.">?</span></h2>
                     </ol>
 [% END -%]
                 </div>
-            </td>
-            <td class="right_col">
+            </div>
+            <div class="right_col">
                 <div class="infobox">
                     <h2>About you <span class="help" title="About your account, some stats,....">?</span></h2>
                     <ul>
@@ -162,10 +160,8 @@ If it says (check) review the log and resend if necessary">?</span></h2>
                     </ol>
 [% END -%]
                 </div>
-            </td>
-        </tr>
-    </table>
-    <p>
+            </div>
+    <div class="footer">
        <a href="[% realself %]/[% lang %]">Refresh</a>
        <a href="[% realself %]/xx">Another language</a>[%# Illegal language triggers selection page %]
        <a href="/ddt.cgi?allpreviouslytranslatedpackages=[% lang %]">Previously translated packages</a>
@@ -177,6 +173,6 @@ If it says (check) review the log and resend if necessary">?</span></h2>
        <a href="[% realself %]/login">Login</a>
        <a href="[% realself %]/createlogin">Create Login</a>
 [% END -%]
-    </p>
+    </div>
 </body>
 </html>
