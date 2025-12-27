@@ -1,0 +1,13 @@
+<div class="reviewed">
+    <h2>Reviewed by you ([% reviewed.size %]) <span class="help" title="List of translations you have already reviewed.
+You can still make changes though.">?</span></h2>
+[% IF reviewed.empty -%]
+    None
+[% ELSE -%]
+    <ol>
+    [%- FOREACH pkg IN reviewed %]
+        <li><a href="forreview/[% pkg.name %]?[% pkg.timestamp %]">[% pkg.name %]</a>[% pkg.review_info %]</li>
+    [%- END %]
+    </ol>
+[% END -%]
+</div>

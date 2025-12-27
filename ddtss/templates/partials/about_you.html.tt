@@ -1,0 +1,18 @@
+<div class="infobox">
+    <h2>About you <span class="help" title="About your account, some stats,....">?</span></h2>
+    <ul>
+        <li>Real name: [% realname %]</li>
+        <li>Account: [% user %]</li>
+[% IF logged_in -%]
+        <li>Status: logged in (<a href="[% realself %]/logout">Logout</a>)</li>
+[% ELSE -%]
+        <li>Status: not logged in (<a href="[% realself %]/login">Login</a>)</li>
+[% END -%]
+[% IF is_admin -%]
+        <li><a href="[% realself %]/userlist/[% lang %]">Teamlist</a></li>
+        <li><a href="[% realself %]/teamconfig/[% lang %]">Team configuration</a></li>
+[% END -%]
+        <li>Translations: [% counttranslations %]</li>
+        <li>Reviews: [% countreviews %]</li>
+    </ul>
+</div>

@@ -1,0 +1,15 @@
+<div class="messages">
+    <h2>Messages for you ([% total_private_messages %]) <span class="help" title="Messages from other users for you">?</span></h2>
+[% IF private_messages.empty -%]
+    None
+[% ELSE -%]
+    <ul>
+    [%- FOREACH msg IN private_messages %]
+        <li>(<a href="[% realself %]/messageto/[% msg.userfrom %]" onclick="return popup(this.href)">[% msg.userfrom %]</a>):
+            [% date.format(msg.timestamp) %]
+            <a href="[% realself %]/delmessage/[% total_private_messages - loop.count %]">DEL</a><br>
+            <b>[% msg.message %]</b></li>
+    [%- END %]
+    </ul>
+[% END -%]
+</div>
