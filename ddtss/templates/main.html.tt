@@ -4,6 +4,7 @@
 -%]
 [% INCLUDE partials/header.html.tt %]
 <body>
+    <div>
     <h1>DDTSS for [% lang %]</h1>
     <p>The DDTSS is a queue-based system. New translations are automatically fetched only
        when there are only a few pending translation. Translations will only be sent off
@@ -14,6 +15,11 @@
        <a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a> or
        <a href="https://salsa.debian.org/l10n-team/ddtp/-/issues">open an issue</a> to increase it.</p>
     <p><a href="https://www.debian.org/international/l10n/ddtp#rules">Common translation rules</a></p>
+[% IF requirelogin -%]
+    <p>Note: this language requires a login to do edits. Please sign up to the
+       language mailing list to learn the procedures before doing anything.</p>
+[% END -%]
+    </div>
     <div class="messages">
         <h3>Project-Messages ([% total_project_messages %]): <span class="help" title="Messages for the DDTP">?</span></h3>
 [% IF is_admin -%]
@@ -50,10 +56,6 @@
         </ul>
 [% END -%]
     </div>
-[% IF requirelogin -%]
-    <p>Note: this language requires a login to do edits. Please sign up to the
-       language mailing list to learn the procedures before doing anything.</p>
-[% END -%]
             <div class="left_col">
                 <div class="untranslated">
                     <h2>Pending translation ([% untranslated.size %]) <span class="help" title="List of descriptions needing translation.
