@@ -33,11 +33,11 @@
 
 /* table on the main page */
 .left_col {
-  width: 60%;
+  float: left;
 }
 
 .right_col {
-  width: 40%;
+  float: left;
 }
 
 .footer {
