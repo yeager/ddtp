@@ -137,3 +137,13 @@ table.langlist {
     display: none;
     width: 100%;
   }
+
+.badge {
+  color: #fff;
+  background-color: #007bff;
+  padding-right: .6em;
+  padding-left: .6em;
+  font-size: 75%;
+  text-align: center;
+  border-radius: .5rem;
+}

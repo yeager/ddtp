@@ -8,42 +8,48 @@
     <div class="menu">
         <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab1" checked="checked">
         <label for="tab1">
-            Messages [% total_project_messages + total_team_messages + total_private_messages %]
+            Messages
+            <span class="badge">[% total_project_messages + total_team_messages + total_private_messages %]</span>
         </label>
         <div id="tab-panel1" class="tab-panel">
 [% INCLUDE partials/all_messages.html.tt %]
         </div>
         <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab2">
         <label for="tab2">
-            Pending translation [% untranslated.size %]
+            Pending translation
+            <span class="badge">[% untranslated.size %]</span>
         </label>
         <div id="tab-panel2" class="tab-panel">
 [% INCLUDE partials/pending_translation.html.tt %]
         </div>
         <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab3">
         <label for="tab3">
-            Pending review [% forreview.size %]
+            Pending review
+            <span class="badge">[% forreview.size %]</span>
         </label>
         <div id="tab-panel3" class="tab-panel">
 [% INCLUDE partials/pending_review.html.tt %]
         </div>
         <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab4">
         <label for="tab4">
-            Reviewed by you [% reviewed.size %]
+            Reviewed by you
+            <span class="badge">[% reviewed.size %]</span>
         </label>
         <div id="tab-panel4" class="tab-panel">
 [% INCLUDE partials/reviewed_by_you.html.tt %]
         </div>
         <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab5">
         <label for="tab5">
-            Recently translated [% translated.size %]
+            Recently translated
+            <span class="badge">[% translated.size %]</span>
         </label>
         <div id="tab-panel5" class="tab-panel">
 [% INCLUDE partials/recently_translated.html.tt %]
         </div>
         <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab6">
         <label for="tab6">
-            About you [% counttranslations + countreviews %]
+            About you
+            <span class="badge">[% counttranslations + countreviews %]</span>
         </label>
         <div id="tab-panel6" class="tab-panel">
 [% INCLUDE partials/about_you.html.tt %]
