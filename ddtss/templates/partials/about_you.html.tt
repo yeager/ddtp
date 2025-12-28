@@ -1,5 +1,5 @@
 <div class="infobox">
-    <h2>About you <span class="help" title="About your account, some stats,....">?</span></h2>
+    <h2>About you ([% counttranslations + countreviews %]) <span class="help" title="About your account, some stats,....">?</span></h2>
     <ul>
         <li>Real name: [% realname %]</li>
         <li>Account: [% user %]</li>
