@@ -31,7 +31,7 @@
   background: #ffffff;
 }
 
-li:nth-of-type(odd) {
+.tab-panel li:nth-of-type(odd) {
   background: #f0f0f0;
 }
 
