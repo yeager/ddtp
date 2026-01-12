@@ -1,4 +1,4 @@
-FROM debian:bullseye
+FROM debian:bookworm
 
 ARG SERVER_NAME=ddtp.debian.org
 ARG INJECT_DIR=inject_on_first_run
