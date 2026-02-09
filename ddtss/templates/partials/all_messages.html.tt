@@ -1,0 +1,16 @@
+<p>The DDTSS is a queue-based system. New translations are automatically fetched only
+when there are only a few pending translations. Translations will only be sent off
+after they have received a certain amount of review. New translations will be fetched
+in priority order, so the goal is to get your priority numbers as low as possible!</p>
+<p>The rate of getting new descriptions to translate is not automatic.
+If you find you keep running low on things to translate, contact the
+<a href="mailto:debian-i18n@lists.debian.org">debian-i18n mailing list</a> or
+<a href="https://salsa.debian.org/l10n-team/ddtp/-/issues">open an issue</a> to increase it.</p>
+<p><a href="https://www.debian.org/international/l10n/ddtp#rules">Common translation rules</a></p>
+[% IF requirelogin -%]
+    <p>Note: this language requires a login to do edits. Please sign up to the
+    language mailing list to learn the procedures before doing anything.</p>
+[% END -%]
+[% INCLUDE partials/project_messages.html.tt %]
+[% INCLUDE partials/team_messages.html.tt %]
+[% INCLUDE partials/your_messages.html.tt %]

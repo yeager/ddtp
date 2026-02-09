@@ -1,0 +1,16 @@
+<h3>Project-Messages ([% total_project_messages %]): <span class="help" title="Messages for the DDTP">?</span></h3>
+[% IF is_admin -%]
+<a href="[% realself %]/messagetoproject" onclick="return popup(this.href)">(Write a new project message)</a><br>
+[% END -%]
+[% IF project_messages.empty -%]
+None
+[% ELSE -%]
+<ul>
+[%- FOREACH msg IN project_messages %]
+    <li>(<a href="[% realself %]/messageto/[% msg.userfrom %]" onclick="return popup(this.href)">[% msg.userfrom %]</a>):
+        [% date.format(msg.timestamp) %]
+        [% IF is_admin %]<a href="[% realself %]/delprojectmessage/[% total_project_messages - loop.count %]">DEL</a>[% END %]<br>
+        <b>[% msg.message %]</b></li>
+[%- END %]
+</ul>
+[% END -%]

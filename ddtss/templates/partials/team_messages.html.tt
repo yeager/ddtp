@@ -1,0 +1,18 @@
+<div class="messages">
+    <h3>[% lang %]-Team-Messages ([% total_team_messages %]): <span class="help" title="Messages from your language team">?</span></h3>
+[% IF is_admin -%]
+    <a href="[% realself %]/messagetoteam/[% lang %]" onclick="return popup(this.href)">(Write a new team message)</a><br>
+[% END -%]
+[% IF team_messages.empty -%]
+    None
+[% ELSE -%]
+    <ul>
+[%- FOREACH msg IN team_messages %]
+        <li>(<a href="[% realself %]/messageto/[% msg.userfrom %]" onclick="return popup(this.href)">[% msg.userfrom %]</a>):
+            [% date.format(msg.timestamp) %]
+            [% IF is_admin %]<a href="[% realself %]/delteammessage/[% total_team_messages - loop.count %]">DEL</a>[% END %]<br>
+            <b>[% msg.message %]</b></li>
+[%- END %]
+    </ul>
+[% END -%]
+</div>

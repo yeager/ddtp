@@ -1,0 +1,14 @@
+<div class="translated">
+    <h2>Recently translated ([% translated.size %]) <span class="help" title="Logs from the DDTS of translation recently sent.
+If it says (check) review the log and resend if necessary">?</span></h2>
+[% IF translated.empty -%]
+    None
+[% ELSE -%]
+    <ol>
+    [%- FOREACH pkg IN translated %]
+        <li><a href="translated/[% lang %]/logs/[% pkg.timestamp %]/[% pkg.name %]">[% pkg.name %]</a>
+            ([% pkg.state %]) [% date.format(pkg.timestamp) %]</li>
+    [%- END %]
+    </ol>
+[% END -%]
+</div>

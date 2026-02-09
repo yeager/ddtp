@@ -1,0 +1,29 @@
+<div class="untranslated">
+    <h2>Pending translation ([% untranslated.size %]) <span class="help" title="List of descriptions needing translation.
+When you select a description, it will be locked for you for 15 minutes.">?</span></h2>
+[% IF can_translate and forreview.size > 15 -%]
+    <p><b>The number of translations pending review has gotten quite large.<br>
+        Consider reviewing some translations first.</b></p>
+[% END -%]
+[% IF untranslated.empty -%]
+    <p>None</p>
+[% ELSE -%]
+    <ol>
+    [%- FOREACH pkg IN untranslated %]
+        <li><a href="translate/[% pkg.name %]">[% pkg.name %]</a> (priority [% pkg.priority; ", busy" IF pkg.is_busy %])</li>
+    [%- END %]
+    </ol>
+[% END -%]
+[% IF can_translate %]
+    [%- IF minuntranslated > 0 -%]
+        <p><a href="fetch">Fetch new description</a></p>
+    [%- END %]
+    <h4>Fetch specific description <span class="help" title="Get a specific description to translate.
+Normally it won't fetch descriptions already translated, use force to override.">?</span></h4>
+    <form method="post" action="fetch">
+        <input type="text" name="package">
+        <input type="checkbox" id="force" name="force" value="yes">
+        <label for="force">Force fetching even if not untranslated</label>
+    </form>
+[% END -%]
+</div>

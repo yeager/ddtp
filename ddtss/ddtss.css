@@ -31,15 +31,8 @@
   background: #ffffff;
 }
 
-/* table on the main page */
-.left_col {
-  width: 60%;
-  vertical-align: top;
-}
-
-.right_col {
-  width: 40%;
-  vertical-align: top;
+.tab-panel li:nth-of-type(odd) {
+  background: #f0f0f0;
 }
 
 table.wordlist {
@@ -83,4 +76,74 @@ table.langlist {
 
 #teamconfigbuttons {
   margin-top: 1em;
+}
+
+/* tabs */
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0 auto 20px;
+  border-radius: 10px 10px 0 0;
+}
+
+.menuitem {
+  position: absolute;
+  opacity: 0;
+}
+
+.menu > label {
+  padding: 0.5em;
+  background: #d0d0d0;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: larger;
+  color: black;
+  border: none;
+  border-radius: 0.5em 0.5em 0 0;
+  text-align: center;
+}
+
+.menu > label:hover {
+  background: #e8e8e8;
+}
+
+.menu > label:active {
+  background: #ccc;
+}
+
+.menuitem:checked + label {
+  background: #fff;
+  color: #000;
+  border-top: solid 2px #000;
+  border-left: solid 2px #000;
+  border-right: solid 2px #000;
+  border-bottom: none;
+}
+
+.menuitem:checked + label + .tab-panel {
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .menu > label {
+    display: none;
+  }
+}
+
+@media (min-width: 600px) {
+  .tab-panel {
+    order: 99;
+    display: none;
+    width: 100%;
+  }
+
+.badge {
+  color: #fff;
+  background-color: #007bff;
+  padding-right: .6em;
+  padding-left: .6em;
+  font-size: 75%;
+  text-align: center;
+  border-radius: .5rem;
 }
