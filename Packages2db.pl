@@ -428,11 +428,11 @@ sub scan_packages_file {
 			$prioritize=40;
 			$version="1";
 			undef $descr_md5;
-			$prioritize -= 1 if $package =~ /^(linux|kernel)-/i;
-			$prioritize -= 1 if $package =~ /^(linux|kernel)-source/i;
-			$prioritize -= 2 if $package =~ /^(linux|kernel)-patch/i;
+			$prioritize -= 3 if $package =~ /^(linux|kernel)-/i;
+			$prioritize -= 3 if $package =~ /^(linux|kernel)-source/i;
+			$prioritize -= 3 if $package =~ /^(linux|kernel)-patch/i;
 			$prioritize -= 3 if $package =~ /^(linux|kernel)-header/i;
-			$prioritize += 3 if $package =~ /^(linux|kernel)-image/i;
+			$prioritize -= 3 if $package =~ /^(linux|kernel)-image/i;
 			$prioritize -= 5 if $package =~ /^python-/ && $package !~ /-doc$/;
 			$prioritize -= 3 if $package =~ /lib/i;
 			$prioritize -= 1 if $package =~ /-doc$/i;
