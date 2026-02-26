@@ -30,21 +30,6 @@ sub ddtss_match {
   $db->search($prefix, $sub, $regex);
 }
 
-# Get list of suggestions packages
-sub DDTSS_Get_Suggestion_Infos {
-  my $db = shift;
-  my $suggestion_id = shift;
-
-  my %suggestion=get_suggestion_infos($suggestion_id);
-
-  my $refuse = "";
-  $db->get("suggestion/$suggestion_id/refuse", $refuse);
-
-  $suggestion{'refuse'}=$refuse;
-  
-  return %suggestion;
-}
-
 # Get list of untranslated packages
 sub DDTSS_Get_Untranslated {
   my $db = shift;
@@ -570,19 +555,6 @@ sub process_incoming {
       $queue{$lang}++;
     }
   }
-}
-
-sub submit_one_suggestion {
-  my($package,$version,$description_md5,$translation,$language,$importer);
-
-  $package =  shift(@_);
-  $version =  shift(@_);
-  $description_md5 =  shift(@_);
-  $translation =  shift(@_);
-  $language =  shift(@_);
-  $importer =  shift(@_);
-
-  return add_suggestion_to_db($package,$version,$description_md5,$translation,$language,$importer);
 }
 
 sub submit_one_package {
