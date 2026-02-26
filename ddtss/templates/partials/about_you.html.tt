@@ -5,6 +5,7 @@
         <li>Account: [% user %]</li>
 [% IF logged_in -%]
         <li>Status: logged in (<a href="[% realself %]/logout">Logout</a>)</li>
+        <li><a href="[% realself %]/preferences">Preferences</a></li>
 [% ELSE -%]
         <li>Status: not logged in (<a href="[% realself %]/login">Login</a>)</li>
 [% END -%]

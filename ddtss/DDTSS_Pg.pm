@@ -749,6 +749,26 @@ sub DDTSS_Get_commonpackages {
   return @commonpackages;
 }
 
+sub DDTSS_Get_User_Layout {
+  my $db = shift;
+  my $user = shift;
+
+  my $layout;
+  $db->get("aliases/$user/layout", $layout);
+  if ($layout eq "") {
+    $layout = "dynamic";
+  }
+  return $layout;
+}
+
+sub DDTSS_Set_User_Layout {
+  my $db = shift;
+  my $user = shift;
+  my $layout = shift;
+
+  $db->put("aliases/$user/layout", $layout);
+}
+
 sub DDTSS_Get_Language_Team_Config {
   my $db = shift;
   my $lang = shift;
