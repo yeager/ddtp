@@ -38,7 +38,7 @@
     [% IF log %]
     <br>
     Log:
-    <pre>[% log %]</pre>
+    <pre class="format-timestamps">[% log %]</pre>
     [% END %]
     <input type="hidden" name="_charset_" value="">
 </form>

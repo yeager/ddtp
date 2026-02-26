@@ -17,4 +17,5 @@
     }
     </script>
 [% END -%]
+    <script src="/ddtss/ddtss.js" defer></script>
 </head>
