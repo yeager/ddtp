@@ -1,0 +1,23 @@
+[% title = "User preferences" -%]
+[% INCLUDE partials/header.html.tt %]
+<body>
+    <h1>Preferences for [% user %]: [% layout %]</h1>
+    <form method="post" action="/ddtss/index.cgi/preferences" enctype="multipart/form-data"
+        id="user-preferences">
+        <p>Prefered layout on the main page:</p>
+        <input type="radio" name="layout" [% IF layout == 'dynamic' %] checked [% END %]
+            id="dynamic" value="dynamic"/>
+        <label for="dynamic">Tabbed - Dynamic (Reviews first)</label><br>
+        <input type="radio" name="layout" [% IF layout == 'fixed' %] checked [% END %]
+            id="fixed" value="fixed"/>
+        <label for="fixed">Tabbed - Fixed (Messages tab first)</label><br>
+        <input type="radio" name="layout" [% IF layout == 'legacy' %] checked [% END %]
+            id="legacy" value="legacy" disabled/>
+        <label for="legacy">(Coming soon) Legacy</label><br>
+        <div id="preferencebuttons">
+            <input type="submit" name="cancel" value="Cancel">
+            <input type="submit" name="update" value="Update preferences">
+        </div>
+    </form>
+</body>
+</html>

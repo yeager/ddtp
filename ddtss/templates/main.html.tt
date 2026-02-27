@@ -6,7 +6,7 @@
 <body>
     <h1>DDTSS for [% lang %]</h1>
     <div class="menu">
-        <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab1" checked="checked">
+        <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab1"[% IF layout == 'fixed' || (forreview.size == 0 && untranslated.size == 0) %] checked="checked"[% END %]>
         <label for="tab1">
             Messages
             <span class="badge">[% total_project_messages + total_team_messages + total_private_messages %]</span>
@@ -14,7 +14,7 @@
         <div id="tab-panel1" class="tab-panel">
 [% INCLUDE partials/all_messages.html.tt %]
         </div>
-        <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab2">
+        <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab2"[% IF layout == 'dynamic' && forreview.size == 0 && untranslated.size != 0 %] checked="checked"[% END %]>
         <label for="tab2">
             Pending translation
             <span class="badge">[% untranslated.size %]</span>
@@ -22,7 +22,7 @@
         <div id="tab-panel2" class="tab-panel">
 [% INCLUDE partials/pending_translation.html.tt %]
         </div>
-        <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab3">
+        <input class="menuitem" name="menuitem" tabindex="1" type="radio" id="tab3"[% IF layout == 'dynamic' && forreview.size != 0 %] checked="checked"[% END %]>
         <label for="tab3">
             Pending review
             <span class="badge">[% forreview.size %]</span>

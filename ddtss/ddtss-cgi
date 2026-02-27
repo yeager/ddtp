@@ -116,6 +116,8 @@ if ($path eq "/") {
   display_activate_user($2);
 } elsif ($path eq "/verifylogin") {
   display_verifylogin();
+} elsif ($path eq "/preferences") {
+  display_preferences();
 } elsif ($path =~ m:^/(\w{2,5})(/.*)?$:) {
   $lang = $1;
   $path = $2 || '/';
@@ -446,6 +448,7 @@ sub main_display {
   my $realname;
   $db->get("aliases/$user/realname", $realname);
   $realname ||= '';
+  my $layout = DDTSS_Get_User_Layout($db, $user);
 
   my ($private_messages, $total_private_messages) = DDTSS_Get_Messages($db, "aliases/$user/messages");
   my ($team_messages, $total_team_messages) = DDTSS_Get_Messages($db, "$lang/messages", 5);
@@ -500,6 +503,7 @@ sub main_display {
       'forreview' => $forreview,
       'reviewed' => $reviewed,
       'translated' => $translated,
+      'layout' => $layout,
     },
     \$out
   ) or die $tt->error;
@@ -1406,6 +1410,47 @@ sub display_userlist {
   ) or die $tt->error;
 
   print $out;
+}
+
+sub display_preferences {
+  if (defined $q->param('cancel')) {
+    goto_main_display("User preferences unchanged");
+  }
+
+  if (not $logged_in) {
+    display_error("You must be logged in for this action!");
+    exit;
+  }
+
+  # Remove key from user field
+  $user =~ s/:.*//;
+
+  my $db = DDTSS_Open_Write();
+  if (defined $q->param('update')) {
+    my $layout = $q->param('layout');
+    DDTSS_Set_User_Layout($db, $user, $layout);
+    DDTSS_Close($db);
+    goto_main_display("User preferences updated");
+  }
+
+  my $layout = DDTSS_Get_User_Layout($db, $user);
+  DDTSS_Close($db);
+
+  my $out = $q->header(
+    -type    => 'text/html',
+    -charset => 'utf-8',
+  );
+  $tt->process(
+    "user_preference.html.tt",
+    {
+      'layout' => $layout,
+      'user' => $user
+    },
+    \$out
+  ) or die $tt->error;
+
+  print $out;
+  return;
 }
 
 sub display_teamconfig {
