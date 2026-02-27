@@ -28,6 +28,7 @@ RUN ln -s /srv/${SERVER_NAME}/ddt.cgi www/ddt.cgi
 RUN mkdir /srv/${INJECT_DIR}/www/ddtss
 RUN ln -s /srv/${SERVER_NAME}/ddtss/ddtss-cgi /srv/${INJECT_DIR}/www/ddtss/index.cgi
 RUN ln -s /srv/${SERVER_NAME}/ddtss/ddtss.css /srv/${INJECT_DIR}/www/ddtss/ddtss.css
+RUN ln -s /srv/${SERVER_NAME}/ddtss/ddtss.js /srv/${INJECT_DIR}/www/ddtss/ddtss.js
 RUN ln -s /srv/${SERVER_NAME}/ddtss/templates /srv/${INJECT_DIR}/www/ddtss/templates
 
 # ddtp dinstall
