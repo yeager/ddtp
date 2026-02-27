@@ -169,7 +169,7 @@ sub DDTSS_IsLocked {
   my $field;  
   my($lockuser,$locktime);
   if ($db->get("lock/$key", $field)) {
-    $db->del( "lock/$key" ); $lockuser = ""; $locktime = 0
+    $lockuser = ""; $locktime = 0
   } else {
     ($lockuser,$locktime) = split /,/, $field;
     # Hack to fix breakage by reparenting, but good check anyway
