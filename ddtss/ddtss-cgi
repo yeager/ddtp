@@ -15,6 +15,10 @@ use Encode;
 use Digest::MD5 qw(md5_hex);
 use Data::Validate::IP;
 use Template;
+use JSON;
+use MIME::Base64;
+use Time::HiRes qw(time);
+use Digest::SHA qw(hmac_sha256_hex);
 
 use constant {
   MESSENGER_COMPOSE => 1,
@@ -140,6 +144,14 @@ if ($path eq "/") {
     wordlist_display();
   } elsif ($path eq "/fetch") {
     fetch_description();
+  } elsif ($path =~ m,^/api/v1/submit$,) {
+    api_submit();
+  } elsif ($path =~ m,^/api/v1/review$,) {
+    api_review();
+  } elsif ($path =~ m,^/api/v1/export/(\w+)$,) {
+    api_export_po($1);
+  } elsif ($path =~ m,^/api/v1/import$,) {
+    api_import_po();
   } else {
     goto_main_display("Unknown path");
   }
@@ -150,7 +162,9 @@ print "\n";
 exit;
 
 sub wordlist_display {
-  my $wordlist = DDTSS_Load_Wordlist($lang);
+  my $db = DDTSS_Open_Read();
+  my $wordlist = DDTSS_Load_Wordlist($lang, $db);
+  DDTSS_Close($db);
   my @keys = (sort {$a cmp $b} keys %$wordlist);
 
   my $out = $q->header(
@@ -471,11 +485,13 @@ sub main_display {
   DDTSS_Close($db);
 
   my $out = $q->header(
-    -type    => 'text/html',
-    -charset => 'UTF-8',
-    -expires => '+10s',
-    -refresh => "240; url=$self",
-    -cookie  => $usercookie
+    add_rate_limit_headers(
+      -type    => 'text/html',
+      -charset => 'UTF-8',
+      -expires => '+10s',
+      -refresh => "240; url=$self",
+      -cookie  => $usercookie
+    )
   );
 
   $tt->process(
@@ -746,6 +762,10 @@ sub forreview_display {
       $db->put("aliases/$user/timestamp", time());
       $db->put("aliases/$user/lastlanguage", $lang);
     }
+    
+    # Send webhook notification for accepted translation
+    send_webhook_notification($db, $lang, $package, 'accept', $user);
+    
     DDTSS_Close($db);
     process_reviewed($lang);
     goto_main_display("Translation for $package reviewed");
@@ -836,7 +856,9 @@ sub display_translate_screen {
   my ($h) = ($params{data} =~ /^((?:(#.*|\s*)\n)+)/); # Match blank lines or comment lines at the beginning
   my @headings = grep { /:/ } split /\n/, $h;
   
-  my $wordlist = DDTSS_Load_Wordlist($lang);
+  my $db = DDTSS_Open_Read();
+  my $wordlist = DDTSS_Load_Wordlist($lang, $db);
+  DDTSS_Close($db);
   
   my($short_un, $long_un) = ($params{data} =~ /^Description: (.*)\n((?: .*\n)+)/m);
   
@@ -863,12 +885,13 @@ sub display_translate_screen {
       'headings' => \@headings,
       'msg' => $params{msg},
       'untranslated_short' => markup_untranslated($q->escapeHTML($short_un), $wordlist),
-      'translated_short' => $q->escapeHTML($params{short_tr}),
+      'translated_short_attr' => $q->escapeHTML($params{short_tr}),
+      'translated_short' => $params{short_tr},  # For display, let TT handle escaping
       'untranslated_long' => markup_untranslated($q->escapeHTML($long_un), $wordlist),
-      'translated_long' => $q->escapeHTML($params{long_tr}),
+      'translated_long' => $params{long_tr},    # For textarea, no pre-escaping needed
       'diff_short' => $params{diff_short},
       'diff_long' => $params{diff_long},
-      'comment' => $q->escapeHTML($params{comment}),
+      'comment' => $params{comment},  # For textarea, let TT handle escaping
       'log' => $params{log},
       'patch' => $patch,
       'raw_form' => $q->escapeHTML($params{data}),
@@ -1707,4 +1730,458 @@ sub minor_edit {
     return 1;
   }
   return 0;  
+}
+
+#
+# Rate limiting and header helpers
+#
+
+sub add_rate_limit_headers {
+  my %headers = @_;
+  
+  my $user_key = $logged_in ? $user : undef;
+  my $limit_check = check_rate_limit($user_key || $ENV{REMOTE_ADDR}, 
+                                    $user_key ? 300 : 100);
+  
+  $headers{'-X-RateLimit-Limit'} = $user_key ? 300 : 100;
+  $headers{'-X-RateLimit-Remaining'} = $limit_check->{remaining};
+  $headers{'-X-RateLimit-Reset'} = $limit_check->{reset};
+  
+  return %headers;
+}
+
+#
+# API Functions for automation and bulk operations
+#
+
+# Rate limiting storage - use simple global hash
+my %rate_limits;
+
+sub check_rate_limit {
+  my ($user_key, $limit_per_hour) = @_;
+  my $now = time();
+  my $hour_start = int($now / 3600) * 3600;
+  
+  if (!exists $rate_limits{$user_key}) {
+    $rate_limits{$user_key} = { count => 0, hour => $hour_start };
+  }
+  
+  my $limit_data = $rate_limits{$user_key};
+  if ($limit_data->{hour} != $hour_start) {
+    # New hour, reset counter
+    $limit_data->{count} = 0;
+    $limit_data->{hour} = $hour_start;
+  }
+  
+  $limit_data->{count}++;
+  
+  my $remaining = $limit_per_hour - $limit_data->{count};
+  my $reset_time = $hour_start + 3600;
+  
+  return {
+    allowed => $limit_data->{count} <= $limit_per_hour,
+    remaining => $remaining > 0 ? $remaining : 0,
+    reset => $reset_time
+  };
+}
+
+sub api_authenticate {
+  my $auth_header = $ENV{HTTP_AUTHORIZATION};
+  return (undef, "Missing Authorization header") unless $auth_header;
+  
+  if ($auth_header =~ /^Basic\s+(.+)$/i) {
+    my $decoded = decode_base64($1);
+    my ($username, $password) = split /:/, $decoded, 2;
+    
+    return (undef, "Invalid credentials format") unless $username && $password;
+    
+    # Validate using existing DDTSS user format (user:key)
+    my $user_key = "$username:$password";
+    if (validate_user($user_key)) {
+      return ($username, undef);
+    }
+  }
+  
+  return (undef, "Invalid credentials");
+}
+
+sub send_api_response {
+  my ($status_code, $data, $user_key) = @_;
+  
+  # Add rate limit headers
+  my $user_limit = check_rate_limit($user_key || $ENV{REMOTE_ADDR}, 
+                                   $user_key ? 300 : 100);
+  
+  print "Status: $status_code\n";
+  print "Content-Type: application/json; charset=utf-8\n";
+  print "X-RateLimit-Limit: " . ($user_key ? 300 : 100) . "\n";
+  print "X-RateLimit-Remaining: " . $user_limit->{remaining} . "\n";
+  print "X-RateLimit-Reset: " . $user_limit->{reset} . "\n";
+  print "\n";
+  
+  my $json = JSON->new->utf8->encode($data);
+  print $json;
+  exit;
+}
+
+# API endpoint: POST /api/v1/submit
+# Submit translation via JSON API
+sub api_submit {
+  return send_api_response(405, {status => "error", message => "Method not allowed"}) 
+    unless $ENV{REQUEST_METHOD} eq 'POST';
+  
+  my ($api_user, $auth_error) = api_authenticate();
+  return send_api_response(401, {status => "error", message => $auth_error}) 
+    unless $api_user;
+  
+  # Check rate limits
+  my $rate_check = check_rate_limit($api_user, 300);
+  return send_api_response(429, {status => "error", message => "Rate limit exceeded"}) 
+    unless $rate_check->{allowed};
+  
+  # Parse JSON body
+  my $json_body = do { local $/; <STDIN> };
+  my $data;
+  eval {
+    $data = JSON->new->utf8->decode($json_body);
+  };
+  return send_api_response(400, {status => "error", message => "Invalid JSON"}) if $@;
+  
+  # Validate required fields
+  my $package = $data->{package};
+  my $short = $data->{short};
+  my $long = $data->{long};
+  my $submit_lang = $data->{lang} || 'sv';
+  
+  return send_api_response(400, {status => "error", message => "Missing package name"}) 
+    unless $package;
+  return send_api_response(400, {status => "error", message => "Missing short description"}) 
+    unless defined $short && length($short);
+  return send_api_response(400, {status => "error", message => "Missing long description"}) 
+    unless defined $long && length($long);
+  
+  # Validate that translations don't contain <trans>
+  if ($short =~ /<trans>/ || $long =~ /<trans>/) {
+    return send_api_response(400, {status => "error", message => "Translation not complete, still contains <trans>"});
+  }
+  
+  my $db = DDTSS_Open_Write();
+  
+  # Check if language is valid
+  if (not DDTSS_Check_Valid_Language($db, $submit_lang)) {
+    DDTSS_Close($db);
+    return send_api_response(400, {status => "error", message => "Invalid language: $submit_lang"});
+  }
+  
+  # Check if package exists and is available for translation
+  my $state;
+  if ($db->get("$submit_lang/packages/$package", $state)) {
+    DDTSS_Close($db);
+    return send_api_response(404, {status => "error", message => "Package $package not found or not available for translation"});
+  }
+  
+  # Try to lock the package for this user
+  my $lock_user = "$api_user:apikey";  # Distinguish API usage
+  if (DDTSS_TryLock($db, "$submit_lang/packages/$package", $lock_user)) {
+    DDTSS_Close($db);
+    return send_api_response(423, {status => "error", message => "Package $package is locked by another user"});
+  }
+  
+  # Get package data
+  my $key = "$submit_lang/packages/$package/data";
+  my $package_data;
+  if ($db->get($key, $package_data)) {
+    DDTSS_Unlock($db, "$submit_lang/packages/$package", $lock_user);
+    DDTSS_Close($db);
+    return send_api_response(404, {status => "error", message => "Package data not found"});
+  }
+  
+  # Submit the translation using existing logic
+  my $error_msg = submit_translation($db, $package, $key, $short, $long);
+  if (defined $error_msg) {
+    DDTSS_Unlock($db, "$submit_lang/packages/$package", $lock_user);
+    DDTSS_Close($db);
+    return send_api_response(400, {status => "error", message => $error_msg});
+  }
+  
+  # Update user stats
+  my $count = 0;
+  $db->get("aliases/$api_user/counttranslations", $count);
+  $db->put("aliases/$api_user/counttranslations", ++$count);
+  
+  DDTSS_Unlock($db, "$submit_lang/packages/$package", $lock_user);
+  DDTSS_Close($db);
+  
+  # Note: process_reviewed($submit_lang) is called from submit_translation if needed
+  
+  send_api_response(200, {status => "ok", package => $package}, $api_user);
+}
+
+# API endpoint: POST /api/v1/review
+# Review and accept translations
+sub api_review {
+  return send_api_response(405, {status => "error", message => "Method not allowed"}) 
+    unless $ENV{REQUEST_METHOD} eq 'POST';
+  
+  my ($api_user, $auth_error) = api_authenticate();
+  return send_api_response(401, {status => "error", message => $auth_error}) 
+    unless $api_user;
+  
+  # Check rate limits
+  my $rate_check = check_rate_limit($api_user, 300);
+  return send_api_response(429, {status => "error", message => "Rate limit exceeded"}) 
+    unless $rate_check->{allowed};
+  
+  # Parse JSON body
+  my $json_body = do { local $/; <STDIN> };
+  my $data;
+  eval {
+    $data = JSON->new->utf8->decode($json_body);
+  };
+  return send_api_response(400, {status => "error", message => "Invalid JSON"}) if $@;
+  
+  my $results = [];
+  
+  # Handle both single object and array
+  my @reviews = ref($data) eq 'ARRAY' ? @$data : ($data);
+  
+  my $db = DDTSS_Open_Write();
+  
+  for my $review (@reviews) {
+    my $package = $review->{package};
+    my $action = $review->{action};
+    my $review_lang = $review->{lang} || 'sv';
+    
+    unless ($package && $action) {
+      push @$results, {package => $package || "unknown", status => "error", message => "Missing package or action"};
+      next;
+    }
+    
+    unless ($action eq 'accept' || $action eq 'accept_with_changes') {
+      push @$results, {package => $package, status => "error", message => "Invalid action: $action"};
+      next;
+    }
+    
+    # Check if package is in review state
+    my $state;
+    if ($db->get("$review_lang/packages/$package", $state)) {
+      push @$results, {package => $package, status => "error", message => "Package not found"};
+      next;
+    }
+    
+    unless ($state =~ /^forreview/) {
+      push @$results, {package => $package, status => "error", message => "Package not in review state"};
+      next;
+    }
+    
+    if ($action eq 'accept_with_changes') {
+      my $new_short = $review->{short};
+      my $new_long = $review->{long};
+      
+      unless (defined $new_short && defined $new_long) {
+        push @$results, {package => $package, status => "error", message => "Missing short or long description for accept_with_changes"};
+        next;
+      }
+      
+      # Update the translation with changes
+      $db->put("$review_lang/packages/$package/short", $new_short);
+      $db->put("$review_lang/packages/$package/long", $new_long);
+    }
+    
+    # Accept the translation (similar logic to forreview_display accept)
+    # Add to reviewers list
+    my $reviewers;
+    if ($db->get("$review_lang/packages/$package/reviewers", $reviewers) == 0) {
+      my @a = split /,/, $reviewers;
+      if (scalar(grep { $_ eq $api_user } @a) == 0) {
+        $db->put("$review_lang/packages/$package/reviewers", $reviewers.",".$api_user);
+        my $count = 0;
+        $db->get("aliases/$api_user/countreviews", $count);
+        $db->put("aliases/$api_user/countreviews", ++$count);
+      }
+    } else {
+      $db->put("$review_lang/packages/$package/reviewers", $api_user);
+      my $count = 0;
+      $db->get("aliases/$api_user/countreviews", $count);
+      $db->put("aliases/$api_user/countreviews", ++$count);
+    }
+    
+    $db->put("aliases/$api_user/timestamp", time());
+    $db->put("aliases/$api_user/lastlanguage", $review_lang);
+    
+    # Send webhook notification
+    send_webhook_notification($db, $review_lang, $package, $action, $api_user);
+    
+    push @$results, {package => $package, status => "ok", action => $action};
+  }
+  
+  DDTSS_Close($db);
+  
+  # Return single result for single review, array for batch
+  my $response = ref($data) eq 'ARRAY' ? $results : $results->[0];
+  send_api_response(200, $response, $api_user);
+}
+
+# API endpoint: GET /api/v1/export/{lang}
+# Export all translations for a language as PO file
+sub api_export_po {
+  my $export_lang = shift;
+  
+  return send_api_response(400, {status => "error", message => "Invalid language code"})
+    unless $export_lang =~ /^\w{2,5}$/;
+  
+  my ($api_user, $auth_error) = api_authenticate();
+  return send_api_response(401, {status => "error", message => $auth_error}) 
+    unless $api_user;
+  
+  my $db = DDTSS_Open_Read();
+  
+  if (not DDTSS_Check_Valid_Language($db, $export_lang)) {
+    DDTSS_Close($db);
+    return send_api_response(400, {status => "error", message => "Invalid language: $export_lang"});
+  }
+  
+  # Generate PO file content
+  my $po_content = generate_po_export($db, $export_lang);
+  DDTSS_Close($db);
+  
+  # Send as downloadable file
+  print "Content-Type: application/x-gettext; charset=utf-8\n";
+  print "Content-Disposition: attachment; filename=\"ddtss-$export_lang.po\"\n";
+  print "\n";
+  print $po_content;
+  exit;
+}
+
+# API endpoint: POST /api/v1/import
+# Import PO file translations
+sub api_import_po {
+  return send_api_response(405, {status => "error", message => "Method not allowed"}) 
+    unless $ENV{REQUEST_METHOD} eq 'POST';
+  
+  my ($api_user, $auth_error) = api_authenticate();
+  return send_api_response(401, {status => "error", message => $auth_error}) 
+    unless $api_user;
+  
+  # This would need multipart/form-data handling for file upload
+  # For now, return not implemented
+  send_api_response(501, {status => "error", message => "PO import not yet implemented"});
+}
+
+sub generate_po_export {
+  my ($db, $export_lang) = @_;
+  
+  my $po_content = qq{# DDTSS Translation export for $export_lang
+# Generated on } . localtime() . qq{
+#
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\\n"
+"Language: $export_lang\\n"
+
+};
+  
+  # Iterate through all translated packages
+  my @packages;
+  $db->db_seq("$export_lang/packages/", "\\w+", \@packages);
+  
+  for my $package_path (@packages) {
+    my $package = $package_path;
+    $package =~ s/^$export_lang\/packages\///;
+    $package =~ s/\/.*$//;
+    
+    next if $package eq '';
+    
+    my $state;
+    next if $db->get("$export_lang/packages/$package", $state);
+    next unless $state eq 'translated';
+    
+    my ($short, $long);
+    next if $db->get("$export_lang/packages/$package/short", $short);
+    next if $db->get("$export_lang/packages/$package/long", $long);
+    
+    # Get original English description as msgid
+    my $data;
+    next if $db->get("$export_lang/packages/$package/data", $data);
+    
+    my ($orig_short, $orig_long) = ($data =~ /^Description-[^:]+: (.*)\n((?: .*\n)+)/m);
+    next unless defined $orig_short;
+    
+    # Clean up original
+    $orig_long =~ s/^ //mg;
+    $orig_long =~ s/^\.$//mg;
+    
+    # Escape for PO format
+    $orig_short =~ s/\\/\\\\/g;
+    $orig_short =~ s/"/\\"/g;
+    $short =~ s/\\/\\\\/g;
+    $short =~ s/"/\\"/g;
+    
+    $orig_long =~ s/\\/\\\\/g;
+    $orig_long =~ s/"/\\"/g;
+    $orig_long =~ s/\n/\\n"\n"/g;
+    $long =~ s/\\/\\\\/g;
+    $long =~ s/"/\\"/g;
+    $long =~ s/\n/\\n"\n"/g;
+    
+    # Add to PO
+    $po_content .= qq{
+#: $package
+msgid "$orig_short"
+msgstr "$short"
+
+#: $package (long)
+msgid "$orig_long"
+msgstr "$long"
+
+};
+  }
+  
+  return $po_content;
+}
+
+sub send_webhook_notification {
+  my ($db, $webhook_lang, $package, $action, $user) = @_;
+  
+  my $webhook_url;
+  my $webhook_secret;
+  
+  return unless $db->get("$webhook_lang/config/webhook_url", $webhook_url) == 0;
+  $db->get("$webhook_lang/config/webhook_secret", $webhook_secret);
+  
+  my $payload = {
+    event => 'translation_reviewed',
+    language => $webhook_lang,
+    package => $package,
+    action => $action,
+    user => $user,
+    timestamp => time()
+  };
+  
+  my $json_payload = JSON->new->utf8->encode($payload);
+  
+  # Calculate HMAC signature if secret is provided
+  my $signature = '';
+  if ($webhook_secret) {
+    $signature = hmac_sha256_hex($json_payload, $webhook_secret);
+  }
+  
+  # Send webhook (simple implementation, could be improved with LWP::UserAgent)
+  eval {
+    use LWP::UserAgent;
+    my $ua = LWP::UserAgent->new(timeout => 10);
+    
+    my %headers = (
+      'Content-Type' => 'application/json',
+      'User-Agent' => 'DDTSS-Webhook/1.0'
+    );
+    
+    if ($signature) {
+      $headers{'X-DDTSS-Signature-256'} = "sha256=$signature";
+    }
+    
+    my $response = $ua->post($webhook_url, %headers, Content => $json_payload);
+    # Log response if needed (not implemented here)
+  };
+  # Silently ignore webhook failures
 }

@@ -186,8 +186,44 @@ sub DDTSS_Unlock {
 
 sub DDTSS_Load_Wordlist {
   my $lang = shift;
+  my $db = shift;
+  
+  # Get wordlist configuration - try URL first, then local path
+  my $wordlist_url;
+  my $wordlist_path = "/srv/ddtp.debian.org/ddtss/words-$lang.txt";
+  
+  if ($db && $db->get("$lang/config/wordlist_url", $wordlist_url) == 0 && $wordlist_url) {
+    # Try to load from URL with caching
+    my $cache_file = "/tmp/ddtss-wordlist-$lang.cache";
+    my $cache_age = -M $cache_file if -f $cache_file;
+    
+    # Use cache if less than 24 hours old
+    if (!$cache_age || $cache_age > 1) {
+      eval {
+        use LWP::Simple;
+        my $content = get($wordlist_url);
+        if ($content) {
+          open my $cache_fh, '>', $cache_file;
+          print $cache_fh $content;
+          close $cache_fh;
+        }
+      };
+    }
+    
+    # Try to use cached file if available
+    if (-f $cache_file) {
+      $wordlist_path = $cache_file;
+    }
+  } elsif ($db) {
+    # Check for custom local path
+    my $custom_path;
+    if ($db->get("$lang/config/wordlist_path", $custom_path) == 0 && $custom_path) {
+      $wordlist_path = $custom_path;
+    }
+  }
+  
   my $fh;
-  open $fh, "/srv/ddtp.debian.org/ddtss/words-$lang.txt" or return undef;
+  open $fh, $wordlist_path or return undef;
   
   my $wordlist = {};
   

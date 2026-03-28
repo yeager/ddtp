@@ -7,7 +7,7 @@
             <pre>[% diff_short %]</pre>
         </div>
     [% END %]
-    <li>Translated ([% lang %]): <input type="text" name="short" dir="[% languagedirection %]" value="[% translated_short %]" size="75" onchange="document.forms[0].submit.disabled=0"></li>
+    <li>Translated ([% lang %]): <input type="text" name="short" dir="[% languagedirection %]" value="[% translated_short_attr %]" size="75" onchange="document.forms[0].submit.disabled=0"></li>
 </ul>
 <h5>Long description</h5> (Note: You must preserve the number of paragraphs)
 <ul>
