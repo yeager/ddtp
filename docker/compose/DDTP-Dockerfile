@@ -7,7 +7,7 @@ RUN apt-get update && apt-get upgrade -y
 RUN apt-get install -y git apache2 exim4 libalgorithm-diff-xs-perl libdbd-pg-perl libdbi-perl \
       libmime-tools-perl libtext-diff-perl libtext-iconv-perl libwww-perl \
       gnuplot-nox tig postgresql-client libdata-validate-ip-perl libtemplate-perl libdigest-bcrypt-perl \
-      vim libcgi-pm-perl wget
+      vim libcgi-pm-perl libjson-perl wget
 
 # ddtp setup
 RUN mkdir /srv/${SERVER_NAME}
